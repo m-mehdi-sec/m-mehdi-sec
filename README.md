@@ -11,9 +11,7 @@
 
 Hi, I'm Mehdi.
 
-I'm an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation.
-
-I enjoy building security tools, working with practical lab environments, and understanding how security technologies work through testing and documentation.
+I'm an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.
 
 ## Areas of Interest
 
@@ -72,8 +70,6 @@ I enjoy building security tools, working with practical lab environments, and un
   </tr>
 </table>
 
-I use Ubuntu in my security labs to test tools and document what I learn.
-
 ### AI & Local Language Models
 
 <table>
@@ -82,8 +78,6 @@ I use Ubuntu in my security labs to test tools and document what I learn.
     <td align="center" width="160"><img src="assets/icons/qwen.png" height="42" alt=""><br>Qwen</td>
   </tr>
 </table>
-
-Kali Linux™ is a trademark of OffSec. See [technology artwork credits and usage](assets/icons/NOTICE.md) for attribution and licensing.
 
 ## Selected Projects
 
@@ -113,3 +107,5 @@ Kali Linux™ is a trademark of OffSec. See [technology artwork credits and usag
 ---
 
 <p align="center"><strong>LEARN · BUILD · TEST · SECURE</strong></p>
+
+<p align="center"><sub>Kali Linux™ is a trademark of OffSec. See <a href="assets/icons/NOTICE.md">technology artwork credits and usage</a> for attribution and licensing.</sub></p>
