@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="36" height="36" viewBox="0 0 40 40">
+  <title>Waving hand</title>
+  <style>
+    .hand {
+      transform-origin: 28px 32px;
+      animation: wave 2.8s ease-in-out infinite;
+    }
+
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(20deg); }
+      20%, 40% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hand { animation: none; }
+    }
+  </style>
+
+  <g class="hand">
+    <text x="20" y="29" font-size="29"
+          text-anchor="middle"
+          font-family="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji, sans-serif">&#x1F44B;</text>
+  </g>
+</svg>

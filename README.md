@@ -6,9 +6,9 @@
   <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="230" alt="LinkedIn · Professional profile"></a>
 </p>
 
-Hi, I'm Mehdi.
+<h2 align="center">Hi! <img src="assets/waving-hand.svg" width="32" alt="Waving hand"></h2>
 
-I'm an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.
+<p align="center">I'm Mehdi, an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.</p>
 
 ## Areas of Interest
 
