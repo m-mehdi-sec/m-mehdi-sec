@@ -273,7 +273,7 @@ def traffic_metric(repo, metric, token, dates):
     total = as_count(response.get("count"), path)
     uniques = as_count(response.get("uniques"), path)
     rows = response.get(metric)
-    if not isinstance(rows, list) or len(rows) > len(dates):
+    if not isinstance(rows, list) or len(rows) > 15:
         raise CollectionError(f"Invalid daily traffic rows for {path}.")
 
     daily = {}
@@ -282,13 +282,26 @@ def traffic_metric(repo, metric, token, dates):
         row = as_dict(row, path)
         timestamp = row.get("timestamp")
         if not isinstance(timestamp, str) or timestamp not in dates or timestamp in daily:
-            raise CollectionError(f"Invalid, duplicate, or out-of-window traffic date for {path}.")
+            safe_timestamp = "<invalid timestamp>"
+            if isinstance(timestamp, str) and re.fullmatch(
+                r"\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:[Zz]|[+-]\d{2}:\d{2})",
+                timestamp,
+            ):
+                safe_timestamp = timestamp
+            raise CollectionError(
+                f"Invalid, duplicate, or out-of-window traffic date {safe_timestamp} for {path}. "
+                f"Expected UTC midnight from {dates[0]} through {dates[-1]}."
+            )
         daily[timestamp] = as_count(row.get("count"), path)
         unique = as_count(row.get("uniques"), path)
         if unique > daily[timestamp]:
             raise CollectionError(f"Inconsistent daily traffic counts for {path}.")
         daily_uniques.append(unique)
 
+    if dates[0] in daily and dates[-1] in daily:
+        raise CollectionError(
+            f"Traffic dates span more than 15 UTC buckets for {path}: {dates[0]} through {dates[-1]}."
+        )
     if sum(daily.values()) != total or not max(daily_uniques, default=0) <= uniques <= sum(daily_uniques):
         raise CollectionError(f"Inconsistent traffic totals for {path}.")
     return total, uniques, daily
@@ -296,8 +309,10 @@ def traffic_metric(repo, metric, token, dates):
 
 def repository_traffic(repositories, token, now):
     midnight = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
-    # GitHub's 14-day API window can touch 15 UTC dates, including today.
-    dates = [utc_string(midnight - timedelta(days=offset)) for offset in range(14, -1, -1)]
+    # A repository's 14-day API window can lag behind other repositories.
+    # Accept a one-day shift of the earliest candidate date, but bound each
+    # response to 15 UTC buckets and reject dates after today.
+    dates = [utc_string(midnight - timedelta(days=offset)) for offset in range(15, -1, -1)]
     totals = Counter()
     daily_views = Counter()
     daily_clones = Counter()
@@ -326,16 +341,22 @@ def repository_traffic(repositories, token, now):
         daily_views.update(view_days)
         daily_clones.update(clone_days)
 
-    # Use the same repository coverage for both metrics. Missing days can be
-    # filled with zero only after validating the API totals for a covered repo.
-    if dates[0] not in daily_views and dates[0] not in daily_clones:
-        dates = dates[1:]
+    # Keep the union when GitHub returns different windows for covered repos.
+    reported_dates = daily_views.keys() | daily_clones.keys()
+    if dates[0] in reported_dates:
+        # A lagged-only response should not imply traffic was measured through
+        # today. Keep at least 14 buckets when GitHub omits quiet dates.
+        cutoff = max(dates[13], max(reported_dates))
+        dates = dates[:dates.index(cutoff) + 1]
+    else:
+        dates = dates[1:] if dates[1] in reported_dates else dates[2:]
+    end = datetime.fromisoformat(dates[-1].replace("Z", "+00:00")) + timedelta(days=1)
     has_data = covered > 0 or not excluded
     keys = ("views", "clones", "summed_repository_unique_visitors", "summed_repository_unique_cloners")
     return {
         "status": "complete" if not excluded else ("partial" if covered else "unavailable"),
         "window_start": dates[0],
-        "window_end_exclusive": utc_string(midnight + timedelta(days=1)),
+        "window_end_exclusive": utc_string(end),
         "public_repository_count": covered + len(excluded),
         "covered_repository_count": covered,
         "excluded_repositories": excluded,

@@ -1,7 +1,7 @@
 """Traffic collection checks with synthetic API responses."""
 
 from contextlib import redirect_stderr
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.message import Message
 from io import BytesIO, StringIO
 import json
@@ -86,6 +86,58 @@ class TrafficTests(unittest.TestCase):
         self.assertEqual(result["window_start"], earlier)
         self.assertEqual(result["daily"][0], {"date": "2026-11-27", "views": 0, "clones": 3})
 
+    def test_live_lagged_window_and_fresh_window_keep_all_reported_buckets(self):
+        # Match the dates observed on the two live repositories, using synthetic counts.
+        lagged_dates = [collector.utc_string(NOW.replace(hour=0) - timedelta(days=offset))
+                        for offset in range(15, 1, -1)]
+        fresh_dates = [collector.utc_string(NOW.replace(hour=0) - timedelta(days=offset))
+                       for offset in range(13, -1, -1)]
+        lagged = [traffic_response(metric, *((d, 2, 1) for d in lagged_dates), uniques=2)
+                  for metric in ("views", "clones")]
+        fresh = [traffic_response(metric, *((d, 3, 2) for d in fresh_dates), uniques=3)
+                 for metric in ("views", "clones")]
+        with patch.object(collector, "fetch", side_effect=lagged):
+            stale = collector.repository_traffic([{"name": "lagged"}], TOKEN, NOW)
+        self.assertEqual(stale["window_start"], "2026-11-26T00:00:00Z")
+        self.assertEqual(stale["window_end_exclusive"], "2026-12-10T00:00:00Z")
+        self.assertEqual(len(stale["daily"]), 14)
+
+        with patch.object(collector, "fetch", side_effect=lagged + fresh):
+            mixed = collector.repository_traffic([{"name": "lagged"}, {"name": "fresh"}], TOKEN, NOW)
+        self.assertEqual(mixed["window_start"], stale["window_start"])
+        self.assertEqual(mixed["window_end_exclusive"], "2026-12-12T00:00:00Z")
+        self.assertEqual(len(mixed["daily"]), 16)
+        self.assertEqual([row["views"] for row in mixed["daily"]], [2] * 2 + [5] * 12 + [3] * 2)
+        self.assertEqual(mixed["totals"], {
+            "views": 70, "clones": 70,
+            "summed_repository_unique_visitors": 5, "summed_repository_unique_cloners": 5,
+        })
+        card = renderer.repository_traffic_card({"repository_traffic": mixed})
+        renderer.validate_svg(card, size=renderer.TRAFFIC_SIZE)
+        for label in ("16 UTC dates", ">Nov 26<", ">Dec 11<"):
+            self.assertIn(label, card)
+
+    def test_date_diagnostics_show_expected_bounds_without_echoing_untrusted_values(self):
+        earliest = "2026-11-26T00:00:00Z"
+        cases = (
+            (("2026-11-25T00:00:00Z",), "2026-11-25T00:00:00Z"),
+            ((LAST_DAY, LAST_DAY), LAST_DAY),
+            ((TOKEN,), "<invalid timestamp>"),
+        )
+        for timestamps, expected in cases:
+            response = traffic_response("views", *((d, 1, 1) for d in timestamps), uniques=1)
+            with self.subTest(expected=expected), patch.object(collector, "fetch", return_value=response):
+                with self.assertRaises(collector.CollectionError) as error:
+                    collector.repository_traffic([{"name": "alpha"}], TOKEN, NOW)
+            self.assertIn(f"traffic date {expected}", str(error.exception))
+            self.assertIn(f"from {earliest} through {LAST_DAY}", str(error.exception))
+            self.assertNotIn(TOKEN, str(error.exception))
+
+        overwide = traffic_response("views", (earliest, 1, 1), (LAST_DAY, 1, 1), uniques=1)
+        with patch.object(collector, "fetch", return_value=overwide):
+            with self.assertRaisesRegex(collector.CollectionError, "span more than 15 UTC buckets"):
+                collector.repository_traffic([{"name": "alpha"}], TOKEN, NOW)
+
     def test_partial_coverage_and_daily_totals_use_the_same_repositories(self):
         names = [{"name": name} for name in ("alpha", "beta", "missing")]
         responses = [
@@ -130,7 +182,7 @@ class TrafficTests(unittest.TestCase):
         for invalid in (
             valid | {"count": 5},
             valid | {"views": valid["views"] * 2},
-            valid | {"views": [valid["views"][0] | {"timestamp": "2026-11-26T00:00:00Z"}]},
+            valid | {"views": [valid["views"][0] | {"timestamp": "2026-12-12T00:00:00Z"}]},
             valid | {"uniques": 5},
             {"count": 0, "uniques": 0},
         ):

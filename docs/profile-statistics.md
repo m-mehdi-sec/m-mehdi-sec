@@ -16,7 +16,7 @@ REST requests for the account, repositories, and language totals are unauthentic
 
 ## Repository traffic
 
-The optional `repository_traffic` snapshot uses GitHub's daily views and clones endpoints for all discovered public repositories owned by `m-mehdi-sec`. GitHub reports a 14-day API window in daily UTC buckets. The response can span 15 UTC dates, including the current date. The chart and its start and end dates include the extra bucket whenever either metric reports it for a covered repository. The current day's figures can grow after collection. Both metrics use the same repositories, each with validated data from both endpoints. [GitHub REST traffic endpoints](https://docs.github.com/en/rest/metrics/traffic)
+The optional `repository_traffic` snapshot uses GitHub's daily views and clones endpoints for all discovered public repositories owned by `m-mehdi-sec`. GitHub reports a 14-day API window in daily UTC buckets. Each response can span up to 15 UTC dates. Live responses can end on different dates, so the collector allows the earliest expected bucket to shift back one day. The chart includes all validated dates and can span 16 UTC dates when delayed and current windows overlap. A chart point sums the traffic GitHub returned for that date. Repositories whose response windows omit the date do not contribute to that point. Both metrics use the same repositories, each with validated data from both endpoints. [GitHub REST traffic endpoints](https://docs.github.com/en/rest/metrics/traffic)
 
 | Metric | Definition |
 | --- | --- |

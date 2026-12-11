@@ -319,8 +319,8 @@ def traffic_data(traffic):
     start = utc_date(traffic.get("window_start"), "Traffic window start")
     end = utc_date(traffic.get("window_end_exclusive"), "Traffic window end")
     days = (end - start).days
-    if start.time() != time.min or end.time() != time.min or days not in (14, 15):
-        raise ValueError("Traffic must cover 14 or 15 UTC date buckets.")
+    if start.time() != time.min or end.time() != time.min or not 14 <= days <= 16:
+        raise ValueError("Traffic must cover 14 to 16 UTC date buckets across the reported windows.")
     rows = traffic.get("daily")
     totals = traffic.get("totals")
     if not isinstance(rows, list) or len(rows) != days or not isinstance(totals, dict):
