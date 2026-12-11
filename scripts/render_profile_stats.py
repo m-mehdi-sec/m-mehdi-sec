@@ -157,7 +157,7 @@ def card(title, description, prefix, icon, body, extra_defs=""):
 
 
 def github_card(snapshot):
-    title = "Muhammad Mehdi's GitHub"
+    title = "GitHub Activity"
     icon = f'  <path transform="translate(32 28)" fill="#FFFFFF" d="{GITHUB_ICON}"/>'
     if snapshot is None:
         contribution, repositories, projects = ("Unavailable",) * 3
@@ -190,9 +190,11 @@ def github_card(snapshot):
   <g class="motion" transform="rotate(-42 132 158)">
     <animateTransform attributeName="transform" type="rotate" from="-42 132 158" to="318 132 158"
                       dur="22s" repeatCount="indefinite"/>
-    <circle cx="132" cy="158" r="67" transform="rotate(-118 132 158)" fill="none"
-            stroke="#72E4FC" stroke-opacity=".72" stroke-width="2.2" stroke-linecap="round"
-            stroke-dasharray="33 387.973"/>
+    <path d="M101 98.6
+             Q115 88.5 132 88.8
+             L132 93.2
+             Q115 91 101 98.6 Z"
+          fill="#72E4FC" fill-opacity=".85"/>
     <circle cx="132" cy="91" r="6" fill="#61E7FA" fill-opacity=".18"/>
     <circle cx="132" cy="91" r="2.6" fill="#D1FCFF"/>
   </g>

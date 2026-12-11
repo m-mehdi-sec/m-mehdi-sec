@@ -221,9 +221,9 @@
     <text id="profile-name" class="name" x="348" y="130" fill="#F5F9FF" fill-opacity="1" opacity="1">Muhammad Mehdi</text>
 
     <g transform="translate(350 151)">
-      <rect width="352" height="1" fill="url(#divider)"/>
-      <rect width="39" height="2" y="-.5" rx="1" fill="#78effb" opacity=".87"/>
-      <rect class="motion" width="352" height="1.6" y="-.3" fill="url(#divider-shine)"/>
+      <rect width="352" height="1.5" rx=".75" fill="url(#divider)"/>
+
+      <rect class="motion" width="352" height="1.5" rx=".75" fill="url(#divider-shine)"/>
     </g>
 
     <text class="role" x="348" y="191" fill="#e1edf5">IT Security Developer Student</text>

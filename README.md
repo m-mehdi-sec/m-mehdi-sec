@@ -54,7 +54,7 @@ I'm an IT Security Developer student at EC Utbildning, Sweden, with a particular
 
 <table>
   <tr>
-    <td align="center" valign="bottom" width="160"><img src="assets/icons/active-directory.png" height="42" alt=""><br>Active Directory Domain Services</td>
+    <td align="center" valign="bottom" width="160"><img src="assets/icons/active-directory.png" height="42" alt=""><br>Active Directory</td>
     <td align="center" valign="bottom" width="160"><img src="assets/icons/microsoft-entra-id.png" height="42" alt=""><br>Microsoft Entra ID</td>
     <td align="center" valign="bottom" width="160"><img src="assets/icons/microsoft-intune.png" height="42" alt=""><br>Microsoft Intune</td>
     <td align="center" valign="bottom" width="160"><img src="assets/icons/microsoft-defender.png" height="42" alt=""><br>Microsoft Defender</td>

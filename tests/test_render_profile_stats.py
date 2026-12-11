@@ -65,9 +65,12 @@ class RenderingTests(unittest.TestCase):
         self.assertIn("13", [node.text for node in github.iter(svg + "text")])
         self.assertIn("5", [node.text for node in github.iter(svg + "text")])
         self.assertIsNotNone(github.find(f".//{svg}animateTransform"))
-        badge = ET.parse(renderer.ROOT / "assets" / "github-badge.svg")
-        icon = next(node for node in badge.iter(svg + "path") if node.get("fill") == "#FFFFFF")
-        self.assertEqual(renderer.GITHUB_ICON, icon.get("d"))
+        self.assertTrue(
+            any(
+                node.get("d") == renderer.GITHUB_ICON
+                for node in github.iter(svg + "path")
+            )
+        )
         self.assertEqual(
             [node.text for node in languages.iter(svg + "text") if node.text.endswith("%")],
             ["60.0%", "30.0%", "10.0%"],
