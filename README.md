@@ -21,34 +21,50 @@
 
 ## Tech Stack
 
+Technologies and tools used in academic projects, hands-on security labs and personal development projects.
+
 ### Languages & Development
 
 Scripting, security tool development, automation and version control.
 
 <table>
   <tr>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/python.svg" height="42" alt=""><br>Python™</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/powershell.svg" height="42" alt=""><br>PowerShell</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/bash.svg" height="42" alt=""><br>Bash</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/git.svg" height="42" alt=""><br>Git™</td>
-    <td align="center" valign="bottom" width="125" height="90"><a href="https://github.com/m-mehdi-sec"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-dark.svg"><img src="assets/icons/github.svg" height="42" alt="GitHub profile"></picture></a><br>GitHub</td>
-    <td align="center" valign="bottom" width="125" height="90"><a href="https://code.visualstudio.com/"><img src="assets/icons/visual-studio-code.svg" height="42" alt="Visual Studio Code website"></a><br>Visual Studio Code</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/python.svg" height="42" alt=""><br>Python™</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/powershell.svg" height="42" alt=""><br>PowerShell</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/bash.svg" height="42" alt=""><br>Bash</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/git.svg" height="42" alt=""><br>Git™</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://github.com/m-mehdi-sec"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-dark.svg"><img src="assets/icons/github.svg" height="42" alt="GitHub profile"></picture></a><br>GitHub</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://code.visualstudio.com/"><img src="assets/icons/visual-studio-code.svg" height="42" alt="Visual Studio Code website"></a><br>Visual Studio Code</td>
   </tr>
 </table>
 
-### Security & Network Technologies
+---
 
-Threat detection, network monitoring, vulnerability assessment and security testing.
+### Cybersecurity & Network Security
+
+Threat detection, intrusion detection and prevention, network analysis, vulnerability assessment and penetration testing.
 
 <table>
   <tr>
-    <td align="center" valign="bottom" width="125" height="90"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/wazuh-dark.svg"><img src="assets/icons/wazuh.svg" height="42" alt=""></picture><br>Wazuh</td>
-    <td align="center" valign="bottom" width="125" height="90"><a href="https://opnsense.org/"><img src="assets/icons/opnsense.svg" height="42" alt="OPNsense website"></a><br>OPNsense®</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/wireshark.png" height="42" alt=""><br>Wireshark</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/nessus.png" width="150" alt=""><br>Nessus</td>
-    <td align="center" valign="bottom" width="125" height="90"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/kali-linux-dark.svg"><img src="assets/icons/kali-linux.svg" height="42" alt=""></picture><br>Kali Linux™</td>
+    <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/wazuh-dark.svg"><img src="assets/icons/wazuh.svg" height="42" alt=""></picture><br>Wazuh</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://opnsense.org/"><img src="assets/icons/opnsense.svg" height="42" alt="OPNsense website"></a><br>OPNsense®</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/suricata.png" height="42" alt=""><br>Suricata</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/wireshark.png" height="42" alt=""><br>Wireshark</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/nessus.png" width="150" alt=""><br>Nessus</td>
   </tr>
 </table>
+
+<table>
+<tr>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/nmap.png" height="42" alt=""><br>Nmap</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/metasploit.png" height="42" alt=""><br>Metasploit</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/burp-suite.png" height="42" alt=""><br>Burp Suite</td>
+    <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/kali-linux-dark.svg"><img src="assets/icons/kali-linux.svg" height="42" alt=""></picture><br>Kali Linux™</td>
+    <td width="150">&nbsp;</td>
+  </tr>
+</table>
+
+---
 
 ### Systems, Infrastructure & Microsoft Security
 
@@ -56,19 +72,25 @@ Identity security, endpoint protection, system hardening and virtualized lab env
 
 <table>
   <tr>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/active-directory.png" height="42" alt=""><br>Active Directory</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/microsoft-entra-id.png" height="42" alt=""><br>Microsoft Entra ID</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/microsoft-intune.png" height="42" alt=""><br>Microsoft Intune</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/microsoft-defender.png" height="42" alt=""><br>Microsoft Defender</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/windows-server.png" height="42" alt="Windows logo"><br>Windows Server</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/hyper-v.png" width="128" alt=""><br>Hyper-V</td>
-  </tr>
-  <tr>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/sysmon.png" height="42" alt="Sysinternals Suite logo"><br>Sysmon</td>
-    <td align="center" valign="bottom" width="125" height="90"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ubuntu.svg"><img src="assets/icons/ubuntu-light.svg" height="42" alt=""></picture><br>Ubuntu</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/linux.svg" height="42" alt="Tux"><br>Linux</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/active-directory.png" height="42" alt=""><br>Active Directory</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/microsoft-entra-id.png" height="42" alt=""><br>Microsoft Entra ID</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/microsoft-intune.png" height="42" alt=""><br>Microsoft Intune</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/microsoft-defender.png" height="42" alt=""><br>Microsoft Defender</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/windows-server.png" height="42" alt="Windows logo"><br>Windows Server</td>
   </tr>
 </table>
+
+<table>
+<tr>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/hyper-v.png" width="128" alt=""><br>Hyper-V</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/sysmon.png" height="42" alt="Sysinternals Suite logo"><br>Sysmon</td>
+    <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ubuntu.svg"><img src="assets/icons/ubuntu-light.svg" height="42" alt=""></picture><br>Ubuntu</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/linux.svg" height="42" alt="Tux"><br>Linux</td>
+    <td width="150">&nbsp;</td>
+  </tr>
+</table>
+
+---
 
 ### AI & Local Language Models
 
@@ -76,8 +98,11 @@ Local AI integration for security log analysis and AI-assisted security workflow
 
 <table>
   <tr>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/ollama.png" height="42" alt=""><br>Ollama</td>
-    <td align="center" valign="bottom" width="125" height="90"><img src="assets/icons/qwen.png" height="42" alt=""><br>Qwen</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/ollama.png" height="42" alt=""><br>Ollama</td>
+    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/qwen.png" height="42" alt=""><br>Qwen</td>
+    <td width="150">&nbsp;</td>
+    <td width="150">&nbsp;</td>
+    <td width="150">&nbsp;</td>
   </tr>
 </table>
 
