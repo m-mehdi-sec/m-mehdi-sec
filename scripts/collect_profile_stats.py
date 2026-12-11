@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 import time as clock
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -43,6 +43,14 @@ class CollectionError(Exception):
     """A complete, trustworthy snapshot could not be collected."""
 
 
+class GitHubHTTPError(CollectionError):
+    def __init__(self, path, status, *, rate_limited):
+        self.status = status
+        self.rate_limited = rate_limited
+        detail = " (rate limited)" if rate_limited else ""
+        super().__init__(f"GitHub returned HTTP {status}{detail} for {path}.")
+
+
 class NoRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -58,8 +66,9 @@ def fetch(path, *, query=None, token=None, raw=False):
         "X-GitHub-Api-Version": API_VERSION,
     }
     body = None
-    if query is not None:
+    if token is not None:
         headers["Authorization"] = f"Bearer {token}"
+    if query is not None:
         headers["Content-Type"] = "application/json"
         body = json.dumps(query).encode("utf-8")
     request = Request(API_URL + path, data=body, headers=headers)
@@ -74,19 +83,26 @@ def fetch(path, *, query=None, token=None, raw=False):
             retry_after = error.headers.get("Retry-After", "")
             reset = error.headers.get("X-RateLimit-Reset", "")
             exhausted = error.headers.get("X-RateLimit-Remaining") == "0"
-            error.close()
-            retryable = status in {429, 500, 502, 503, 504} or (
-                status == 403 and (bool(retry_after) or exhausted)
-            )
+            rate_limited = status == 429 or (status == 403 and (bool(retry_after) or exhausted))
+            with error:
+                # GitHub can signal a secondary limit in a 403 body without a retry header.
+                if status == 403 and not rate_limited and token is not None and query is None:
+                    try:
+                        rate_limited = b"rate limit" in error.read(8192).lower()
+                    except (OSError, http.client.HTTPException):
+                        raise CollectionError(f"Could not classify GitHub HTTP 403 for {path}.") from None
+            retryable = rate_limited or status in {500, 502, 503, 504}
             if retry_after.isdecimal():
                 delay = max(delay, int(retry_after))
-            elif status == 429 and not exhausted:
-                delay = 60
+            elif rate_limited and not exhausted:
+                delay = 60 * (2 ** attempt)
+            elif rate_limited and not reset.isdecimal():
+                delay = 61
             if status in {403, 429} and exhausted and reset.isdecimal():
                 delay = max(delay, int(reset) - int(clock.time()) + 1)
             if not retryable or attempt == 2 or delay > 60:
-                raise CollectionError(f"GitHub returned HTTP {status} for {path}.") from None
-        except (URLError, TimeoutError, ConnectionError, http.client.HTTPException):
+                raise GitHubHTTPError(path, status, rate_limited=rate_limited) from None
+        except (OSError, http.client.HTTPException):
             if attempt == 2:
                 raise CollectionError(f"Could not complete the request for {path}.") from None
         except ValueError:
@@ -251,13 +267,94 @@ def project_languages(repositories, types):
     return count, dict(total)
 
 
-def collect(token):
+def traffic_metric(repo, metric, token, dates):
+    path = f"/repos/{LOGIN}/{quote(repo, safe='')}/traffic/{metric}?per=day"
+    response = as_dict(fetch(path, token=token), path)
+    total = as_count(response.get("count"), path)
+    uniques = as_count(response.get("uniques"), path)
+    rows = response.get(metric)
+    if not isinstance(rows, list) or len(rows) > len(dates):
+        raise CollectionError(f"Invalid daily traffic rows for {path}.")
+
+    daily = {}
+    daily_uniques = []
+    for row in rows:
+        row = as_dict(row, path)
+        timestamp = row.get("timestamp")
+        if not isinstance(timestamp, str) or timestamp not in dates or timestamp in daily:
+            raise CollectionError(f"Invalid, duplicate, or out-of-window traffic date for {path}.")
+        daily[timestamp] = as_count(row.get("count"), path)
+        unique = as_count(row.get("uniques"), path)
+        if unique > daily[timestamp]:
+            raise CollectionError(f"Inconsistent daily traffic counts for {path}.")
+        daily_uniques.append(unique)
+
+    if sum(daily.values()) != total or not max(daily_uniques, default=0) <= uniques <= sum(daily_uniques):
+        raise CollectionError(f"Inconsistent traffic totals for {path}.")
+    return total, uniques, daily
+
+
+def repository_traffic(repositories, token, now):
+    midnight = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
+    # GitHub's 14-day API window can touch 15 UTC dates, including today.
+    dates = [utc_string(midnight - timedelta(days=offset)) for offset in range(14, -1, -1)]
+    totals = Counter()
+    daily_views = Counter()
+    daily_clones = Counter()
+    excluded = []
+    covered = 0
+    for repo in repositories:
+        name = repo["name"]
+        try:
+            views, visitors, view_days = traffic_metric(name, "views", token, dates)
+            clones, cloners, clone_days = traffic_metric(name, "clones", token, dates)
+        except GitHubHTTPError as error:
+            if error.rate_limited or error.status not in {403, 404}:
+                raise
+            reason = "access_denied" if error.status == 403 else "access_or_not_found"
+            excluded.append({
+                "repository": name,
+                "http_status": error.status,
+                "reason": reason,
+            })
+            print(f"Traffic excluded for {name}: HTTP {error.status} ({reason}).", file=sys.stderr)
+            continue
+        covered += 1
+        totals.update(views=views, clones=clones,
+                      summed_repository_unique_visitors=visitors,
+                      summed_repository_unique_cloners=cloners)
+        daily_views.update(view_days)
+        daily_clones.update(clone_days)
+
+    # Use the same repository coverage for both metrics. Missing days can be
+    # filled with zero only after validating the API totals for a covered repo.
+    if dates[0] not in daily_views and dates[0] not in daily_clones:
+        dates = dates[1:]
+    has_data = covered > 0 or not excluded
+    keys = ("views", "clones", "summed_repository_unique_visitors", "summed_repository_unique_cloners")
+    return {
+        "status": "complete" if not excluded else ("partial" if covered else "unavailable"),
+        "window_start": dates[0],
+        "window_end_exclusive": utc_string(midnight + timedelta(days=1)),
+        "public_repository_count": covered + len(excluded),
+        "covered_repository_count": covered,
+        "excluded_repositories": excluded,
+        "totals": {key: totals[key] for key in keys} if has_data else None,
+        "daily": [
+            {"date": timestamp[:10], "views": daily_views[timestamp], "clones": daily_clones[timestamp]}
+            for timestamp in dates
+        ] if has_data else None,
+        "unique_counts_note": "Sums of GitHub's per-repository unique counts, not globally unique individuals.",
+    }
+
+
+def collect(token, traffic_token=None):
     now = datetime.now(timezone.utc)
     contribution_stats = contributions(token, now)
     public_count, repositories = public_repositories()
     types = language_types(fetch(LINGUIST_PATH, raw=True))
     code_project_count, language_bytes = project_languages(repositories, types)
-    return {
+    snapshot = {
         "schema_version": 1,
         "github_login": LOGIN,
         "collected_at": utc_string(now),
@@ -267,6 +364,23 @@ def collect(token):
         "language_bytes": language_bytes,
         "language_total_bytes": sum(language_bytes.values()),
     }
+    if traffic_token:
+        try:
+            if not re.fullmatch(r"[!-~]+", traffic_token):
+                raise CollectionError("Invalid PROFILE_TRAFFIC_TOKEN format.")
+            traffic = repository_traffic(repositories, traffic_token, datetime.now(timezone.utc))
+        except (CollectionError, OSError) as error:
+            reason = str(error) if isinstance(error, CollectionError) else "Traffic request failed."
+            print(f"Repository traffic unavailable: {reason}", file=sys.stderr)
+            traffic = {"status": "unavailable", "reason": reason, "totals": None, "daily": None}
+        else:
+            print(
+                f'Traffic coverage: {traffic["covered_repository_count"]} of '
+                f'{traffic["public_repository_count"]} public repositories.',
+                file=sys.stderr,
+            )
+        snapshot["repository_traffic"] = traffic
+    return snapshot
 
 
 def write_snapshot(path, snapshot):
@@ -293,7 +407,7 @@ def main():
     if not token:
         parser.exit(1, "Set GITHUB_TOKEN in the environment for the GitHub GraphQL API.\n")
     try:
-        snapshot = collect(token)
+        snapshot = collect(token, os.environ.get("PROFILE_TRAFFIC_TOKEN", "").strip())
         write_snapshot(args.output, snapshot)
     except (CollectionError, OSError) as error:
         print(f"Profile statistics update failed: {error}", file=sys.stderr)

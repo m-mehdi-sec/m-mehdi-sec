@@ -35,7 +35,7 @@
         fill="none" stroke="url(#languages-edge)" stroke-width="1.5"/>
   <path d="M25 3h450" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <rect x="26" y="22" width="36" height="36" rx="9" fill="#091625" stroke="#416A81"/>
-  <path d="m41 35-5 5 5 5m6-10 5 5-5 5m-2-12-2 14" fill="none"
+  <path d="M39 35.5 34.5 40 39 44.5 M49 35.5 53.5 40 49 44.5 M46 33 42 47" fill="none"
         stroke="#8CE9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="74" y="47" fill="#F5F9FF" font-size="21" font-weight="700">Programming Languages</text>
   <path d="M28 71h444" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>

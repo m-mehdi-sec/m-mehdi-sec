@@ -21,6 +21,14 @@ HEIGHT = 300
 BAR_WIDTH = WIDTH - 56
 MAX_LANGUAGE_ROWS = 5
 CARD_NAMES = ("github-stats.svg", "languages.svg")
+TRAFFIC_CARD = "repository-traffic.svg"
+TRAFFIC_SIZE = (1000, 400)
+TRAFFIC_METRICS = (
+    ("views", "Views", "#8CE9F9"),
+    ("summed_repository_unique_visitors", "Unique visitors", "#BBD5E5"),
+    ("clones", "Clones", "#8CDEB1"),
+    ("summed_repository_unique_cloners", "Unique cloners", "#BBD5E5"),
+)
 
 # GitHub Primer Octicons mark-github-24, also used in assets/github-badge.svg.
 GITHUB_ICON = (
@@ -111,9 +119,10 @@ def read_snapshot(path):
     return snapshot
 
 
-def card(title, description, prefix, icon, body, extra_defs=""):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}"
-     viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="{prefix}-title {prefix}-description">
+def card(title, description, prefix, icon, body, extra_defs="", *, size=(WIDTH, HEIGHT)):
+    width, height = size
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
+     viewBox="0 0 {width} {height}" role="img" aria-labelledby="{prefix}-title {prefix}-description">
   <title id="{prefix}-title">{escape(title)}</title>
   <desc id="{prefix}-description">{escape(description)}</desc>
   <style>
@@ -141,15 +150,15 @@ def card(title, description, prefix, icon, body, extra_defs=""):
     </radialGradient>
 {extra_defs}
   </defs>
-  <rect x="1" y="1" width="498" height="298" rx="18" fill="url(#{prefix}-background)"/>
-  <rect x="1" y="1" width="498" height="298" rx="18" fill="url(#{prefix}-halo)"/>
-  <rect x="1" y="1" width="498" height="298" rx="18"
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="url(#{prefix}-background)"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="url(#{prefix}-halo)"/>
+  <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18"
         fill="none" stroke="url(#{prefix}-edge)" stroke-width="1.5"/>
-  <path d="M25 3h450" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
+  <path d="M25 3h{width - 50}" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <rect x="26" y="22" width="36" height="36" rx="9" fill="#091625" stroke="#416A81"/>
 {icon}
   <text x="74" y="47" fill="#F5F9FF" font-size="21" font-weight="700">{escape(title)}</text>
-  <path d="M28 71h444" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
+  <path d="M28 71h{width - 56}" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 71h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
 {body}
 </svg>
@@ -282,7 +291,7 @@ def distribution(languages):
 
 
 def languages_card(snapshot):
-    icon = """  <path d="m41 35-5 5 5 5m6-10 5 5-5 5m-2-12-2 14" fill="none"
+    icon = """  <path d="M39 35.5 34.5 40 39 44.5 M49 35.5 53.5 40 49 44.5 M46 33 42 47" fill="none"
         stroke="#8CE9F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>"""
     title = "Programming Languages"
     extra_defs = ""
@@ -305,10 +314,179 @@ def languages_card(snapshot):
     return card(title, description, "languages", icon, body, extra_defs)
 
 
-def validate_svg(source):
+def traffic_data(traffic):
+    """Validate the chart data before writing any traffic totals to the card."""
+    start = utc_date(traffic.get("window_start"), "Traffic window start")
+    end = utc_date(traffic.get("window_end_exclusive"), "Traffic window end")
+    days = (end - start).days
+    if start.time() != time.min or end.time() != time.min or days not in (14, 15):
+        raise ValueError("Traffic must cover 14 or 15 UTC date buckets.")
+    rows = traffic.get("daily")
+    totals = traffic.get("totals")
+    if not isinstance(rows, list) or len(rows) != days or not isinstance(totals, dict):
+        raise ValueError("Traffic totals or daily rows are missing.")
+    dates = [start.date() + timedelta(days=index) for index in range(days)]
+    series = {"views": [], "clones": []}
+    for row, date in zip(rows, dates):
+        if not isinstance(row, dict) or row.get("date") != date.isoformat():
+            raise ValueError("Traffic dates must be consecutive and ordered.")
+        for key in series:
+            series[key].append(count(row.get(key), f"Daily {key}"))
+    totals = {key: count(totals.get(key), label) for key, label, _ in TRAFFIC_METRICS}
+    if (
+        any(totals[key] != sum(values) for key, values in series.items())
+        or totals["summed_repository_unique_visitors"] > totals["views"]
+        or totals["summed_repository_unique_cloners"] > totals["clones"]
+    ):
+        raise ValueError("Traffic counts are inconsistent.")
+    return totals, dates, series
+
+
+def traffic_chart(dates, series):
+    left, right, top, bottom = 105, 944, 202, 321
+    peak = max(max(values) for values in series.values())
+    target = max(1, (peak + 3) // 4)
+    magnitude = 10 ** (len(str(target)) - 1)
+    step = next(multiple * magnitude for multiple in (1, 2, 5, 10) if multiple * magnitude >= target)
+    ticks = max(1, (peak + step - 1) // step)
+    ceiling = ticks * step
+    positions = [left + index * (right - left) / (len(dates) - 1) for index in range(len(dates))]
+
+    chart = ['  <g fill="#BBD5E5" font-size="13">']
+    for index in range(ticks + 1):
+        y = bottom - index * (bottom - top) / ticks
+        opacity = ".52" if index == 0 else ".22"
+        value = index * step
+        digits = str(value)
+        label = f"{value:,}" if value < 1_000_000 else f"{digits[0]}.{digits[1]}e{len(digits) - 1}"
+        chart.append(f"""    <path d="M{left} {y:.2f}H{right}" stroke="#60839C" stroke-opacity="{opacity}"/>
+    <text x="91" y="{y + 4:.2f}" text-anchor="end">{label}</text>""")
+    for x, date in zip(positions, dates):
+        chart.append(f'    <text x="{x:.2f}" y="344" text-anchor="middle">{date:%b %d}</text>')
+    chart.append("  </g>")
+
+    traces = []
+    for key, _, color in TRAFFIC_METRICS:
+        if key not in series:
+            continue
+        points = " ".join(
+            f"{x:.2f},{bottom - value / ceiling * (bottom - top):.2f}"
+            for x, value in zip(positions, series[key])
+        )
+        dash = ' stroke-dasharray="6 5"' if key == "clones" else ""
+        traces.append(f'    <polyline points="{points}" stroke="{color}"{dash}/>')
+    lines = "\n".join(traces)
+    chart.append(f"""  <g class="still" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+{lines}
+  </g>
+  <g class="motion" clip-path="url(#traffic-chart-reveal)" fill="none" stroke-width="2.5"
+     stroke-linecap="round" stroke-linejoin="round">
+{lines}
+  </g>""")
+    return "\n".join(chart)
+
+
+def repository_traffic_card(snapshot, *, previous=None):
+    snapshot = snapshot or {}
+    traffic = snapshot.get("repository_traffic")
+    traffic = traffic if isinstance(traffic, dict) else {}
+    status = traffic.get("status")
+    eligible = traffic.get("public_repository_count")
+    covered = traffic.get("covered_repository_count")
+    has_coverage = type(eligible) is type(covered) is int and 0 <= covered <= eligible
+    coverage = "Repository coverage unavailable"
+    if has_coverage:
+        coverage = f"{covered:,} of {eligible:,} public repos covered"
+    elif type(snapshot.get("public_repository_count")) is int:
+        coverage += f' · {snapshot["public_repository_count"]:,} public repos'
+
+    totals = None
+    if has_coverage and (
+        (status == "complete" and covered == eligible) or (status == "partial" and 0 < covered < eligible)
+    ):
+        try:
+            totals, dates, series = traffic_data(traffic)
+        except ValueError:
+            coverage = "Repository coverage unavailable"
+
+    if totals is None and previous is not None:
+        try:
+            retained = previous.read_bytes().decode("utf-8")
+            validate_svg(retained, size=TRAFFIC_SIZE)
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, ET.ParseError):
+            print("Previous Repository Traffic SVG could not be validated. Rendering the unavailable card.",
+                  file=sys.stderr)
+        else:
+            print("Current traffic data unavailable. Retaining the previous Repository Traffic SVG.",
+                  file=sys.stderr)
+            return retained
+
+    indicator = "Unavailable"
+    status_color = "#C0D4E3"
+    chart = """  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="500" y="248" text-anchor="middle" fill="#F5F9FF" font-size="20" font-weight="650">Traffic data unavailable</text>
+  <text x="500" y="275" text-anchor="middle" fill="#BBD5E5" font-size="15">Daily traffic will appear when a valid snapshot is available.</text>"""
+    chart_defs = ""
+    summary = "Traffic data unavailable."
+    if totals is not None:
+        indicator, status_color = ("Partial data", "#F1CE89") if status == "partial" else ("Complete", "#8CDEB1")
+        chart = f"""  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · {len(dates)} UTC dates</text>
+  <path d="M774 177h21" stroke="#8CE9F9" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="804" y="182" fill="#D6E8F4" font-size="14">Views</text>
+  <path d="M867 177h21" stroke="#8CDEB1" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <text x="897" y="182" fill="#D6E8F4" font-size="14">Clones</text>
+""" + traffic_chart(dates, series)
+        chart_defs = """    <clipPath id="traffic-chart-reveal">
+      <rect x="101" y="197" width="847" height="130">
+        <animate attributeName="width" from="0" to="847" dur="1.1s" fill="freeze"/>
+      </rect>
+    </clipPath>
+"""
+        metrics = ", ".join(f"{label.lower()}: {totals[key]:,}" for key, label, _ in TRAFFIC_METRICS)
+        summary = f"{indicator}. {dates[0]:%b %d} to {dates[-1]:%b %d, %Y} (UTC). {metrics}."
+
+    tiles = []
+    for index, (key, label, color) in enumerate(TRAFFIC_METRICS):
+        x = 28 + index * 240
+        value = f"{totals[key]:,}" if totals is not None else "—"
+        size = min(27, max(1, 320 // len(value)))
+        tiles.append(f"""  <rect x="{x}" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="{x + 16}" y="106" fill="{color}" font-size="14" font-weight="600">{label}</text>
+  <text x="{x + 16}" y="133" fill="#F5F9FF" font-size="{size}" font-weight="700"
+        style="font-variant-numeric: tabular-nums">{value}</text>""")
+    icon = """  <path d="M33 40h5l3-7 6 14 3-7h5" fill="none" stroke="#8CE9F9"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/>"""
+    defs = """    <linearGradient id="traffic-reflection" gradientUnits="userSpaceOnUse" x1="30" x2="310" y1="71" y2="71">
+      <stop stop-color="#8CE9F9" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#8CE9F9" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8CE9F9" stop-opacity="0"/>
+    </linearGradient>
+""" + chart_defs
+    note = "Unique counts are summed per repository; people may be counted more than once."
+    schedule = "Scheduled every 6 hours"
+    description = f"{summary} {coverage}. {note} {schedule}."
+    metric_tiles = "\n".join(tiles)
+    body = f"""  <text x="972" y="36" text-anchor="end" fill="{status_color}" font-size="14" font-weight="700">{indicator}</text>
+  <text x="972" y="54" text-anchor="end" fill="#BBD5E5" font-size="13">{coverage}</text>
+  <path class="motion" d="M30 71h280" stroke="url(#traffic-reflection)" stroke-width="1.5" opacity=".3">
+    <animate attributeName="opacity" values=".3;.85;.3;.3" keyTimes="0;.18;.36;1" dur="12s" repeatCount="indefinite"/>
+  </path>
+{metric_tiles}
+{chart}
+  <path d="M28 364h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
+  <text x="28" y="384" fill="#BBD5E5" font-size="13">{note}</text>
+  <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">{schedule}</text>"""
+    return card("Repository Traffic", description, "traffic", icon, body, defs, size=TRAFFIC_SIZE)
+
+
+def validate_svg(source, *, size=(WIDTH, HEIGHT)):
     root = ET.fromstring(source)
+    width, height = size
     dimensions = (root.get("width"), root.get("height"), root.get("viewBox"))
-    if root.tag != SVG + "svg" or dimensions != (str(WIDTH), str(HEIGHT), f"0 0 {WIDTH} {HEIGHT}"):
+    if root.tag != SVG + "svg" or dimensions != (str(width), str(height), f"0 0 {width} {height}"):
         raise ValueError("Generated card has invalid SVG dimensions.")
     elements = list(root.iter())
     ids = [node.get("id") for node in elements if node.get("id")]
@@ -338,8 +516,8 @@ def validate_svg(source):
 def write_cards(cards, output_dir):
     if not cards:
         return
-    for source in cards.values():
-        validate_svg(source)
+    for name, source in cards.items():
+        validate_svg(source, size=TRAFFIC_SIZE if name == TRAFFIC_CARD else (WIDTH, HEIGHT))
     output_dir.mkdir(parents=True, exist_ok=True)
     # Windows replacements keep the staged file's ACL. Stage beside the final
     # cards so they inherit the output directory's permissions.
@@ -380,10 +558,16 @@ def main():
     mode.add_argument("--input", type=Path, help="Verified profile-stats.json snapshot")
     mode.add_argument("--initialize", action="store_true", help="Create missing unavailable cards")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "assets", help="Target directory")
+    parser.add_argument(
+        "--previous-traffic-card", type=Path,
+        help="Traffic SVG to retain on missing or invalid data (defaults to the copy in the output directory)",
+    )
     args = parser.parse_args()
     try:
         snapshot = None if args.initialize else read_snapshot(args.input)
         cards = dict(zip(CARD_NAMES, (github_card(snapshot), languages_card(snapshot))))
+        previous = args.previous_traffic_card or args.output_dir / TRAFFIC_CARD
+        cards[TRAFFIC_CARD] = repository_traffic_card(snapshot, previous=previous)
         if args.initialize:
             cards = {name: source for name, source in cards.items() if not (args.output_dir / name).exists()}
         write_cards(cards, args.output_dir)

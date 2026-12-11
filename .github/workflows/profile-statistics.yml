@@ -30,19 +30,22 @@ jobs:
       - name: Collect GitHub statistics
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
+          PROFILE_TRAFFIC_TOKEN: ${{ secrets.PROFILE_TRAFFIC_TOKEN }}
         run: python3 scripts/collect_profile_stats.py --output "$RUNNER_TEMP/profile-stats/profile-stats.json"
 
-      - name: Render both SVG cards
+      - name: Render and validate all three SVG cards
         run: |
           python3 scripts/render_profile_stats.py \
             --input "$RUNNER_TEMP/profile-stats/profile-stats.json" \
+            --previous-traffic-card assets/repository-traffic.svg \
             --output-dir "$RUNNER_TEMP/profile-stats"
 
       - name: Compare the rendered cards with the checkout
         id: compare
         run: |
           if cmp -s "$RUNNER_TEMP/profile-stats/github-stats.svg" assets/github-stats.svg &&
-             cmp -s "$RUNNER_TEMP/profile-stats/languages.svg" assets/languages.svg; then
+             cmp -s "$RUNNER_TEMP/profile-stats/languages.svg" assets/languages.svg &&
+             cmp -s "$RUNNER_TEMP/profile-stats/repository-traffic.svg" assets/repository-traffic.svg; then
             echo 'changed=false' >> "$GITHUB_OUTPUT"
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
@@ -57,6 +60,7 @@ jobs:
             ${{ runner.temp }}/profile-stats/profile-stats.json
             ${{ runner.temp }}/profile-stats/github-stats.svg
             ${{ runner.temp }}/profile-stats/languages.svg
+            ${{ runner.temp }}/profile-stats/repository-traffic.svg
           if-no-files-found: error
 
   publish:
@@ -79,23 +83,37 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: true
 
-      - name: Commit and push changed cards
+      - name: Validate, commit and push changed cards
         run: |
           if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
             echo "::notice::The default branch advanced after collection. Skipping this snapshot."
             exit 0
           fi
 
-          cp -- "$RUNNER_TEMP/profile-stats/github-stats.svg" assets/github-stats.svg
-          cp -- "$RUNNER_TEMP/profile-stats/languages.svg" assets/languages.svg
-          git add -- assets/github-stats.svg assets/languages.svg
+          cards_dir="$RUNNER_TEMP/profile-stats"
+          python3 -B - "$cards_dir" <<'PY'
+          from pathlib import Path
+          import sys
+          from scripts.render_profile_stats import CARD_NAMES, TRAFFIC_CARD, TRAFFIC_SIZE, validate_svg
 
-          if git diff --cached --quiet -- assets/github-stats.svg assets/languages.svg; then
-            echo "Both statistics cards are unchanged."
+          cards_dir = Path(sys.argv[1])
+          for name in CARD_NAMES:
+              validate_svg((cards_dir / name).read_bytes())
+          validate_svg((cards_dir / TRAFFIC_CARD).read_bytes(), size=TRAFFIC_SIZE)
+          PY
+
+          cards=(assets/github-stats.svg assets/languages.svg assets/repository-traffic.svg)
+          for card in "${cards[@]}"; do
+            cp -- "$cards_dir/${card##*/}" "$card"
+          done
+          git add -- "${cards[@]}"
+
+          if git diff --cached --quiet -- "${cards[@]}"; then
+            echo "All statistics cards are unchanged."
             exit 0
           fi
 
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "Update profile statistics cards" -- assets/github-stats.svg assets/languages.svg
+              commit -m "Update profile statistics cards" -- "${cards[@]}"
           git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"

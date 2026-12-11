@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="272" height="88" viewBox="0 0 272 88"
+     role="img" aria-labelledby="card-title card-description">
+  <title id="card-title">Discord</title>
+  <desc id="card-description">Community &amp; collaboration</desc>
+  <style>
+    .reflection { opacity: 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .reflection { animation: sweep 12s 2s ease-in-out infinite; }
+    }
+
+    @keyframes sweep {
+      0% { opacity: 0; transform: translateX(0); }
+      5% { opacity: 1; }
+      18%, 100% { opacity: 0; transform: translateX(400px); }
+    }
+  </style>
+
+  <defs>
+    <linearGradient id="surface" x2="100%" y2="100%">
+      <stop stop-color="#201C3B"/>
+      <stop offset="1" stop-color="#100F20"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="100%" y2="100%">
+      <stop stop-color="#7064AC"/>
+      <stop offset="1" stop-color="#3F3869"/>
+    </linearGradient>
+    <linearGradient id="light">
+      <stop stop-color="#AAA1FF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#AAA1FF" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#AAA1FF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="card-shape">
+      <rect x="1" y="1" width="270" height="86" rx="13"/>
+    </clipPath>
+  </defs>
+
+  <g aria-hidden="true">
+    <rect x="1" y="1" width="270" height="86" rx="13" fill="url(#surface)"/>
+    <g clip-path="url(#card-shape)">
+      <path class="reflection" d="M-112 88l38-88h44l-38 88z" fill="url(#light)"/>
+    </g>
+    <rect x="1" y="1" width="270" height="86" rx="13" fill="none" stroke="url(#rim)"/>
+    <path d="M219 76h20l8-8h8" fill="none" stroke="#AAA1FF" stroke-opacity=".34"/>
+    <circle cx="255" cy="68" r="2" fill="#AAA1FF" fill-opacity=".72"/>
+    <rect x="17" y="21" width="46" height="46" rx="10"
+          fill="#100F20" stroke="#7064AC"/>
+    <!-- Clyde vector from Simple Icons (https://simpleicons.org/). -->
+    <g transform="translate(27 31) scale(1.0833)">
+      <path fill="#FFFFFF" d="M20.317 4.37a19.8 19.8 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.3 18.3 0 0 0-5.487 0a13 13 0 0 0-.617-1.25a.08.08 0 0 0-.079-.037A19.7 19.7 0 0 0 3.677 4.37a.1.1 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.08.08 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.08.08 0 0 0 .084-.028a14 14 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13 13 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10 10 0 0 0 .372-.292a.07.07 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.07.07 0 0 1 .078.01q.181.149.373.292a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.08.08 0 0 0 .084.028a19.8 19.8 0 0 0 6.002-3.03a.08.08 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.03M8.02 15.33c-1.182 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418m7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418"/>
+    </g>
+  </g>
+
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text x="77" y="39" font-size="21" font-weight="700" fill="#F4F7FF">Discord</text>
+    <text x="77" y="59" font-size="14" font-weight="500" fill="#DED8F6">Community &amp; collaboration</text>
+  </g>
+</svg>

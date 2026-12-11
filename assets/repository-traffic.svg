@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400"
+     viewBox="0 0 1000 400" role="img" aria-labelledby="traffic-title traffic-description">
+  <title id="traffic-title">Repository Traffic</title>
+  <desc id="traffic-description">Traffic data unavailable. Repository coverage unavailable. Unique counts are summed per repository; people may be counted more than once. Scheduled every 6 hours.</desc>
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .motion { display: none; }
+      .still { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="traffic-background" x2="1" y2="1">
+      <stop stop-color="#122D42"/>
+      <stop offset=".46" stop-color="#0B1C2C"/>
+      <stop offset="1" stop-color="#080F1D"/>
+    </linearGradient>
+    <linearGradient id="traffic-edge" x2="1" y2="1">
+      <stop stop-color="#6198B1"/>
+      <stop offset=".5" stop-color="#28485B"/>
+      <stop offset="1" stop-color="#365E72"/>
+    </linearGradient>
+    <radialGradient id="traffic-halo" cx=".23" cy=".4" r=".7">
+      <stop stop-color="#43BBD7" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="traffic-reflection" gradientUnits="userSpaceOnUse" x1="30" x2="310" y1="71" y2="71">
+      <stop stop-color="#8CE9F9" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#8CE9F9" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#8CE9F9" stop-opacity="0"/>
+    </linearGradient>
+
+  </defs>
+  <rect x="1" y="1" width="998" height="398" rx="18" fill="url(#traffic-background)"/>
+  <rect x="1" y="1" width="998" height="398" rx="18" fill="url(#traffic-halo)"/>
+  <rect x="1" y="1" width="998" height="398" rx="18"
+        fill="none" stroke="url(#traffic-edge)" stroke-width="1.5"/>
+  <path d="M25 3h950" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
+  <rect x="26" y="22" width="36" height="36" rx="9" fill="#091625" stroke="#416A81"/>
+  <path d="M33 40h5l3-7 6 14 3-7h5" fill="none" stroke="#8CE9F9"
+        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"/>
+  <text x="74" y="47" fill="#F5F9FF" font-size="21" font-weight="700">Repository Traffic</text>
+  <path d="M28 71h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
+  <path d="M28 71h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
+  <text x="972" y="36" text-anchor="end" fill="#C0D4E3" font-size="14" font-weight="700">Unavailable</text>
+  <text x="972" y="54" text-anchor="end" fill="#BBD5E5" font-size="13">Repository coverage unavailable</text>
+  <path class="motion" d="M30 71h280" stroke="url(#traffic-reflection)" stroke-width="1.5" opacity=".3">
+    <animate attributeName="opacity" values=".3;.85;.3;.3" keyTimes="0;.18;.36;1" dur="12s" repeatCount="indefinite"/>
+  </path>
+  <rect x="28" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="44" y="106" fill="#8CE9F9" font-size="14" font-weight="600">Views</text>
+  <text x="44" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
+        style="font-variant-numeric: tabular-nums">—</text>
+  <rect x="268" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="284" y="106" fill="#BBD5E5" font-size="14" font-weight="600">Unique visitors</text>
+  <text x="284" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
+        style="font-variant-numeric: tabular-nums">—</text>
+  <rect x="508" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="524" y="106" fill="#8CDEB1" font-size="14" font-weight="600">Clones</text>
+  <text x="524" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
+        style="font-variant-numeric: tabular-nums">—</text>
+  <rect x="748" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="764" y="106" fill="#BBD5E5" font-size="14" font-weight="600">Unique cloners</text>
+  <text x="764" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
+        style="font-variant-numeric: tabular-nums">—</text>
+  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="500" y="248" text-anchor="middle" fill="#F5F9FF" font-size="20" font-weight="650">Traffic data unavailable</text>
+  <text x="500" y="275" text-anchor="middle" fill="#BBD5E5" font-size="15">Daily traffic will appear when a valid snapshot is available.</text>
+  <path d="M28 364h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
+  <text x="28" y="384" fill="#BBD5E5" font-size="13">Unique counts are summed per repository; people may be counted more than once.</text>
+  <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">Scheduled every 6 hours</text>
+</svg>

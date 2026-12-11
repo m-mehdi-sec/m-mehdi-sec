@@ -149,7 +149,10 @@ class RenderingTests(unittest.TestCase):
             with self.assertRaises(OSError):
                 renderer.write_cards(candidates, self.output)
         self.assertEqual(self.cards(), previous)
-        self.assertEqual({path.name for path in self.output.iterdir()}, set(renderer.CARD_NAMES))
+        self.assertEqual(
+            {path.name for path in self.output.iterdir()},
+            {*renderer.CARD_NAMES, renderer.TRAFFIC_CARD},
+        )
 
 
 if __name__ == "__main__":

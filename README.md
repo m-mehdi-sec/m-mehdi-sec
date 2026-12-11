@@ -2,10 +2,6 @@
   <img src="assets/hero-banner.svg" width="100%" alt="Muhammad Mehdi · Defensive Cybersecurity · IT Security Developer Student at EC Utbildning, Sweden">
 </p>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="230" alt="LinkedIn · Professional profile"></a>
-</p>
-
 <h2 align="center">Hi! <img src="assets/waving-hand.svg" width="32" alt="Waving hand"></h2>
 
 <p align="center">I'm Mehdi, an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.</p>
@@ -124,6 +120,17 @@ Local AI integration for security log analysis and AI-assisted security workflow
 <p align="center">
   <img src="assets/github-stats.svg" width="49%" alt="Muhammad Mehdi's GitHub contributions, public repositories, and code projects">
   <img src="assets/languages.svg" width="49%" alt="Programming language distribution by code bytes">
+</p>
+
+<p align="center">
+  <img src="assets/repository-traffic.svg" width="100%" alt="Repository traffic statistics">
+</p>
+
+## Professional & Community Links
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="46%" alt="LinkedIn: Professional networking"></a>
+  <a href="https://discord.com/users/1482752418973225050"><img src="assets/discord-card.svg" width="46%" alt="Discord: Community &amp; collaboration"></a>
 </p>
 
 ---
