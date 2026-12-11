@@ -23,6 +23,8 @@
 
 ### Languages & Development
 
+Scripting, security tool development, automation and version control.
+
 <table>
   <tr>
     <td align="center" width="160"><img src="assets/icons/python.svg" height="42" alt=""><br>Python™</td>
@@ -38,6 +40,8 @@
 
 ### Security & Network Technologies
 
+Threat detection, network monitoring, vulnerability assessment and security testing.
+
 <table>
   <tr>
     <td align="center" colspan="2" width="160"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/wazuh-dark.svg"><img src="assets/icons/wazuh.svg" height="42" alt=""></picture><br>Wazuh</td>
@@ -50,7 +54,9 @@
   </tr>
 </table>
 
-### Microsoft Security & Infrastructure
+### Systems, Infrastructure & Microsoft Security
+
+Identity security, endpoint protection, system hardening and virtualized lab environments.
 
 <table>
   <tr>
@@ -62,12 +68,15 @@
   <tr>
     <td align="center" valign="bottom"><img src="assets/icons/windows-server.png" height="42" alt="Windows logo"><br>Windows Server</td>
     <td align="center" valign="bottom"><img src="assets/icons/hyper-v.png" width="128" alt=""><br>Hyper-V</td>
-    <td align="center" valign="bottom"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ubuntu.svg"><img src="assets/icons/ubuntu-light.svg" height="42" alt=""></picture><br>Ubuntu</td>
     <td align="center" valign="bottom"><img src="assets/icons/sysmon.png" height="42" alt="Sysinternals Suite logo"><br>Sysmon</td>
+    <td align="center" valign="bottom"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ubuntu.svg"><img src="assets/icons/ubuntu-light.svg" height="42" alt=""></picture><br>Ubuntu</td>
+    <td align="center" valign="bottom"><img src="assets/icons/linux.svg" height="42" alt="Tux"><br>Linux</td>
   </tr>
 </table>
 
 ### AI & Local Language Models
+
+Local AI integration for security log analysis and AI-assisted security workflows.
 
 <table>
   <tr>
