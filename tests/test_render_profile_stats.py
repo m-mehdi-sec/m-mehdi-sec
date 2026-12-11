@@ -18,8 +18,8 @@ SYNTHETIC_TEST_SNAPSHOT = {
     "github_login": "m-mehdi-sec",
     "collected_at": "2026-01-01T04:23:00Z",
     "contributions": {
-        "from": "2025-01-01T00:00:00Z",
-        "to": "2025-12-31T23:59:59Z",
+        "from": "2025-01-02T00:00:00Z",
+        "to": "2026-01-01T04:23:00Z",
         "total": 1234,
     },
     "public_repository_count": 13,

@@ -93,8 +93,8 @@ def read_snapshot(path):
     start = utc_date(contribution_data.get("from"), "Contribution window start")
     end = utc_date(contribution_data.get("to"), "Contribution window end")
     midnight = datetime.combine(collected.date(), time.min, tzinfo=timezone.utc)
-    if start != midnight - timedelta(days=365) or end != midnight - timedelta(seconds=1):
-        raise ValueError("The contribution window must cover the preceding 365 complete UTC days.")
+    if start != midnight - timedelta(days=364) or end != collected:
+        raise ValueError("The contribution window must cover 365 UTC calendar days, including today.")
 
     repositories = count(snapshot.get("public_repository_count"), "Public repositories")
     projects = count(snapshot.get("public_code_project_count"), "Public code projects")
@@ -167,7 +167,7 @@ def github_card(snapshot):
         repositories = f'{snapshot["public_repository_count"]:,}'
         projects = f'{snapshot["public_code_project_count"]:,}'
         description = (
-            f"{contribution} contributions in the last year. {repositories} public repositories. "
+            f"{contribution} public contributions in the last year. {repositories} public repositories. "
             f"{projects} public code projects."
         )
 
@@ -211,7 +211,7 @@ def github_card(snapshot):
   <text x="254" y="210" fill="#F5F9FF" font-size="{right_size}" font-weight="750">{projects}</text>
 
   <path d="M28 251h444" fill="none" stroke="#83BCD5" stroke-opacity=".25"/>
-  <text x="28" y="275" fill="#B2C9DA" font-size="13">Contribution activity · Last year</text>"""
+  <text x="28" y="275" fill="#B2C9DA" font-size="13">Public contribution activity · Last year</text>"""
     return card(title, description, "github", icon, body, orbit_defs)
 
 

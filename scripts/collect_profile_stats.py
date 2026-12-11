@@ -112,8 +112,8 @@ def utc_string(value):
 
 def contributions(token, now):
     midnight = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
-    start = utc_string(midnight - timedelta(days=365))
-    end = utc_string(midnight - timedelta(seconds=1))
+    start = utc_string(midnight - timedelta(days=364))
+    end = utc_string(now)
     response = as_dict(
         fetch(
             "/graphql",
