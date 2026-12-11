@@ -4,10 +4,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="230" alt="LinkedIn · Professional profile"></a>
-  <a href="https://github.com/m-mehdi-sec"><img src="assets/github-badge.svg" width="230" alt="GitHub · Projects and source code"></a>
 </p>
-
-## About Me
 
 Hi, I'm Mehdi.
 
@@ -108,4 +105,4 @@ I'm an IT Security Developer student at EC Utbildning, Sweden, with a particular
 
 <p align="center"><strong>LEARN · BUILD · TEST · SECURE</strong></p>
 
-<p align="center"><sub>Kali Linux™ is a trademark of OffSec. See <a href="assets/icons/NOTICE.md">technology artwork credits and usage</a> for attribution and licensing.</sub></p>
+<p align="center"><sub>Kali Linux™ is a trademark of OffSec. · <a href="assets/icons/NOTICE.md">Artwork credits</a></sub></p>
