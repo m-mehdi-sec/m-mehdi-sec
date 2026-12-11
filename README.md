@@ -60,7 +60,6 @@ Threat detection, intrusion detection and prevention, network analysis, vulnerab
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/metasploit.png" height="42" alt=""><br>Metasploit</td>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/burp-suite.png" height="42" alt=""><br>Burp Suite</td>
     <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/kali-linux-dark.svg"><img src="assets/icons/kali-linux.svg" height="42" alt=""></picture><br>Kali Linux™</td>
-    <td width="150">&nbsp;</td>
   </tr>
 </table>
 
@@ -86,7 +85,6 @@ Identity security, endpoint protection, system hardening and virtualized lab env
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/sysmon.png" height="42" alt="Sysinternals Suite logo"><br>Sysmon</td>
     <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/ubuntu.svg"><img src="assets/icons/ubuntu-light.svg" height="42" alt=""></picture><br>Ubuntu</td>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/linux.svg" height="42" alt="Tux"><br>Linux</td>
-    <td width="150">&nbsp;</td>
   </tr>
 </table>
 
@@ -100,9 +98,6 @@ Local AI integration for security log analysis and AI-assisted security workflow
   <tr>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/ollama.png" height="42" alt=""><br>Ollama</td>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/qwen.png" height="42" alt=""><br>Qwen</td>
-    <td width="150">&nbsp;</td>
-    <td width="150">&nbsp;</td>
-    <td width="150">&nbsp;</td>
   </tr>
 </table>
 
