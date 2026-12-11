@@ -85,7 +85,7 @@ Local AI integration for security log analysis and AI-assisted security workflow
 
 | Repository | Description |
 | --- | --- |
-| [LogVigil](https://github.com/m-mehdi-sec/LogVigil) | Python-based security log analysis tool featuring threat detection, event correlation, a graphical interface (GUI), and local AI-assisted analysis powered by Ollama and Qwen3:4B. |
+| [LogVigil](https://github.com/m-mehdi-sec/LogVigil) | Python-based security log analysis tool featuring threat detection, event correlation and local AI-assisted analysis powered by Ollama and Qwen3:4B. |
 | [SecOpsForge](https://github.com/m-mehdi-sec/SecOpsForge) | PowerShell-based security automation toolkit for Microsoft 365, covering identity security, device compliance and security incident monitoring. |
 | [SecurityIdentityAnalyzer](https://github.com/m-mehdi-sec/SecurityIdentityAnalyzer) | PowerShell-based identity security analysis tool featuring rule-based detection, event correlation and structured reporting. |
 | [SecurityBaselineChecker](https://github.com/m-mehdi-sec/SecurityBaselineChecker) | Python-based tool for automated security baseline checks and configuration assessment. |
