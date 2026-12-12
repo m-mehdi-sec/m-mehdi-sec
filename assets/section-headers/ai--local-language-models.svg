@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="40"
+     viewBox="0 0 468 40" role="img" aria-labelledby="heading">
+  <title id="heading">AI &amp; Local Language Models</title>
+  <defs>
+    <linearGradient id="surface" x2="100%" y2="100%">
+      <stop stop-color="#0B2132"/>
+      <stop offset=".49" stop-color="#081523"/>
+      <stop offset="1" stop-color="#070E1B"/>
+    </linearGradient>
+    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#61BEE0" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="466" height="38" rx="8"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="466" height="38" rx="8" fill="url(#surface)"/>
+  <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".47">
+    <rect width="468" height="40" fill="url(#profile-grid)"/>
+    <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
+      <path d="M-1 18h20l10-10h18"/>
+      <path d="M-1 28h42l9-9h19"/>
+      <path d="M469 12h-38l-8 8h-26"/>
+      <path d="M469 22h-16l-12 12h-23"/>
+    </g>
+    <g fill="#61BEE0" fill-opacity=".53">
+      <circle cx="47" cy="8" r="1.6"/>
+      <circle cx="69" cy="19" r="1.6"/>
+      <circle cx="397" cy="20" r="1.6"/>
+      <circle cx="418" cy="34" r="1.6"/>
+    </g>
+  </g>
+  <rect x="1" y="1" width="466" height="38" rx="8" fill="none" stroke="#2A5369"/>
+  <path d="M12 20h7l4-4h3" fill="none" stroke="#67E4F2" stroke-opacity=".42"
+        stroke-linecap="round" aria-hidden="true"/>
+  <circle cx="26" cy="16" r="1.5" fill="#67E4F2" fill-opacity=".42" aria-hidden="true"/>
+  <text x="34" y="20" dominant-baseline="central"
+        font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="18"
+        font-weight="650" fill="#F5F9FF">AI &amp; Local Language Models</text>
+</svg>

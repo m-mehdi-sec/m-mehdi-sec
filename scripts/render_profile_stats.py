@@ -119,6 +119,35 @@ def read_snapshot(path):
     return snapshot
 
 
+def texture_defs(width, height, radius, accent="#61BEE0"):
+    """Keep the hero's grid self-contained in each SVG."""
+    return f"""    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="{accent}" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="{accent}" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="{radius}"/>
+    </clipPath>"""
+
+
+def texture_layer(width, height, accent="#61BEE0", *, opacity=".66"):
+    return f"""  <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity="{opacity}">
+    <rect width="{width}" height="{height}" fill="url(#profile-grid)"/>
+    <g fill="none" stroke="{accent}" stroke-opacity=".29" stroke-linecap="round">
+      <path d="M-1 {height - 22}h20l10-10h18"/>
+      <path d="M-1 {height - 12}h42l9-9h19"/>
+      <path d="M{width + 1} 12h-38l-8 8h-26"/>
+      <path d="M{width + 1} 22h-16l-12 12h-23"/>
+    </g>
+    <g fill="{accent}" fill-opacity=".53">
+      <circle cx="47" cy="{height - 32}" r="1.6"/>
+      <circle cx="69" cy="{height - 21}" r="1.6"/>
+      <circle cx="{width - 71}" cy="20" r="1.6"/>
+      <circle cx="{width - 50}" cy="34" r="1.6"/>
+    </g>
+  </g>"""
+
+
 def card(title, description, prefix, icon, body, extra_defs="", *, size=(WIDTH, HEIGHT)):
     width, height = size
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}"
@@ -148,10 +177,12 @@ def card(title, description, prefix, icon, body, extra_defs="", *, size=(WIDTH, 
       <stop stop-color="#43BBD7" stop-opacity=".16"/>
       <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
     </radialGradient>
+{texture_defs(width, height, 18)}
 {extra_defs}
   </defs>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="url(#{prefix}-background)"/>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18" fill="url(#{prefix}-halo)"/>
+{texture_layer(width, height)}
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="18"
         fill="none" stroke="url(#{prefix}-edge)" stroke-width="1.5"/>
   <path d="M25 3h{width - 50}" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>

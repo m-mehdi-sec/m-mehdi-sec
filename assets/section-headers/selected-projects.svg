@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="58"
+     viewBox="0 0 520 58" role="img" aria-labelledby="heading">
+  <title id="heading">Selected Projects</title>
+  <defs>
+    <linearGradient id="surface" x2="100%" y2="100%">
+      <stop stop-color="#0B2132"/>
+      <stop offset=".49" stop-color="#081523"/>
+      <stop offset="1" stop-color="#070E1B"/>
+    </linearGradient>
+    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#61BEE0" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="518" height="56" rx="11"/>
+    </clipPath>
+  </defs>
+  <rect x="1" y="1" width="518" height="56" rx="11" fill="url(#surface)"/>
+  <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".80">
+    <rect width="520" height="58" fill="url(#profile-grid)"/>
+    <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
+      <path d="M-1 36h20l10-10h18"/>
+      <path d="M-1 46h42l9-9h19"/>
+      <path d="M521 12h-38l-8 8h-26"/>
+      <path d="M521 22h-16l-12 12h-23"/>
+    </g>
+    <g fill="#61BEE0" fill-opacity=".53">
+      <circle cx="47" cy="26" r="1.6"/>
+      <circle cx="69" cy="37" r="1.6"/>
+      <circle cx="449" cy="20" r="1.6"/>
+      <circle cx="470" cy="34" r="1.6"/>
+    </g>
+  </g>
+  <rect x="1" y="1" width="518" height="56" rx="11" fill="none" stroke="#2A5369"/>
+  <path d="M12 29h7l4-4h3" fill="none" stroke="#67E4F2" stroke-opacity=".73"
+        stroke-linecap="round" aria-hidden="true"/>
+  <circle cx="26" cy="25" r="1.5" fill="#67E4F2" fill-opacity=".73" aria-hidden="true"/>
+  <text x="34" y="29" dominant-baseline="central"
+        font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="25"
+        font-weight="700" fill="#F5F9FF">Selected Projects</text>
+</svg>

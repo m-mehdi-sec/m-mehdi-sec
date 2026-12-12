@@ -6,7 +6,9 @@
 
 <p align="center">I'm Mehdi, an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.</p>
 
-## Areas of Interest
+<a name="areas-of-interest"></a>
+
+## ![Areas of Interest](assets/section-headers/areas-of-interest.svg)
 
 - SOC & Blue Team
 - Threat Detection
@@ -15,11 +17,15 @@
 - Cloud Security
 - Identity Security
 
-## Tech Stack
+<a name="tech-stack"></a>
+
+## ![Tech Stack](assets/section-headers/tech-stack.svg)
 
 Technologies and tools used in academic projects, hands-on security labs and personal development projects.
 
-### Languages & Development
+<a name="languages--development"></a>
+
+### ![Languages & Development](assets/section-headers/languages--development.svg)
 
 Scripting, security tool development, automation and version control.
 
@@ -36,7 +42,9 @@ Scripting, security tool development, automation and version control.
 
 ---
 
-### Cybersecurity & Network Security
+<a name="cybersecurity--network-security"></a>
+
+### ![Cybersecurity & Network Security](assets/section-headers/cybersecurity--network-security.svg)
 
 Threat detection, intrusion detection and prevention, network analysis, vulnerability assessment and penetration testing.
 
@@ -61,7 +69,9 @@ Threat detection, intrusion detection and prevention, network analysis, vulnerab
 
 ---
 
-### Systems, Infrastructure & Microsoft Security
+<a name="systems-infrastructure--microsoft-security"></a>
+
+### ![Systems, Infrastructure & Microsoft Security](assets/section-headers/systems-infrastructure--microsoft-security.svg)
 
 Identity security, endpoint protection, system hardening and virtualized lab environments.
 
@@ -86,7 +96,9 @@ Identity security, endpoint protection, system hardening and virtualized lab env
 
 ---
 
-### AI & Local Language Models
+<a name="ai--local-language-models"></a>
+
+### ![AI & Local Language Models](assets/section-headers/ai--local-language-models.svg)
 
 Local AI integration for security log analysis and AI-assisted security workflows.
 
@@ -97,7 +109,9 @@ Local AI integration for security log analysis and AI-assisted security workflow
   </tr>
 </table>
 
-## Selected Projects
+<a name="selected-projects"></a>
+
+## ![Selected Projects](assets/section-headers/selected-projects.svg)
 
 | Repository | Description |
 | --- | --- |
@@ -108,14 +122,18 @@ Local AI integration for security log analysis and AI-assisted security workflow
 | [FjordvikSecurityAudit](https://github.com/m-mehdi-sec/FjordvikSecurityAudit) | Security auditing toolkit using Bash and PowerShell for infrastructure and authentication event analysis. |
 | [SecurityLogAnalyzer](https://github.com/m-mehdi-sec/SecurityLogAnalyzer) | PowerShell-based authentication log analyzer for identifying suspicious login activity and generating security reports. |
 
-## Currently Learning
+<a name="currently-learning"></a>
+
+## ![Currently Learning](assets/section-headers/currently-learning.svg)
 
 - Security Automation
 - Secure Development
 - Cloud Security
 - Local AI Integration
 
-## GitHub Statistics
+<a name="github-statistics"></a>
+
+## ![GitHub Statistics](assets/section-headers/github-statistics.svg)
 
 <p align="center">
   <img src="assets/github-stats.svg" width="49%" alt="Muhammad Mehdi's GitHub contributions, public repositories, and code projects">
@@ -126,15 +144,17 @@ Local AI integration for security log analysis and AI-assisted security workflow
   <img src="assets/repository-traffic.svg" width="100%" alt="Repository traffic statistics">
 </p>
 
-## Professional & Community Links
+<a name="connect-with-me"></a>
+
+## ![Connect with Me](assets/section-headers/connect-with-me.svg)
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="46%" alt="LinkedIn: Professional networking"></a>
-  <a href="https://discord.com/users/1482752418973225050"><img src="assets/discord-card.svg" width="46%" alt="Discord: Community &amp; collaboration"></a>
+  <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="30%" alt="LinkedIn: Professional networking"></a>
+  <a href="https://discord.com/users/1482752418973225050"><img src="assets/discord-card.svg" width="30%" alt="Discord: Community &amp; collaboration"></a>
 </p>
 
 ---
 
-<p align="center"><strong>LEARN · BUILD · TEST · SECURE</strong></p>
+<p align="center"><img src="assets/profile-footer.svg" alt="Learn · Build · Test · Secure"></p>
 
 <p align="center"><sub>Kali Linux™ is a trademark of OffSec. · <a href="assets/icons/NOTICE.md">Artwork credits</a></sub></p>

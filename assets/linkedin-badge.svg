@@ -33,10 +33,32 @@
     <clipPath id="card-shape">
       <rect x="1" y="1" width="270" height="86" rx="13"/>
     </clipPath>
+    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#7DC8FF" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="#7DC8FF" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="270" height="86" rx="13"/>
+    </clipPath>
   </defs>
 
   <g aria-hidden="true">
     <rect x="1" y="1" width="270" height="86" rx="13" fill="url(#surface)"/>
+    <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".58">
+      <rect width="272" height="88" fill="url(#profile-grid)"/>
+      <g fill="none" stroke="#7DC8FF" stroke-opacity=".29" stroke-linecap="round">
+        <path d="M-1 66h20l10-10h18"/>
+        <path d="M-1 76h42l9-9h19"/>
+        <path d="M273 12h-38l-8 8h-26"/>
+        <path d="M273 22h-16l-12 12h-23"/>
+      </g>
+      <g fill="#7DC8FF" fill-opacity=".53">
+        <circle cx="47" cy="56" r="1.6"/>
+        <circle cx="69" cy="67" r="1.6"/>
+        <circle cx="201" cy="20" r="1.6"/>
+        <circle cx="222" cy="34" r="1.6"/>
+      </g>
+    </g>
     <g clip-path="url(#card-shape)">
       <path class="reflection" d="M-112 88l38-88h44l-38 88z" fill="url(#light)"/>
     </g>
@@ -53,7 +75,7 @@
   </g>
 
   <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
-    <text x="77" y="39" font-size="21" font-weight="700" fill="#F4F7FF">LinkedIn</text>
-    <text x="77" y="59" font-size="14" font-weight="500" fill="#CEDFF2">Professional networking</text>
+    <text x="77" y="41" font-size="14.7" font-weight="700" fill="#F4F7FF">LinkedIn</text>
+    <text x="77" y="54" font-size="9.1" font-weight="500" fill="#CEDFF2">Professional networking</text>
   </g>
 </svg>

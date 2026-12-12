@@ -25,6 +25,13 @@
       <stop stop-color="#43BBD7" stop-opacity=".16"/>
       <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
     </radialGradient>
+    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#61BEE0" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="498" height="298" rx="18"/>
+    </clipPath>
     <linearGradient id="github-ring" x2="1" y2="1">
       <stop stop-color="#8AF2FA"/>
       <stop offset=".48" stop-color="#4BBDDA" stop-opacity=".66"/>
@@ -37,6 +44,21 @@
   </defs>
   <rect x="1" y="1" width="498" height="298" rx="18" fill="url(#github-background)"/>
   <rect x="1" y="1" width="498" height="298" rx="18" fill="url(#github-halo)"/>
+  <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".66">
+    <rect width="500" height="300" fill="url(#profile-grid)"/>
+    <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
+      <path d="M-1 278h20l10-10h18"/>
+      <path d="M-1 288h42l9-9h19"/>
+      <path d="M501 12h-38l-8 8h-26"/>
+      <path d="M501 22h-16l-12 12h-23"/>
+    </g>
+    <g fill="#61BEE0" fill-opacity=".53">
+      <circle cx="47" cy="268" r="1.6"/>
+      <circle cx="69" cy="279" r="1.6"/>
+      <circle cx="429" cy="20" r="1.6"/>
+      <circle cx="450" cy="34" r="1.6"/>
+    </g>
+  </g>
   <rect x="1" y="1" width="498" height="298" rx="18"
         fill="none" stroke="url(#github-edge)" stroke-width="1.5"/>
   <path d="M25 3h450" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>

@@ -25,6 +25,13 @@
       <stop stop-color="#43BBD7" stop-opacity=".16"/>
       <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
     </radialGradient>
+    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#61BEE0" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="998" height="398" rx="18"/>
+    </clipPath>
     <linearGradient id="traffic-reflection" gradientUnits="userSpaceOnUse" x1="30" x2="310" y1="71" y2="71">
       <stop stop-color="#8CE9F9" stop-opacity="0"/>
       <stop offset=".35" stop-color="#8CE9F9" stop-opacity=".5"/>
@@ -39,6 +46,21 @@
   </defs>
   <rect x="1" y="1" width="998" height="398" rx="18" fill="url(#traffic-background)"/>
   <rect x="1" y="1" width="998" height="398" rx="18" fill="url(#traffic-halo)"/>
+  <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".66">
+    <rect width="1000" height="400" fill="url(#profile-grid)"/>
+    <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
+      <path d="M-1 378h20l10-10h18"/>
+      <path d="M-1 388h42l9-9h19"/>
+      <path d="M1001 12h-38l-8 8h-26"/>
+      <path d="M1001 22h-16l-12 12h-23"/>
+    </g>
+    <g fill="#61BEE0" fill-opacity=".53">
+      <circle cx="47" cy="368" r="1.6"/>
+      <circle cx="69" cy="379" r="1.6"/>
+      <circle cx="929" cy="20" r="1.6"/>
+      <circle cx="950" cy="34" r="1.6"/>
+    </g>
+  </g>
   <rect x="1" y="1" width="998" height="398" rx="18"
         fill="none" stroke="url(#traffic-edge)" stroke-width="1.5"/>
   <path d="M25 3h950" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
