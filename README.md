@@ -149,8 +149,8 @@ Local AI integration for security log analysis and AI-assisted security workflow
 ## ![Connect with Me](assets/section-headers/connect-with-me.svg)
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="30%" alt="LinkedIn: Professional networking"></a>
-  <a href="https://discord.com/users/1482752418973225050"><img src="assets/discord-card.svg" width="30%" alt="Discord: Community &amp; collaboration"></a>
+  <a href="https://www.linkedin.com/in/m-mehdi-sec/"><img src="assets/linkedin-badge.svg" width="46%" alt="LinkedIn: Professional networking"></a>
+  <a href="https://discord.com/users/1482752418973225050"><img src="assets/discord-card.svg" width="46%" alt="Discord: Community &amp; collaboration"></a>
 </p>
 
 ---
