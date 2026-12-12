@@ -2,7 +2,7 @@
   <img src="assets/hero-banner.svg" width="100%" alt="Muhammad Mehdi · Defensive Cybersecurity · IT Security Developer Student at EC Utbildning, Sweden">
 </p>
 
-<h2 align="center">Hi! <img src="assets/waving-hand.svg" width="32" alt="Waving hand"></h2>
+<h2 align="center">Hi there! <img src="assets/waving-hand.svg" width="32" alt="Waving hand"></h2>
 
 <p align="center">I'm Mehdi, an IT Security Developer student at EC Utbildning, Sweden, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.</p>
 
