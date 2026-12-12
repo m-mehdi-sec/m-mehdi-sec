@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400"
      viewBox="0 0 1000 400" role="img" aria-labelledby="traffic-title traffic-description">
   <title id="traffic-title">Repository Traffic</title>
-  <desc id="traffic-description">Complete. Nov 26 to Dec 11, 2026 (UTC). views: 94, unique visitors: 28, clones: 270, unique cloners: 200. 16 of 16 public repos covered. Unique counts are summed per repository; people may be counted more than once. Scheduled every 6 hours.</desc>
+  <desc id="traffic-description">Complete. Nov 26 to Dec 12, 2026 (UTC). views: 149, unique visitors: 29, clones: 469, unique cloners: 299. 16 of 16 public repos covered. Unique counts are summed per repository; people may be counted more than once. Scheduled every 6 hours.</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     .still { display: none; }
@@ -78,21 +78,21 @@
   <rect x="28" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="44" y="106" fill="#8CE9F9" font-size="14" font-weight="600">Views</text>
   <text x="44" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">94</text>
+        style="font-variant-numeric: tabular-nums">149</text>
   <rect x="268" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="284" y="106" fill="#BBD5E5" font-size="14" font-weight="600">Unique visitors</text>
   <text x="284" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">28</text>
+        style="font-variant-numeric: tabular-nums">29</text>
   <rect x="508" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="524" y="106" fill="#8CDEB1" font-size="14" font-weight="600">Clones</text>
   <text x="524" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">270</text>
+        style="font-variant-numeric: tabular-nums">469</text>
   <rect x="748" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="764" y="106" fill="#BBD5E5" font-size="14" font-weight="600">Unique cloners</text>
   <text x="764" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">200</text>
+        style="font-variant-numeric: tabular-nums">299</text>
   <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · 16 UTC dates</text>
+  <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · 17 UTC dates</text>
   <path d="M774 177h21" stroke="#8CE9F9" stroke-width="2.5" stroke-linecap="round"/>
   <text x="804" y="182" fill="#D6E8F4" font-size="14">Views</text>
   <path d="M867 177h21" stroke="#8CDEB1" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
@@ -100,39 +100,38 @@
   <g fill="#BBD5E5" font-size="13">
     <path d="M105 321.00H944" stroke="#60839C" stroke-opacity=".52"/>
     <text x="91" y="325.00" text-anchor="end">0</text>
-    <path d="M105 291.25H944" stroke="#60839C" stroke-opacity=".22"/>
-    <text x="91" y="295.25" text-anchor="end">20</text>
-    <path d="M105 261.50H944" stroke="#60839C" stroke-opacity=".22"/>
-    <text x="91" y="265.50" text-anchor="end">40</text>
-    <path d="M105 231.75H944" stroke="#60839C" stroke-opacity=".22"/>
-    <text x="91" y="235.75" text-anchor="end">60</text>
+    <path d="M105 281.33H944" stroke="#60839C" stroke-opacity=".22"/>
+    <text x="91" y="285.33" text-anchor="end">50</text>
+    <path d="M105 241.67H944" stroke="#60839C" stroke-opacity=".22"/>
+    <text x="91" y="245.67" text-anchor="end">100</text>
     <path d="M105 202.00H944" stroke="#60839C" stroke-opacity=".22"/>
-    <text x="91" y="206.00" text-anchor="end">80</text>
+    <text x="91" y="206.00" text-anchor="end">150</text>
     <text x="105.00" y="344" text-anchor="middle">Nov 26</text>
-    <text x="160.93" y="344" text-anchor="middle">Nov 27</text>
-    <text x="216.87" y="344" text-anchor="middle">Nov 28</text>
-    <text x="272.80" y="344" text-anchor="middle">Nov 29</text>
-    <text x="328.73" y="344" text-anchor="middle">Nov 30</text>
-    <text x="384.67" y="344" text-anchor="middle">Dec 01</text>
-    <text x="440.60" y="344" text-anchor="middle">Dec 02</text>
-    <text x="496.53" y="344" text-anchor="middle">Dec 03</text>
-    <text x="552.47" y="344" text-anchor="middle">Dec 04</text>
-    <text x="608.40" y="344" text-anchor="middle">Dec 05</text>
-    <text x="664.33" y="344" text-anchor="middle">Dec 06</text>
-    <text x="720.27" y="344" text-anchor="middle">Dec 07</text>
-    <text x="776.20" y="344" text-anchor="middle">Dec 08</text>
-    <text x="832.13" y="344" text-anchor="middle">Dec 09</text>
-    <text x="888.07" y="344" text-anchor="middle">Dec 10</text>
-    <text x="944.00" y="344" text-anchor="middle">Dec 11</text>
+    <text x="157.44" y="344" text-anchor="middle">Nov 27</text>
+    <text x="209.88" y="344" text-anchor="middle">Nov 28</text>
+    <text x="262.31" y="344" text-anchor="middle">Nov 29</text>
+    <text x="314.75" y="344" text-anchor="middle">Nov 30</text>
+    <text x="367.19" y="344" text-anchor="middle">Dec 01</text>
+    <text x="419.62" y="344" text-anchor="middle">Dec 02</text>
+    <text x="472.06" y="344" text-anchor="middle">Dec 03</text>
+    <text x="524.50" y="344" text-anchor="middle">Dec 04</text>
+    <text x="576.94" y="344" text-anchor="middle">Dec 05</text>
+    <text x="629.38" y="344" text-anchor="middle">Dec 06</text>
+    <text x="681.81" y="344" text-anchor="middle">Dec 07</text>
+    <text x="734.25" y="344" text-anchor="middle">Dec 08</text>
+    <text x="786.69" y="344" text-anchor="middle">Dec 09</text>
+    <text x="839.12" y="344" text-anchor="middle">Dec 10</text>
+    <text x="891.56" y="344" text-anchor="middle">Dec 11</text>
+    <text x="944.00" y="344" text-anchor="middle">Dec 12</text>
   </g>
   <g class="still" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="105.00,321.00 160.93,321.00 216.87,321.00 272.80,321.00 328.73,321.00 384.67,303.15 440.60,288.27 496.53,288.27 552.47,307.61 608.40,294.23 664.33,321.00 720.27,319.51 776.20,309.10 832.13,318.02 888.07,321.00 944.00,321.00" stroke="#8CE9F9"/>
-    <polyline points="105.00,315.05 160.93,318.02 216.87,316.54 272.80,315.05 328.73,316.54 384.67,212.41 440.60,286.79 496.53,255.55 552.47,268.94 608.40,309.10 664.33,310.59 720.27,297.20 776.20,267.45 832.13,303.15 888.07,321.00 944.00,321.00" stroke="#8CDEB1" stroke-dasharray="6 5"/>
+    <polyline points="105.00,321.00 157.44,321.00 209.88,321.00 262.31,321.00 314.75,321.00 367.19,311.48 419.62,303.55 472.06,303.55 524.50,313.86 576.94,306.72 629.38,321.00 681.81,320.21 734.25,314.65 786.69,319.41 839.12,278.16 891.56,320.21 944.00,321.00" stroke="#8CE9F9"/>
+    <polyline points="105.00,320.21 157.44,321.00 209.88,318.62 262.31,317.83 314.75,318.62 367.19,263.09 419.62,302.75 472.06,286.09 524.50,293.23 576.94,314.65 629.38,315.45 681.81,308.31 734.25,292.44 786.69,311.48 839.12,278.16 891.56,202.00 944.00,321.00" stroke="#8CDEB1" stroke-dasharray="6 5"/>
   </g>
   <g class="motion" clip-path="url(#traffic-chart-reveal)" fill="none" stroke-width="2.5"
      stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="105.00,321.00 160.93,321.00 216.87,321.00 272.80,321.00 328.73,321.00 384.67,303.15 440.60,288.27 496.53,288.27 552.47,307.61 608.40,294.23 664.33,321.00 720.27,319.51 776.20,309.10 832.13,318.02 888.07,321.00 944.00,321.00" stroke="#8CE9F9"/>
-    <polyline points="105.00,315.05 160.93,318.02 216.87,316.54 272.80,315.05 328.73,316.54 384.67,212.41 440.60,286.79 496.53,255.55 552.47,268.94 608.40,309.10 664.33,310.59 720.27,297.20 776.20,267.45 832.13,303.15 888.07,321.00 944.00,321.00" stroke="#8CDEB1" stroke-dasharray="6 5"/>
+    <polyline points="105.00,321.00 157.44,321.00 209.88,321.00 262.31,321.00 314.75,321.00 367.19,311.48 419.62,303.55 472.06,303.55 524.50,313.86 576.94,306.72 629.38,321.00 681.81,320.21 734.25,314.65 786.69,319.41 839.12,278.16 891.56,320.21 944.00,321.00" stroke="#8CE9F9"/>
+    <polyline points="105.00,320.21 157.44,321.00 209.88,318.62 262.31,317.83 314.75,318.62 367.19,263.09 419.62,302.75 472.06,286.09 524.50,293.23 576.94,314.65 629.38,315.45 681.81,308.31 734.25,292.44 786.69,311.48 839.12,278.16 891.56,202.00 944.00,321.00" stroke="#8CDEB1" stroke-dasharray="6 5"/>
   </g>
   <path d="M28 364h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <text x="28" y="384" fill="#BBD5E5" font-size="13">Unique counts are summed per repository; people may be counted more than once.</text>
