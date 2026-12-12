@@ -36,7 +36,7 @@ Scripting, security tool development, automation and version control.
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/bash.svg" height="42" alt=""><br>Bash</td>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/git.svg" height="42" alt=""><br>Git™</td>
     <td align="center" valign="middle" width="150" height="105"><a href="https://github.com/m-mehdi-sec"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-dark.svg"><img src="assets/icons/github.svg" height="42" alt="GitHub profile"></picture></a><br>GitHub</td>
-    <td align="center" valign="middle" width="150" height="105"><a href="https://code.visualstudio.com/"><img src="assets/icons/visual-studio-code.svg" height="42" alt="Visual Studio Code website"></a><br>Visual Studio Code</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://code.visualstudio.com/"><img src="assets/icons/visual-studio-code.svg" height="42" alt="Visual Studio Code website"></a><br>VS Code</td>
   </tr>
 </table>
 

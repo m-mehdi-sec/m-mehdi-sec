@@ -118,9 +118,9 @@ class TrafficTests(unittest.TestCase):
             self.assertIn(label, card)
 
     def test_date_diagnostics_show_expected_bounds_without_echoing_untrusted_values(self):
-        earliest = "2026-11-26T00:00:00Z"
+        earliest = "2026-11-24T00:00:00Z"
         cases = (
-            (("2026-11-25T00:00:00Z",), "2026-11-25T00:00:00Z"),
+            (("2026-11-23T00:00:00Z",), "2026-11-23T00:00:00Z"),
             ((LAST_DAY, LAST_DAY), LAST_DAY),
             ((TOKEN,), "<invalid timestamp>"),
         )
@@ -133,10 +133,48 @@ class TrafficTests(unittest.TestCase):
             self.assertIn(f"from {earliest} through {LAST_DAY}", str(error.exception))
             self.assertNotIn(TOKEN, str(error.exception))
 
-        overwide = traffic_response("views", (earliest, 1, 1), (LAST_DAY, 1, 1), uniques=1)
+        # Both endpoints of this sparse response are inside the permitted envelope.
+        overwide = traffic_response("views", ("2026-11-25T00:00:00Z", 1, 1),
+                                    ("2026-12-10T00:00:00Z", 1, 1), uniques=1)
         with patch.object(collector, "fetch", return_value=overwide):
             with self.assertRaisesRegex(collector.CollectionError, "span more than 15 UTC buckets"):
                 collector.repository_traffic([{"name": "alpha"}], TOKEN, NOW)
+
+    def test_december_twelve_delayed_response_stays_valid_across_utc_midnight(self):
+        run_day = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        start = datetime(2026, 11, 26, tzinfo=timezone.utc)
+        dates = [collector.utc_string(start + timedelta(days=index)) for index in range(14)]
+        responses = [
+            traffic_response(metric, *((date, 2, 1) for date in dates), uniques=3)
+            for metric in ("views", "clones")
+        ]
+        snapshots = []
+        for now in (run_day - timedelta(seconds=1), run_day + timedelta(minutes=5)):
+            with patch.object(collector, "fetch", side_effect=responses):
+                snapshots.append(collector.repository_traffic([{"name": "lagged"}], TOKEN, now))
+        self.assertEqual(snapshots[0], snapshots[1])
+        self.assertEqual(snapshots[1]["window_start"], dates[0])
+        self.assertEqual(snapshots[1]["window_end_exclusive"], "2026-12-10T00:00:00Z")
+        self.assertEqual(snapshots[1]["totals"]["summed_repository_unique_visitors"], 3)
+
+    def test_renderer_keeps_all_eighteen_dates_in_mixed_reporting_windows(self):
+        run_day = datetime(2026, 12, 12, tzinfo=timezone.utc)
+        dates = [collector.utc_string(run_day - timedelta(days=offset)) for offset in range(17, -1, -1)]
+        responses = [
+            traffic_response(metric, *((date, 2, 1) for date in window), uniques=3)
+            for window in (dates[:15], dates[-15:])
+            for metric in ("views", "clones")
+        ]
+        with patch.object(collector, "fetch", side_effect=responses):
+            snapshot = collector.repository_traffic([{"name": "lagged"}, {"name": "fresh"}], TOKEN, run_day)
+        self.assertEqual([row["date"] for row in snapshot["daily"]], [date[:10] for date in dates])
+        self.assertEqual(snapshot["totals"]["views"], 60)
+        self.assertEqual(snapshot["totals"]["summed_repository_unique_visitors"], 6)
+        source = renderer.repository_traffic_card({"repository_traffic": snapshot})
+        renderer.validate_svg(source, size=renderer.TRAFFIC_SIZE)
+        lines = list(ET.fromstring(source).iter(renderer.SVG + "polyline"))
+        self.assertEqual(len(lines), 4)
+        self.assertTrue(all(len(line.get("points").split()) == 18 for line in lines))
 
     def test_partial_coverage_and_daily_totals_use_the_same_repositories(self):
         names = [{"name": name} for name in ("alpha", "beta", "missing")]
@@ -193,7 +231,7 @@ class TrafficTests(unittest.TestCase):
     def test_authenticated_rest_and_rate_limit_errors_do_not_leak_the_body(self):
         path = "/repos/m-mehdi-sec/alpha/traffic/views?per=day"
         headers = Message()
-        headers["Retry-After"] = "120"
+        headers["Retry-After"] = "121"
         error = HTTPError(collector.API_URL + path, 403, TOKEN, headers, BytesIO(TOKEN.encode()))
         with patch.object(collector.OPENER, "open", side_effect=error) as request:
             with self.assertRaises(collector.GitHubHTTPError) as raised:

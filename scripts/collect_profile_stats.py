@@ -4,6 +4,8 @@
 import argparse
 from collections import Counter
 from datetime import datetime, time, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from functools import partial
 import http.client
 import json
 import os
@@ -21,6 +23,9 @@ LOGIN = "m-mehdi-sec"
 PROFILE_REPOSITORY = f"{LOGIN}/{LOGIN}"
 API_URL = "https://api.github.com"
 API_VERSION = "2022-11-28"
+RETRY_WAIT_BUDGET = 120
+MAX_TRAFFIC_BUCKETS = 15
+TRAFFIC_REPORTING_LAG_DAYS = 3
 LINGUIST_REVISION = "ebda35ed17a8c60935e25f0a9845507b1417e479"  # v9.8.2
 LINGUIST_PATH = (
     "/repos/github-linguist/linguist/contents/lib/linguist/languages.yml"
@@ -59,7 +64,38 @@ class NoRedirects(HTTPRedirectHandler):
 OPENER = build_opener(NoRedirects())
 
 
-def fetch(path, *, query=None, token=None, raw=False):
+def retry_waiter():
+    remaining = RETRY_WAIT_BUDGET
+
+    def wait(delay):
+        nonlocal remaining
+        if delay > remaining:
+            return False
+        remaining -= delay
+        clock.sleep(delay)
+        return True
+
+    return wait
+
+
+def retry_after_seconds(header):
+    if re.fullmatch(r"[0-9]+", header):
+        digits = header.lstrip("0") or "0"
+        # A longer delay exceeds the entire run budget without parsing a huge integer.
+        return int(digits) if len(digits) <= 12 else RETRY_WAIT_BUDGET + 1
+    if header:
+        try:
+            retry_at = parsedate_to_datetime(header)
+            if retry_at.tzinfo is not None:
+                return max(0, retry_at.timestamp() - clock.time())
+        except (OSError, ValueError, OverflowError):
+            pass
+    return None
+
+
+def fetch(path, *, query=None, token=None, raw=False, wait=None):
+    if not path.startswith("/") or path.startswith("//"):
+        raise CollectionError("Expected a relative GitHub API path.")
     headers = {
         "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json",
         "User-Agent": "m-mehdi-sec-profile-statistics",
@@ -72,6 +108,7 @@ def fetch(path, *, query=None, token=None, raw=False):
         headers["Content-Type"] = "application/json"
         body = json.dumps(query).encode("utf-8")
     request = Request(API_URL + path, data=body, headers=headers)
+    wait = wait or retry_waiter()
 
     for attempt in range(3):
         delay = 2 ** attempt
@@ -80,34 +117,36 @@ def fetch(path, *, query=None, token=None, raw=False):
                 return response.read().decode("utf-8") if raw else json.load(response)
         except HTTPError as error:
             status = error.code
-            retry_after = error.headers.get("Retry-After", "")
+            retry_header = error.headers.get("Retry-After", "")
+            retry_after = retry_after_seconds(retry_header)
             reset = error.headers.get("X-RateLimit-Reset", "")
             exhausted = error.headers.get("X-RateLimit-Remaining") == "0"
-            rate_limited = status == 429 or (status == 403 and (bool(retry_after) or exhausted))
+            rate_limited = status == 429 or (status == 403 and (bool(retry_header) or exhausted))
             with error:
                 # GitHub can signal a secondary limit in a 403 body without a retry header.
-                if status == 403 and not rate_limited and token is not None and query is None:
+                if status == 403 and not rate_limited:
                     try:
                         rate_limited = b"rate limit" in error.read(8192).lower()
                     except (OSError, http.client.HTTPException):
                         raise CollectionError(f"Could not classify GitHub HTTP 403 for {path}.") from None
             retryable = rate_limited or status in {500, 502, 503, 504}
-            if retry_after.isdecimal():
-                delay = max(delay, int(retry_after))
-            elif rate_limited and not exhausted:
+            if retry_after is not None:
+                delay = max(delay, retry_after)
+            if rate_limited and exhausted:
+                if re.fullmatch(r"[0-9]{1,12}", reset):
+                    delay = max(delay, int(reset) - clock.time() + 1)
+                elif retry_after is None:
+                    # The primary window is exhausted and its reset is unknown.
+                    retryable = False
+            elif rate_limited and retry_after is None:
                 delay = 60 * (2 ** attempt)
-            elif rate_limited and not reset.isdecimal():
-                delay = 61
-            if status in {403, 429} and exhausted and reset.isdecimal():
-                delay = max(delay, int(reset) - int(clock.time()) + 1)
-            if not retryable or attempt == 2 or delay > 60:
+            if not retryable or attempt == 2 or not wait(delay):
                 raise GitHubHTTPError(path, status, rate_limited=rate_limited) from None
         except (OSError, http.client.HTTPException):
-            if attempt == 2:
+            if attempt == 2 or not wait(delay):
                 raise CollectionError(f"Could not complete the request for {path}.") from None
         except ValueError:
             raise CollectionError(f"GitHub returned an unreadable response for {path}.") from None
-        clock.sleep(delay)
 
 
 def as_dict(value, context):
@@ -126,12 +165,13 @@ def utc_string(value):
     return value.isoformat(timespec="seconds").replace("+00:00", "Z")
 
 
-def contributions(token, now):
+def contributions(token, now, *, request=None):
+    request = request or fetch
     midnight = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
     start = utc_string(midnight - timedelta(days=364))
     end = utc_string(now)
     response = as_dict(
-        fetch(
+        request(
             "/graphql",
             query={
                 "query": CONTRIBUTIONS_QUERY,
@@ -160,9 +200,10 @@ def contributions(token, now):
     }
 
 
-def public_repositories():
+def public_repositories(token, *, request=None):
+    request = request or fetch
     user_path = f"/users/{LOGIN}"
-    user = as_dict(fetch(user_path), "public user")
+    user = as_dict(request(user_path, token=token), "public user")
     expected_count = as_count(user.get("public_repos"), "public repositories")
     repositories = {}
     page_number = 1
@@ -176,7 +217,7 @@ def public_repositories():
                 "page": page_number,
             }
         )
-        page = fetch(f"{user_path}/repos?{params}")
+        page = request(f"{user_path}/repos?{params}", token=token)
         if not isinstance(page, list) or len(page) > 100:
             raise CollectionError("GitHub returned an invalid repository page.")
         for item in page:
@@ -238,7 +279,8 @@ def language_types(catalog):
     return types
 
 
-def project_languages(repositories, types):
+def project_languages(repositories, types, token, *, request=None):
+    request = request or fetch
     count = 0
     total = Counter()
     for repo in repositories:
@@ -248,7 +290,7 @@ def project_languages(repositories, types):
         ):
             continue
         path = f"/repos/{LOGIN}/{quote(name, safe='')}/languages"
-        languages = as_dict(fetch(path), f"languages in {name}")
+        languages = as_dict(request(path, token=token), f"languages in {name}")
         programming = {}
         for language, value in languages.items():
             byte_count = as_count(value, f"language bytes in {name}")
@@ -267,13 +309,13 @@ def project_languages(repositories, types):
     return count, dict(total)
 
 
-def traffic_metric(repo, metric, token, dates):
+def traffic_metric(repo, metric, token, dates, *, request):
     path = f"/repos/{LOGIN}/{quote(repo, safe='')}/traffic/{metric}?per=day"
-    response = as_dict(fetch(path, token=token), path)
+    response = as_dict(request(path, token=token), path)
     total = as_count(response.get("count"), path)
     uniques = as_count(response.get("uniques"), path)
     rows = response.get(metric)
-    if not isinstance(rows, list) or len(rows) > 15:
+    if not isinstance(rows, list) or len(rows) > MAX_TRAFFIC_BUCKETS:
         raise CollectionError(f"Invalid daily traffic rows for {path}.")
 
     daily = {}
@@ -298,21 +340,23 @@ def traffic_metric(repo, metric, token, dates):
             raise CollectionError(f"Inconsistent daily traffic counts for {path}.")
         daily_uniques.append(unique)
 
-    if dates[0] in daily and dates[-1] in daily:
-        raise CollectionError(
-            f"Traffic dates span more than 15 UTC buckets for {path}: {dates[0]} through {dates[-1]}."
-        )
+    if daily:
+        first, last = min(daily), max(daily)
+        if dates.index(last) - dates.index(first) >= MAX_TRAFFIC_BUCKETS:
+            raise CollectionError(
+                f"Traffic dates span more than 15 UTC buckets for {path}: {first} through {last}."
+            )
     if sum(daily.values()) != total or not max(daily_uniques, default=0) <= uniques <= sum(daily_uniques):
         raise CollectionError(f"Inconsistent traffic totals for {path}.")
     return total, uniques, daily
 
 
-def repository_traffic(repositories, token, now):
-    midnight = datetime.combine(now.date(), time.min, tzinfo=timezone.utc)
-    # A repository's 14-day API window can lag behind other repositories.
-    # Accept a one-day shift of the earliest candidate date, but bound each
-    # response to 15 UTC buckets and reject dates after today.
-    dates = [utc_string(midnight - timedelta(days=offset)) for offset in range(15, -1, -1)]
+def repository_traffic(repositories, token, now, *, request=None):
+    request = request or fetch
+    midnight = datetime.combine(now.astimezone(timezone.utc).date(), time.min, tzinfo=timezone.utc)
+    # GitHub's 14-day window can span 15 UTC dates, plus a bounded reporting lag.
+    earliest_offset = MAX_TRAFFIC_BUCKETS - 1 + TRAFFIC_REPORTING_LAG_DAYS
+    dates = [utc_string(midnight - timedelta(days=offset)) for offset in range(earliest_offset, -1, -1)]
     totals = Counter()
     daily_views = Counter()
     daily_clones = Counter()
@@ -321,8 +365,8 @@ def repository_traffic(repositories, token, now):
     for repo in repositories:
         name = repo["name"]
         try:
-            views, visitors, view_days = traffic_metric(name, "views", token, dates)
-            clones, cloners, clone_days = traffic_metric(name, "clones", token, dates)
+            views, visitors, view_days = traffic_metric(name, "views", token, dates, request=request)
+            clones, cloners, clone_days = traffic_metric(name, "clones", token, dates, request=request)
         except GitHubHTTPError as error:
             if error.rate_limited or error.status not in {403, 404}:
                 raise
@@ -343,13 +387,14 @@ def repository_traffic(repositories, token, now):
 
     # Keep the union when GitHub returns different windows for covered repos.
     reported_dates = daily_views.keys() | daily_clones.keys()
-    if dates[0] in reported_dates:
+    first = min(reported_dates, default=dates[-14])
+    start = dates.index(min(first, dates[-14]))
+    stop = len(dates)
+    if first < dates[-MAX_TRAFFIC_BUCKETS]:
         # A lagged-only response should not imply traffic was measured through
         # today. Keep at least 14 buckets when GitHub omits quiet dates.
-        cutoff = max(dates[13], max(reported_dates))
-        dates = dates[:dates.index(cutoff) + 1]
-    else:
-        dates = dates[1:] if dates[1] in reported_dates else dates[2:]
+        stop = max(start + 14, dates.index(max(reported_dates)) + 1)
+    dates = dates[start:stop]
     end = datetime.fromisoformat(dates[-1].replace("Z", "+00:00")) + timedelta(days=1)
     has_data = covered > 0 or not excluded
     keys = ("views", "clones", "summed_repository_unique_visitors", "summed_repository_unique_cloners")
@@ -371,10 +416,20 @@ def repository_traffic(repositories, token, now):
 
 def collect(token, traffic_token=None):
     now = datetime.now(timezone.utc)
-    contribution_stats = contributions(token, now)
-    public_count, repositories = public_repositories()
-    types = language_types(fetch(LINGUIST_PATH, raw=True))
-    code_project_count, language_bytes = project_languages(repositories, types)
+    request = partial(fetch, wait=retry_waiter())
+    contribution_stats = contributions(token, now, request=request)
+    public_count, repositories = public_repositories(token, request=request)
+    try:
+        # These required reads verify access to the pinned upstream catalog and
+        # every eligible repository before a snapshot can be published.
+        types = language_types(request(LINGUIST_PATH, raw=True, token=token))
+        code_project_count, language_bytes = project_languages(repositories, types, token, request=request)
+    except GitHubHTTPError as error:
+        if error.status in {403, 404} and not error.rate_limited:
+            raise CollectionError(
+                f"{error} Verify the statistics credential can read the required public repositories."
+            ) from None
+        raise
     snapshot = {
         "schema_version": 1,
         "github_login": LOGIN,
@@ -389,7 +444,7 @@ def collect(token, traffic_token=None):
         try:
             if not re.fullmatch(r"[!-~]+", traffic_token):
                 raise CollectionError("Invalid PROFILE_TRAFFIC_TOKEN format.")
-            traffic = repository_traffic(repositories, traffic_token, datetime.now(timezone.utc))
+            traffic = repository_traffic(repositories, traffic_token, datetime.now(timezone.utc), request=request)
         except (CollectionError, OSError) as error:
             reason = str(error) if isinstance(error, CollectionError) else "Traffic request failed."
             print(f"Repository traffic unavailable: {reason}", file=sys.stderr)
