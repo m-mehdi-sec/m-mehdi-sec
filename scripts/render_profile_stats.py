@@ -3,7 +3,7 @@
 
 import argparse
 from contextlib import ExitStack
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -12,6 +12,11 @@ import sys
 from uuid import uuid4
 import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
+
+if __package__:
+    from .collect_profile_stats import MAX_TRAFFIC_BUCKETS, traffic_freshness
+else:
+    from collect_profile_stats import MAX_TRAFFIC_BUCKETS, traffic_freshness
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,9 +30,9 @@ TRAFFIC_CARD = "repository-traffic.svg"
 TRAFFIC_SIZE = (1000, 400)
 TRAFFIC_METRICS = (
     ("views", "Views", "#8CE9F9"),
-    ("summed_repository_unique_visitors", "Unique visitors", "#BBD5E5"),
+    ("summed_repository_unique_visitors", "Summed unique visitors", "#BBD5E5"),
     ("clones", "Clones", "#8CDEB1"),
-    ("summed_repository_unique_cloners", "Unique cloners", "#BBD5E5"),
+    ("summed_repository_unique_cloners", "Summed unique cloners", "#BBD5E5"),
 )
 
 # GitHub Primer Octicons mark-github-24, also used in assets/github-badge.svg.
@@ -345,43 +350,79 @@ def languages_card(snapshot):
     return card(title, description, "languages", icon, body, extra_defs)
 
 
-def traffic_data(traffic):
-    """Validate the chart data before writing any traffic totals to the card."""
-    start = utc_date(traffic.get("window_start"), "Traffic window start")
-    end = utc_date(traffic.get("window_end_exclusive"), "Traffic window end")
-    days = (end - start).days
-    if start.time() != time.min or end.time() != time.min or not 14 <= days <= 18:
-        raise ValueError("Traffic must cover 14 to 18 UTC date buckets across the reported windows.")
-    rows = traffic.get("daily")
-    totals = traffic.get("totals")
-    if not isinstance(rows, list) or len(rows) != days or not isinstance(totals, dict):
-        raise ValueError("Traffic totals or daily rows are missing.")
-    dates = [start.date() + timedelta(days=index) for index in range(days)]
-    series = {"views": [], "clones": []}
-    for row, date in zip(rows, dates):
-        if not isinstance(row, dict) or row.get("date") != date.isoformat():
-            raise ValueError("Traffic dates must be consecutive and ordered.")
-        for key in series:
-            series[key].append(count(row.get(key), f"Daily {key}"))
-    totals = {key: count(totals.get(key), label) for key, label, _ in TRAFFIC_METRICS}
-    if (
-        any(totals[key] != sum(values) for key, values in series.items())
-        or totals["summed_repository_unique_visitors"] > totals["views"]
-        or totals["summed_repository_unique_cloners"] > totals["clones"]
-    ):
-        raise ValueError("Traffic counts are inconsistent.")
-    return totals, dates, series
+def traffic_data(traffic, today):
+    """Validate per-repository reports and sum only fully observed chart points."""
+    reports = traffic.get("repositories")
+    if traffic.get("schema_version") != 2 or not isinstance(reports, list):
+        raise ValueError("Per-repository traffic reports are missing.")
+    if len(reports) != traffic["public_repository_count"]:
+        raise ValueError("Traffic repository count is inconsistent.")
+    names = set()
+    endpoints = {"views": [], "clones": []}
+    for report in reports:
+        name = report.get("repository") if isinstance(report, dict) else None
+        if not isinstance(name, str) or not name or name.casefold() in names:
+            raise ValueError("Invalid or duplicate traffic repository.")
+        names.add(name.casefold())
+        issues = report.get("issues")
+        if not isinstance(issues, dict):
+            raise ValueError("Traffic repository issues are missing.")
+        if issues:
+            continue
+        for metric, windows in endpoints.items():
+            endpoint = report.get(metric)
+            daily = endpoint.get("daily") if isinstance(endpoint, dict) else None
+            if not isinstance(daily, dict) or not daily or len(daily) > MAX_TRAFFIC_BUCKETS:
+                raise ValueError("Daily traffic observations are missing or invalid.")
+            if any(not isinstance(day, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", day)
+                   for day in daily):
+                raise ValueError("Traffic observations require ISO calendar dates.")
+            values = {date.fromisoformat(day): count(value, f"Daily {metric}") for day, value in daily.items()}
+            first, last = min(values), max(values)
+            if (last - first).days >= MAX_TRAFFIC_BUCKETS or last > today or traffic_freshness(last, today):
+                raise ValueError("Traffic observation dates are outside the allowed window.")
+            total = count(endpoint.get("count"), metric)
+            uniques = count(endpoint.get("uniques"), f"Unique {metric}")
+            if sum(values.values()) != total or uniques > total:
+                raise ValueError("Traffic counts are inconsistent.")
+            windows.append((total, uniques, values))
+
+    if len(endpoints["views"]) != traffic["covered_repository_count"]:
+        raise ValueError("Traffic repository coverage is inconsistent.")
+    totals = {}
+    observations = []
+    series = {}
+    for metric, unique_key in (("views", "summed_repository_unique_visitors"),
+                               ("clones", "summed_repository_unique_cloners")):
+        windows = endpoints[metric]
+        totals[metric] = sum(total for total, _, _ in windows)
+        totals[unique_key] = sum(uniques for _, uniques, _ in windows)
+        buckets = [values for _, _, values in windows]
+        observations.extend(buckets)
+        series[metric] = {day: sum(values[day] for values in buckets)
+                          for day in buckets[0] if all(day in values for values in buckets)}
+
+    start = min(min(buckets) for buckets in observations)
+    ends = [max(buckets) for buckets in observations]
+    days = (max(ends) - start).days + 1
+    dates = [start + timedelta(days=index) for index in range(days)]
+    common = all(buckets.keys() == observations[0].keys() for buckets in observations)
+    scope = "Totals share reported dates" if common else "Totals sum varying windows"
+    delayed = (today - min(ends)).days > 1
+    provisional = max(ends) == today
+    return totals, dates, series, scope, delayed, provisional
 
 
 def traffic_chart(dates, series):
     left, right, top, bottom = 105, 944, 202, 321
-    peak = max(max(values) for values in series.values())
+    peak = max((value for values in series.values() for value in values.values()), default=0)
     target = max(1, (peak + 3) // 4)
     magnitude = 10 ** (len(str(target)) - 1)
     step = next(multiple * magnitude for multiple in (1, 2, 5, 10) if multiple * magnitude >= target)
     ticks = max(1, (peak + step - 1) // step)
     ceiling = ticks * step
-    positions = [left + index * (right - left) / (len(dates) - 1) for index in range(len(dates))]
+    positions = ([left + index * (right - left) / (len(dates) - 1) for index in range(len(dates))]
+                 if len(dates) > 1 else [(left + right) / 2])
 
     chart = ['  <g fill="#BBD5E5" font-size="13">']
     for index in range(ticks + 1):
@@ -400,12 +441,28 @@ def traffic_chart(dates, series):
     for key, _, color in TRAFFIC_METRICS:
         if key not in series:
             continue
-        points = " ".join(
-            f"{x:.2f},{bottom - value / ceiling * (bottom - top):.2f}"
-            for x, value in zip(positions, series[key])
-        )
         dash = ' stroke-dasharray="6 5"' if key == "clones" else ""
-        traces.append(f'    <polyline points="{points}" stroke="{color}"{dash}/>')
+        segments = []
+        segment = []
+        for x, day in zip(positions, dates):
+            if day in series[key]:
+                y = bottom - series[key][day] / ceiling * (bottom - top)
+                segment.append((x, y))
+            elif segment:
+                segments.append(segment)
+                segment = []
+        if segment:
+            segments.append(segment)
+        for segment in segments:
+            if len(segment) == 1:
+                x, y = segment[0]
+                traces.append(f'    <circle cx="{x:.2f}" cy="{y:.2f}" r="1.25" fill="{color}"/>')
+            else:
+                points = " ".join(f"{x:.2f},{y:.2f}" for x, y in segment)
+                traces.append(f'    <polyline points="{points}" stroke="{color}"{dash}/>')
+    if not traces:
+        chart.append('  <text x="500" y="265" text-anchor="middle" fill="#BBD5E5" font-size="15">'
+                     'No dates shared by all covered repositories for either metric.</text>')
     lines = "\n".join(traces)
     chart.append(f"""  <g class="still" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
 {lines}
@@ -417,7 +474,7 @@ def traffic_chart(dates, series):
     return "\n".join(chart)
 
 
-def repository_traffic_card(snapshot, *, previous=None):
+def repository_traffic_card(snapshot):
     snapshot = snapshot or {}
     traffic = snapshot.get("repository_traffic")
     traffic = traffic if isinstance(traffic, dict) else {}
@@ -426,33 +483,27 @@ def repository_traffic_card(snapshot, *, previous=None):
     covered = traffic.get("covered_repository_count")
     has_coverage = type(eligible) is type(covered) is int and 0 <= covered <= eligible
     coverage = "Repository coverage unavailable"
+    has_coverage = has_coverage and snapshot.get("public_repository_count", eligible) == eligible
     if has_coverage:
         coverage = f"{covered:,} of {eligible:,} public repos covered"
     elif type(snapshot.get("public_repository_count")) is int:
         coverage += f' · {snapshot["public_repository_count"]:,} public repos'
 
+    try:
+        collected = utc_date(traffic.get("observed_at", snapshot.get("collected_at")), "Traffic collection date").date()
+    except ValueError:
+        collected = None
+
     totals = None
-    if has_coverage and (
+    if collected is not None and has_coverage and covered > 0 and (
         (status == "complete" and covered == eligible) or (status == "partial" and 0 < covered < eligible)
     ):
         try:
-            totals, dates, series = traffic_data(traffic)
+            totals, dates, series, scope, delayed, provisional = traffic_data(traffic, collected)
         except ValueError:
             coverage = "Repository coverage unavailable"
 
-    if totals is None and previous is not None:
-        try:
-            retained = previous.read_bytes().decode("utf-8")
-            validate_svg(retained, size=TRAFFIC_SIZE)
-        except FileNotFoundError:
-            pass
-        except (OSError, ValueError, ET.ParseError):
-            print("Previous Repository Traffic SVG could not be validated. Rendering the unavailable card.",
-                  file=sys.stderr)
-        else:
-            print("Current traffic data unavailable. Retaining the previous Repository Traffic SVG.",
-                  file=sys.stderr)
-            return retained
+            print("Traffic snapshot could not be validated. Rendering the unavailable card.", file=sys.stderr)
 
     indicator = "Unavailable"
     status_color = "#C0D4E3"
@@ -461,10 +512,13 @@ def repository_traffic_card(snapshot, *, previous=None):
   <text x="500" y="275" text-anchor="middle" fill="#BBD5E5" font-size="15">Daily traffic will appear when a valid snapshot is available.</text>"""
     chart_defs = ""
     summary = "Traffic data unavailable."
+    period = ""
     if totals is not None:
-        indicator, status_color = ("Partial data", "#F1CE89") if status == "partial" else ("Complete", "#8CDEB1")
+        flags = [label for active, label in ((delayed, "Delayed"), (provisional, "Provisional")) if active]
+        indicator = " · ".join(flags) or "Recent"
+        status_color = "#F1CE89" if flags or status == "partial" else "#8CDEB1"
         chart = f"""  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · {len(dates)} UTC dates</text>
+  <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · full coverage per point</text>
   <path d="M774 177h21" stroke="#8CE9F9" stroke-width="2.5" stroke-linecap="round"/>
   <text x="804" y="182" fill="#D6E8F4" font-size="14">Views</text>
   <path d="M867 177h21" stroke="#8CDEB1" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
@@ -477,7 +531,14 @@ def repository_traffic_card(snapshot, *, previous=None):
     </clipPath>
 """
         metrics = ", ".join(f"{label.lower()}: {totals[key]:,}" for key, label, _ in TRAFFIC_METRICS)
-        summary = f"{indicator}. {dates[0]:%b %d} to {dates[-1]:%b %d, %Y} (UTC). {metrics}."
+        last_day = f"{dates[-1]:%b %d, %Y}"
+        if dates[0] != dates[-1]:
+            first_day = f"{dates[0]:%b %d}" if dates[0].year == dates[-1].year else f"{dates[0]:%b %d, %Y}"
+            last_day = f"{first_day}–{last_day}"
+        period = f"Reported {last_day} UTC · {scope}"
+        summary = f"{indicator}. {period}. {metrics}. Unique counts are summed per repository."
+        if provisional:
+            summary += " Observations for the collection date are provisional."
 
     tiles = []
     for index, (key, label, color) in enumerate(TRAFFIC_METRICS):
@@ -496,9 +557,8 @@ def repository_traffic_card(snapshot, *, previous=None):
       <stop offset="1" stop-color="#8CE9F9" stop-opacity="0"/>
     </linearGradient>
 """ + chart_defs
-    note = "Unique counts are summed per repository; people may be counted more than once."
-    schedule = "Scheduled every 6 hours"
-    description = f"{summary} {coverage}. {note} {schedule}."
+    checked = f"Collected {collected:%b %d, %Y} UTC" if collected else "Awaiting collection"
+    description = f"{summary} {coverage}. {checked}."
     metric_tiles = "\n".join(tiles)
     body = f"""  <text x="972" y="36" text-anchor="end" fill="{status_color}" font-size="14" font-weight="700">{indicator}</text>
   <text x="972" y="54" text-anchor="end" fill="#BBD5E5" font-size="13">{coverage}</text>
@@ -508,8 +568,8 @@ def repository_traffic_card(snapshot, *, previous=None):
 {metric_tiles}
 {chart}
   <path d="M28 364h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
-  <text x="28" y="384" fill="#BBD5E5" font-size="13">{note}</text>
-  <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">{schedule}</text>"""
+  <text x="28" y="384" fill="#BBD5E5" font-size="13">{period}</text>
+  <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">{checked}</text>"""
     return card("Repository Traffic", description, "traffic", icon, body, defs, size=TRAFFIC_SIZE)
 
 
@@ -589,16 +649,11 @@ def main():
     mode.add_argument("--input", type=Path, help="Verified profile-stats.json snapshot")
     mode.add_argument("--initialize", action="store_true", help="Create missing unavailable cards")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "assets", help="Target directory")
-    parser.add_argument(
-        "--previous-traffic-card", type=Path,
-        help="Traffic SVG to retain on missing or invalid data (defaults to the copy in the output directory)",
-    )
     args = parser.parse_args()
     try:
         snapshot = None if args.initialize else read_snapshot(args.input)
         cards = dict(zip(CARD_NAMES, (github_card(snapshot), languages_card(snapshot))))
-        previous = args.previous_traffic_card or args.output_dir / TRAFFIC_CARD
-        cards[TRAFFIC_CARD] = repository_traffic_card(snapshot, previous=previous)
+        cards[TRAFFIC_CARD] = repository_traffic_card(snapshot)
         if args.initialize:
             cards = {name: source for name, source in cards.items() if not (args.output_dir / name).exists()}
         write_cards(cards, args.output_dir)

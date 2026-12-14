@@ -37,7 +37,6 @@ jobs:
         run: |
           python3 scripts/render_profile_stats.py \
             --input "$RUNNER_TEMP/profile-stats/profile-stats.json" \
-            --previous-traffic-card assets/repository-traffic.svg \
             --output-dir "$RUNNER_TEMP/profile-stats"
 
       - name: Compare the rendered cards with the checkout

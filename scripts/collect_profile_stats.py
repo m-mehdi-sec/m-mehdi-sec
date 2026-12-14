@@ -3,7 +3,7 @@
 
 import argparse
 from collections import Counter
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from functools import partial
 import http.client
@@ -309,7 +309,7 @@ def project_languages(repositories, types, token, *, request=None):
     return count, dict(total)
 
 
-def traffic_metric(repo, metric, token, dates, *, request):
+def traffic_metric(repo, metric, token, today, *, request):
     path = f"/repos/{LOGIN}/{quote(repo, safe='')}/traffic/{metric}?per=day"
     response = as_dict(request(path, token=token), path)
     total = as_count(response.get("count"), path)
@@ -323,94 +323,87 @@ def traffic_metric(repo, metric, token, dates, *, request):
     for row in rows:
         row = as_dict(row, path)
         timestamp = row.get("timestamp")
-        if not isinstance(timestamp, str) or timestamp not in dates or timestamp in daily:
-            safe_timestamp = "<invalid timestamp>"
-            if isinstance(timestamp, str) and re.fullmatch(
-                r"\d{4}-\d{2}-\d{2}[Tt ]\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:[Zz]|[+-]\d{2}:\d{2})",
-                timestamp,
-            ):
-                safe_timestamp = timestamp
+        try:
+            if not isinstance(timestamp, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T00:00:00Z", timestamp):
+                raise ValueError
+            day = date.fromisoformat(timestamp[:10])
+        except ValueError:
+            raise CollectionError(f"Invalid UTC midnight traffic timestamp for {path}.") from None
+        if day > today or day in daily:
             raise CollectionError(
-                f"Invalid, duplicate, or out-of-window traffic date {safe_timestamp} for {path}. "
-                f"Expected UTC midnight from {dates[0]} through {dates[-1]}."
+                f"Duplicate or future traffic date {day.isoformat()} for {path}."
             )
-        daily[timestamp] = as_count(row.get("count"), path)
+        daily[day] = as_count(row.get("count"), path)
         unique = as_count(row.get("uniques"), path)
-        if unique > daily[timestamp]:
+        if unique > daily[day]:
             raise CollectionError(f"Inconsistent daily traffic counts for {path}.")
         daily_uniques.append(unique)
 
     if daily:
         first, last = min(daily), max(daily)
-        if dates.index(last) - dates.index(first) >= MAX_TRAFFIC_BUCKETS:
+        if (last - first).days >= MAX_TRAFFIC_BUCKETS:
             raise CollectionError(
                 f"Traffic dates span more than 15 UTC buckets for {path}: {first} through {last}."
             )
     if sum(daily.values()) != total or not max(daily_uniques, default=0) <= uniques <= sum(daily_uniques):
         raise CollectionError(f"Inconsistent traffic totals for {path}.")
-    return total, uniques, daily
+    return {"count": total, "uniques": uniques, "daily": {day.isoformat(): value for day, value in daily.items()}}
+
+
+def traffic_freshness(latest, today):
+    if latest is None:
+        return "no_observations"
+    if (today - latest).days > TRAFFIC_REPORTING_LAG_DAYS:
+        return "stale"
+    return None
 
 
 def repository_traffic(repositories, token, now, *, request=None):
     request = request or fetch
-    midnight = datetime.combine(now.astimezone(timezone.utc).date(), time.min, tzinfo=timezone.utc)
-    # GitHub's 14-day window can span 15 UTC dates, plus a bounded reporting lag.
-    earliest_offset = MAX_TRAFFIC_BUCKETS - 1 + TRAFFIC_REPORTING_LAG_DAYS
-    dates = [utc_string(midnight - timedelta(days=offset)) for offset in range(earliest_offset, -1, -1)]
-    totals = Counter()
-    daily_views = Counter()
-    daily_clones = Counter()
-    excluded = []
+    now = now.astimezone(timezone.utc)
+    today = now.date()
+    reports = []
     covered = 0
+    blocked = False
     for repo in repositories:
         name = repo["name"]
-        try:
-            views, visitors, view_days = traffic_metric(name, "views", token, dates, request=request)
-            clones, cloners, clone_days = traffic_metric(name, "clones", token, dates, request=request)
-        except GitHubHTTPError as error:
-            if error.rate_limited or error.status not in {403, 404}:
-                raise
-            reason = "access_denied" if error.status == 403 else "access_or_not_found"
-            excluded.append({
-                "repository": name,
-                "http_status": error.status,
-                "reason": reason,
-            })
-            print(f"Traffic excluded for {name}: HTTP {error.status} ({reason}).", file=sys.stderr)
-            continue
-        covered += 1
-        totals.update(views=views, clones=clones,
-                      summed_repository_unique_visitors=visitors,
-                      summed_repository_unique_cloners=cloners)
-        daily_views.update(view_days)
-        daily_clones.update(clone_days)
-
-    # Keep the union when GitHub returns different windows for covered repos.
-    reported_dates = daily_views.keys() | daily_clones.keys()
-    first = min(reported_dates, default=dates[-14])
-    start = dates.index(min(first, dates[-14]))
-    stop = len(dates)
-    if first < dates[-MAX_TRAFFIC_BUCKETS]:
-        # A lagged-only response should not imply traffic was measured through
-        # today. Keep at least 14 buckets when GitHub omits quiet dates.
-        stop = max(start + 14, dates.index(max(reported_dates)) + 1)
-    dates = dates[start:stop]
-    end = datetime.fromisoformat(dates[-1].replace("Z", "+00:00")) + timedelta(days=1)
-    has_data = covered > 0 or not excluded
-    keys = ("views", "clones", "summed_repository_unique_visitors", "summed_repository_unique_cloners")
+        report = {"repository": name, "issues": {}}
+        reports.append(report)
+        for metric in ("views", "clones"):
+            if blocked:
+                report["issues"][metric] = {"reason": "not_attempted"}
+                continue
+            try:
+                endpoint = traffic_metric(name, metric, token, today, request=request)
+            except GitHubHTTPError as error:
+                reason = "rate_limited" if error.rate_limited else {
+                    401: "authentication_failed", 403: "access_denied", 404: "access_or_not_found",
+                }.get(error.status, "request_failed")
+                report["issues"][metric] = {"reason": reason, "http_status": error.status}
+                blocked = error.rate_limited or error.status == 401
+                print(f"Traffic excluded for {name} {metric}: HTTP {error.status} ({reason}).", file=sys.stderr)
+            except (CollectionError, OSError) as error:
+                detail = str(error) if isinstance(error, CollectionError) else "Traffic request failed."
+                report["issues"][metric] = {"reason": "invalid_or_unavailable", "detail": detail}
+                print(f"Traffic excluded for {name} {metric}: {detail}", file=sys.stderr)
+            else:
+                report[metric] = endpoint
+                last = max(endpoint["daily"], default=None)
+                latest = date.fromisoformat(last) if last is not None else None
+                reason = traffic_freshness(latest, today)
+                if reason:
+                    report["issues"][metric] = {"reason": reason, "latest_date": last}
+                    detail = f"latest bucket {last} UTC" if last else "no explicit daily buckets"
+                    print(f"Traffic excluded for {name} {metric}: {reason} ({detail}).", file=sys.stderr)
+        if not report["issues"]:
+            covered += 1
     return {
-        "status": "complete" if not excluded else ("partial" if covered else "unavailable"),
-        "window_start": dates[0],
-        "window_end_exclusive": utc_string(end),
-        "public_repository_count": covered + len(excluded),
+        "schema_version": 2,
+        "observed_at": utc_string(now),
+        "status": ("complete" if covered == len(reports) else "partial") if covered else "unavailable",
+        "public_repository_count": len(reports),
         "covered_repository_count": covered,
-        "excluded_repositories": excluded,
-        "totals": {key: totals[key] for key in keys} if has_data else None,
-        "daily": [
-            {"date": timestamp[:10], "views": daily_views[timestamp], "clones": daily_clones[timestamp]}
-            for timestamp in dates
-        ] if has_data else None,
-        "unique_counts_note": "Sums of GitHub's per-repository unique counts, not globally unique individuals.",
+        "repositories": reports,
     }
 
 
@@ -448,7 +441,8 @@ def collect(token, traffic_token=None):
         except (CollectionError, OSError) as error:
             reason = str(error) if isinstance(error, CollectionError) else "Traffic request failed."
             print(f"Repository traffic unavailable: {reason}", file=sys.stderr)
-            traffic = {"status": "unavailable", "reason": reason, "totals": None, "daily": None}
+            traffic = {"status": "unavailable", "reason": reason,
+                       "covered_repository_count": 0, "public_repository_count": public_count}
         else:
             print(
                 f'Traffic coverage: {traffic["covered_repository_count"]} of '

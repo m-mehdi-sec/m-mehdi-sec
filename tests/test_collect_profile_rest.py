@@ -65,7 +65,7 @@ class PublicRestTests(unittest.TestCase):
         self.assertEqual([request.get_header("Authorization") for request in requests],
                          [f"Bearer {STATS}"] * 5 + [f"Bearer {TRAFFIC}"] * 2)
         self.assertEqual(snapshot["language_bytes"], {"Python": 200})
-        self.assertEqual(snapshot["repository_traffic"]["status"], "complete")
+        self.assertEqual(snapshot["repository_traffic"]["status"], "unavailable")
 
     def test_cross_repository_denial_and_rate_exhaustion_preserve_the_snapshot(self):
         for error, expected in (
