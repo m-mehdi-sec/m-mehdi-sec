@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" width="100%" alt="Muhammad Mehdi · Defensive Cybersecurity · IT Security Developer Student at EC Utbildning">
+  <img src="assets/hero-banner.svg?v=2" width="100%" alt="Muhammad Mehdi · Defensive Cybersecurity · IT Security Developer Student at EC Utbildning">
 </p>
 
 <h2 align="center">Hi there! <img src="assets/waving-hand.svg" width="32" alt="Waving hand"></h2>
