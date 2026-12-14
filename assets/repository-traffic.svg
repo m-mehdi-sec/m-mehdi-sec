@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400"
      viewBox="0 0 1000 400" role="img" aria-labelledby="traffic-title traffic-description">
   <title id="traffic-title">Repository Traffic</title>
-  <desc id="traffic-description">Delayed. Reported Nov 28–Dec 13, 2026 UTC · Totals sum varying windows. views: 194, unique visitors: 33, clones: 511, unique cloners: 326. Unique counts are summed per repository. 16 of 16 public repos covered. Collected Dec 14, 2026 UTC.</desc>
+  <desc id="traffic-description">Delayed. Reported Nov 28–Dec 13, 2026 UTC · Totals sum varying windows. views: 194, summed unique visitors: 33, clones: 511, summed unique cloners: 326. Unique counts are summed per repository. 16 of 16 public repos covered. Collected Dec 14, 2026 UTC.</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     .still { display: none; }
