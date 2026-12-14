@@ -4,7 +4,7 @@
 
 <h2 align="center">Hi there! <img src="assets/waving-hand.svg" width="32" alt="Waving hand"></h2>
 
-<p align="center">I'm Mehdi, an IT Security Developer student at EC Utbildning, with a particular interest in SOC operations, Blue Team security and security automation. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.</p>
+<p align="center">I'm Mehdi, an IT Security Developer student at EC Utbildning, with a particular interest in defensive cybersecurity, SOC operations, threat detection, incident response and automation. I'm also interested in cloud security and security engineering. I enjoy building security tools, working with practical lab environments, and developing my technical skills through hands-on testing and documentation.</p>
 
 <a name="areas-of-interest"></a>
 
@@ -12,10 +12,12 @@
 
 - SOC & Blue Team
 - Threat Detection
+- Incident Response
 - Log Analysis
 - Security Automation
 - Cloud Security
 - Identity Security
+- Security Engineering
 
 <a name="tech-stack"></a>
 
