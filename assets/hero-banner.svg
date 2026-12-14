@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="320"
      viewBox="0 0 1000 320" role="img" aria-labelledby="banner-title banner-desc">
   <title id="banner-title">Muhammad Mehdi | Defensive Cybersecurity</title>
-  <desc id="banner-desc">IT Security Developer Student. SOC, Blue Team and Security Automation. EC Utbildning, Sweden. A full-body character holding a laptop stands beside a small metallic shield with a padlock.</desc>
+  <desc id="banner-desc">IT Security Developer Student. SOC, Blue Team and Security Automation. EC Utbildning. A full-body character holding a laptop stands beside a small metallic shield with a padlock.</desc>
 
   <style>
     text {
@@ -236,7 +236,7 @@
         <animate attributeName="opacity" values=".4;.04;.4" dur="4s" repeatCount="indefinite"/>
       </circle>
       <circle cx="353" cy="259" r="3.1" fill="#77eeb5"/>
-      <text class="education" x="368" y="265" fill="#b5cddb">EC Utbildning · Sweden</text>
+      <text class="education" x="368" y="265" fill="#b5cddb">EC Utbildning</text>
     </g>
   </g>
 
