@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="500" height="300"
      viewBox="0 0 500 300" role="img" aria-labelledby="languages-title languages-description">
   <title id="languages-title">Programming Languages</title>
-  <desc id="languages-description">Programming language shares by collected bytes. Python: 51.4%, PowerShell: 45.6%, Shell: 3.0%.</desc>
+  <desc id="languages-description">Programming language shares by collected bytes. Python: 51.9%, PowerShell: 45.0%, Shell: 3.1%.</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     .still { display: none; }
@@ -64,36 +64,36 @@
   <path d="M28 71h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
   <circle cx="32" cy="89" r="3.5" fill="#3572A5" stroke="#619AC7" stroke-width="0.8"/>
   <text x="43" y="93" fill="#E4F2FC" font-size="14" font-weight="600">Python</text>
-  <text x="472" y="93" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">51.4%</text>
+  <text x="472" y="93" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">51.9%</text>
   <rect x="28" y="99" width="444" height="5" rx="2.5" fill="#233A4D"/>
-  <rect class="still" x="28" y="99" width="227.992" height="5" rx="2.5" fill="#3572A5" stroke="#619AC7" stroke-width="0.8"/>
-  <rect class="motion" x="28" y="99" width="227.992" height="5" rx="2.5" fill="#3572A5" stroke="#619AC7" stroke-width="0.8">
-    <animate attributeName="width" from="0" to="227.992" begin="0.00s" dur=".72s"
+  <rect class="still" x="28" y="99" width="230.369" height="5" rx="2.5" fill="#3572A5" stroke="#619AC7" stroke-width="0.8"/>
+  <rect class="motion" x="28" y="99" width="230.369" height="5" rx="2.5" fill="#3572A5" stroke="#619AC7" stroke-width="0.8">
+    <animate attributeName="width" from="0" to="230.369" begin="0.00s" dur=".72s"
              calcMode="spline" keyTimes="0;1" keySplines=".23 .62 .31 1" fill="freeze"/>
   </rect>
   <circle cx="32" cy="117" r="3.5" fill="#012456" stroke="#527AA6" stroke-width="0.8"/>
   <text x="43" y="121" fill="#E4F2FC" font-size="14" font-weight="600">PowerShell</text>
-  <text x="472" y="121" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">45.6%</text>
+  <text x="472" y="121" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">45.0%</text>
   <rect x="28" y="127" width="444" height="5" rx="2.5" fill="#233A4D"/>
-  <rect class="still" x="28" y="127" width="202.609" height="5" rx="2.5" fill="#012456" stroke="#527AA6" stroke-width="0.8"/>
-  <rect class="motion" x="28" y="127" width="202.609" height="5" rx="2.5" fill="#012456" stroke="#527AA6" stroke-width="0.8">
-    <animate attributeName="width" from="0" to="202.609" begin="0.07s" dur=".72s"
+  <rect class="still" x="28" y="127" width="199.997" height="5" rx="2.5" fill="#012456" stroke="#527AA6" stroke-width="0.8"/>
+  <rect class="motion" x="28" y="127" width="199.997" height="5" rx="2.5" fill="#012456" stroke="#527AA6" stroke-width="0.8">
+    <animate attributeName="width" from="0" to="199.997" begin="0.07s" dur=".72s"
              calcMode="spline" keyTimes="0;1" keySplines=".23 .62 .31 1" fill="freeze"/>
   </rect>
   <circle cx="32" cy="145" r="3.5" fill="#89E051" stroke="#B4F18E" stroke-width="0.8"/>
   <text x="43" y="149" fill="#E4F2FC" font-size="14" font-weight="600">Shell</text>
-  <text x="472" y="149" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">3.0%</text>
+  <text x="472" y="149" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">3.1%</text>
   <rect x="28" y="155" width="444" height="5" rx="2.5" fill="#233A4D"/>
-  <rect class="still" x="28" y="155" width="13.399" height="5" rx="2.5" fill="#89E051" stroke="#B4F18E" stroke-width="0.8"/>
-  <rect class="motion" x="28" y="155" width="13.399" height="5" rx="2.5" fill="#89E051" stroke="#B4F18E" stroke-width="0.8">
-    <animate attributeName="width" from="0" to="13.399" begin="0.14s" dur=".72s"
+  <rect class="still" x="28" y="155" width="13.634" height="5" rx="2.5" fill="#89E051" stroke="#B4F18E" stroke-width="0.8"/>
+  <rect class="motion" x="28" y="155" width="13.634" height="5" rx="2.5" fill="#89E051" stroke="#B4F18E" stroke-width="0.8">
+    <animate attributeName="width" from="0" to="13.634" begin="0.14s" dur=".72s"
              calcMode="spline" keyTimes="0;1" keySplines=".23 .62 .31 1" fill="freeze"/>
   </rect>
   <text x="28" y="237" fill="#BFD8E8" font-size="13" font-weight="600">Combined distribution</text>
   <g clip-path="url(#languages-distribution)">
-    <rect x="28.000" y="246" width="227.992" height="10" fill="#3572A5"/>
-    <rect x="255.992" y="246" width="202.609" height="10" fill="#012456"/>
-    <rect x="458.601" y="246" width="13.399" height="10" fill="#89E051"/>
+    <rect x="28.000" y="246" width="230.369" height="10" fill="#3572A5"/>
+    <rect x="258.369" y="246" width="199.997" height="10" fill="#012456"/>
+    <rect x="458.366" y="246" width="13.634" height="10" fill="#89E051"/>
   </g>
   <rect x="28" y="246" width="444" height="10" rx="5" fill="none" stroke="#527AA6" stroke-width="0.8"/>
   <text x="28" y="278" fill="#B2C9DA" font-size="13">Shares by programming language bytes</text>
