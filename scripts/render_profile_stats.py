@@ -421,7 +421,7 @@ def traffic_data(traffic, today):
     return totals, dates, series, scope, delayed, provisional
 
 
-def traffic_chart(dates, series):
+def traffic_chart(dates, series, incomplete_dates):
     left, right, top, bottom = 105, 944, 202, 321
     peak = max((value for values in series.values() for value in values.values()), default=0)
     target = max(1, (peak + 3) // 4)
@@ -444,6 +444,18 @@ def traffic_chart(dates, series):
     for x, date in zip(positions, dates):
         chart.append(f'    <text x="{x:.2f}" y="344" text-anchor="middle">{date:%b %d}</text>')
     chart.append("  </g>")
+
+    if incomplete_dates:
+        markers = " ".join(
+            f"M{x - 9:.2f} {bottom + 6}h18"
+            for x, day in zip(positions, dates) if day in incomplete_dates
+        )
+        chart.append(f'''  <g class="incomplete-observations" fill="none" stroke="#A0AAB5"
+     stroke-opacity=".72" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round">
+    <path d="M527 177h21"/>
+    <path d="{markers}"/>
+  </g>
+  <text x="557" y="182" fill="#D6E8F4" font-size="14">Incomplete views or clones</text>''')
 
     traces = []
     for key, _, color in TRAFFIC_METRICS:
@@ -528,13 +540,14 @@ def repository_traffic_card(snapshot):
         ]
         indicator = " · ".join(flags) or "Recent at collection"
         status_color = "#F1CE89" if flags or status == "partial" else "#8CDEB1"
-        chart = f"""  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+        incomplete_dates = {day for day in dates if any(day not in values for values in series.values())}
+        chart = """  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · full coverage per point</text>
   <path d="M774 177h21" stroke="#8CE9F9" stroke-width="2.5" stroke-linecap="round"/>
   <text x="804" y="182" fill="#D6E8F4" font-size="14">Views</text>
   <path d="M867 177h21" stroke="#8CDEB1" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
   <text x="897" y="182" fill="#D6E8F4" font-size="14">Clones</text>
-""" + traffic_chart(dates, series)
+""" + traffic_chart(dates, series, incomplete_dates)
         chart_defs = """    <clipPath id="traffic-chart-reveal">
       <rect x="101" y="197" width="847" height="130">
         <animate attributeName="width" from="0" to="847" dur="1.1s" fill="freeze"/>
@@ -548,6 +561,8 @@ def repository_traffic_card(snapshot):
             last_day = f"{first_day}–{last_day}"
         period = f"Reported {last_day} UTC · {scope}"
         summary = f"{indicator}. {period}. {metrics}. Unique counts are summed per repository."
+        if incomplete_dates:
+            summary += " Dashed marks below zero indicate incomplete views or clones."
         if provisional:
             summary += " Observations for the collection date are provisional."
 

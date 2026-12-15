@@ -13,18 +13,21 @@ concurrency:
 
 jobs:
   collect:
-    if: github.repository == 'm-mehdi-sec/m-mehdi-sec' && !github.event.repository.private && github.ref_name == github.event.repository.default_branch
+    if: github.repository == 'm-mehdi-sec/m-mehdi-sec' && !github.event.repository.private && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     permissions:
       contents: read
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
+      source_sha: ${{ steps.compare.outputs.source_sha }}
       cards_changed: ${{ steps.compare.outputs.changed }}
       artifact_id: ${{ steps.upload.outputs.artifact-id }}
     steps:
-      - name: Check out the profile repository
+      - name: Check out the current default branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # A previous statistics run may have published while this run was queued.
+          ref: refs/heads/${{ github.event.repository.default_branch }}
           persist-credentials: false
 
       - name: Collect GitHub statistics
@@ -42,6 +45,9 @@ jobs:
       - name: Compare the rendered cards with the checkout
         id: compare
         run: |
+          source_sha=$(git rev-parse HEAD)
+          echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
+
           if cmp -s "$RUNNER_TEMP/profile-stats/github-stats.svg" assets/github-stats.svg &&
              cmp -s "$RUNNER_TEMP/profile-stats/languages.svg" assets/languages.svg &&
              cmp -s "$RUNNER_TEMP/profile-stats/repository-traffic.svg" assets/repository-traffic.svg; then
@@ -79,12 +85,14 @@ jobs:
       - name: Check out the current default branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: refs/heads/${{ github.event.repository.default_branch }}
           persist-credentials: true
 
       - name: Validate, commit and push changed cards
+        env:
+          SOURCE_SHA: ${{ needs.collect.outputs.source_sha }}
         run: |
-          if [[ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]]; then
+          if [[ "$(git rev-parse HEAD)" != "$SOURCE_SHA" ]]; then
             echo "::notice::The default branch advanced after collection. Skipping this snapshot."
             exit 0
           fi

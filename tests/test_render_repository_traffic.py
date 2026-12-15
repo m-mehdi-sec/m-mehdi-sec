@@ -82,7 +82,11 @@ class TrafficRenderingTests(unittest.TestCase):
         svg, text = self.render(snapshot(covered=16, views=0, clones=0))
         self.assertIn("Provisional at collection", text)
         self.assertEqual(text.count("0"), 5)  # Four tiles and the chart baseline.
-        for line in svg.iter(renderer.SVG + "polyline"):
+        self.assertNotIn("Incomplete views or clones", text)
+        self.assertIsNone(svg.find(f'.//{renderer.SVG}g[@class="incomplete-observations"]'))
+        lines = list(svg.iter(renderer.SVG + "polyline"))
+        self.assertEqual(len(lines), 4)  # Both metrics in both motion modes.
+        for line in lines:
             self.assertEqual({point.split(",")[1] for point in line.get("points").split()}, {"321.00"})
 
     def test_collection_date_advances_when_reported_dates_and_counts_stay_the_same(self):
@@ -194,6 +198,36 @@ class TrafficRenderingTests(unittest.TestCase):
         self.assertEqual((marker.get("fill"), marker.get("cy")), ("#8CDEB1", "321.00"))
         self.assertIn("Reported Nov 28\u2013Dec 11, 2026 UTC \u00b7 Totals sum varying windows", text)
 
+    def test_incomplete_dates_are_marked_at_both_ends_and_inside_the_chart(self):
+        data = snapshot(covered=2, views=0, clones=0)
+        reports = data["repository_traffic"]["repositories"]
+        missing = ("2026-11-28", "2026-12-03", "2026-12-11")
+        del reports[0]["views"]["daily"][missing[0]]  # Clones are confirmed zero.
+        for metric in ("views", "clones"):
+            del reports[0][metric]["daily"][missing[1]]
+        del reports[0]["clones"]["daily"][missing[2]]  # Views are confirmed zero.
+
+        svg, text = self.render(data)
+        markers = svg.find(f'.//{renderer.SVG}g[@class="incomplete-observations"]')
+        self.assertIn("Incomplete views or clones", text)
+        self.assertIn("incomplete views or clones", svg.findtext(renderer.SVG + "desc"))
+        self.assertEqual(markers.get("stroke-dasharray"), "3 3")
+        self.assertEqual(markers.get("stroke"), "#A0AAB5")
+        labels = {node.text: float(node.get("x")) for node in svg.iter(renderer.SVG + "text")
+                  if node.get("y") == "344"}
+        marker_path = markers.findall(renderer.SVG + "path")[1]
+        self.assertEqual(marker_path.get("d"), " ".join(
+            f"M{labels[day] - 9:.2f} 327h18" for day in ("Nov 28", "Dec 03", "Dec 11")
+        ))
+        for mode in ("still", "motion"):
+            traces = svg.find(f'.//{renderer.SVG}g[@class="{mode}"][@fill="none"]')
+            for color, absent in (("#8CE9F9", missing[:2]), ("#8CDEB1", missing[1:])):
+                coordinates = {point for line in traces if line.get("stroke") == color
+                               for point in line.get("points").split()}
+                absent_labels = {date.fromisoformat(day).strftime("%b %d") for day in absent}
+                self.assertEqual(coordinates, {f"{x:.2f},321.00" for day, x in labels.items()
+                                               if day not in absent_labels})
+
     def test_valid_window_totals_with_no_shared_dates_have_no_chart_trace(self):
         data = snapshot(covered=2, views=0, clones=0)
         reports = data["repository_traffic"]["repositories"]
@@ -202,6 +236,9 @@ class TrafficRenderingTests(unittest.TestCase):
                 report[metric]["daily"] = {day: 0}
         svg, text = self.render(data)
         self.assertIn("No dates shared by all covered repositories for either metric.", text)
+        self.assertIn("Incomplete views or clones", text)
+        markers = svg.find(f'.//{renderer.SVG}g[@class="incomplete-observations"]')
+        self.assertEqual(markers.findall(renderer.SVG + "path")[1].get("d"), "M96.00 327h18 M935.00 327h18")
         self.assertEqual(list(svg.iter(renderer.SVG + "polyline")), [])
         self.assertEqual(text.count("0"), 5)
 
