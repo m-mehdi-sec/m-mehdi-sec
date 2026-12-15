@@ -12,8 +12,7 @@ import xml.etree.ElementTree as ET
 from scripts import render_profile_stats as renderer
 
 
-def snapshot(*, covered=15, views=24, clones=6):
-    start = date(2026, 11, 28)
+def snapshot(*, covered=15, views=24, clones=6, start=date(2026, 11, 28), observed_on=date(2026, 12, 11)):
     dates = [(start + timedelta(days=index)).isoformat() for index in range(14)]
     reports = [
         {"repository": f"repo-{index}", "issues": {},
@@ -27,9 +26,11 @@ def snapshot(*, covered=15, views=24, clones=6):
     return {
         "schema_version": 1,
         "github_login": "m-mehdi-sec",
-        "collected_at": "2026-12-11T12:00:00Z",
+        "collected_at": f"{observed_on}T12:00:00Z",
         "contributions": {
-            "from": "2025-12-12T00:00:00Z", "to": "2026-12-11T12:00:00Z", "total": 0,
+            "from": f"{observed_on - timedelta(days=364)}T00:00:00Z",
+            "to": f"{observed_on}T12:00:00Z",
+            "total": 0,
         },
         "public_repository_count": 16,
         "public_code_project_count": 0,
@@ -40,7 +41,7 @@ def snapshot(*, covered=15, views=24, clones=6):
             "public_repository_count": 16,
             "covered_repository_count": covered,
             "schema_version": 2,
-            "observed_at": "2026-12-11T12:05:00Z",
+            "observed_at": f"{observed_on}T12:05:00Z",
             "repositories": reports,
         },
     }
@@ -57,7 +58,7 @@ class TrafficRenderingTests(unittest.TestCase):
         svg, text = self.render(snapshot())
         self.assertEqual(svg.get("viewBox"), "0 0 1000 400")
         for label in ("24", "12", "6", "3", "30", "Nov 28", "Dec 11",
-                      "Provisional", "15 of 16 public repos covered", "Collected Dec 11, 2026 UTC"):
+                      "Provisional at collection", "15 of 16 public repos covered", "Collected Dec 11, 2026 UTC"):
             self.assertIn(label, text)
         self.assertIn("Reported Nov 28\u2013Dec 11, 2026 UTC \u00b7 Totals share reported dates", text)
         self.assertIn("summed per repository", svg.findtext(renderer.SVG + "desc"))
@@ -79,10 +80,36 @@ class TrafficRenderingTests(unittest.TestCase):
 
     def test_verified_zero_keeps_a_fourteen_day_flat_chart(self):
         svg, text = self.render(snapshot(covered=16, views=0, clones=0))
-        self.assertIn("Provisional", text)
+        self.assertIn("Provisional at collection", text)
         self.assertEqual(text.count("0"), 5)  # Four tiles and the chart baseline.
         for line in svg.iter(renderer.SVG + "polyline"):
             self.assertEqual({point.split(",")[1] for point in line.get("points").split()}, {"321.00"})
+
+    def test_collection_date_advances_when_reported_dates_and_counts_stay_the_same(self):
+        before_svg, before = self.render(snapshot(covered=16, observed_on=date(2026, 12, 12)))
+        after_svg, after = self.render(snapshot(covered=16, observed_on=date(2026, 12, 13)))
+
+        self.assertIn("Collected Dec 12, 2026 UTC", before)
+        self.assertIn("Collected Dec 13, 2026 UTC", after)
+        self.assertIn("Recent at collection", before)
+        self.assertIn("Delayed at collection", after)
+        for svg, text in ((before_svg, before), (after_svg, after)):
+            self.assertIn("Reported Nov 28–Dec 11, 2026 UTC · Totals share reported dates", text)
+            tiles = [node.text for node in svg.iter(renderer.SVG + "text") if node.get("y") == "133"]
+            self.assertEqual(tiles, ["24", "12", "6", "3"])
+
+    def test_reporting_period_advances_with_reported_dates_even_when_counts_stay_the_same(self):
+        before_svg, before = self.render(snapshot(covered=16, observed_on=date(2026, 12, 12)))
+        after_svg, after = self.render(snapshot(
+            covered=16, start=date(2026, 11, 29), observed_on=date(2026, 12, 13),
+        ))
+
+        self.assertIn("Reported Nov 28–Dec 11, 2026 UTC · Totals share reported dates", before)
+        self.assertIn("Reported Nov 29–Dec 12, 2026 UTC · Totals share reported dates", after)
+        for svg, text in ((before_svg, before), (after_svg, after)):
+            self.assertIn("Recent at collection", text)
+            tiles = [node.text for node in svg.iter(renderer.SVG + "text") if node.get("y") == "133"]
+            self.assertEqual(tiles, ["24", "12", "6", "3"])
 
     def test_missing_unavailable_or_inconsistent_data_never_displays_zero(self):
         incomplete = snapshot()

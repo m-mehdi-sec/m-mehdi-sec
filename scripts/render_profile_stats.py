@@ -62,13 +62,18 @@ LANGUAGE_COLORS = {
     "Kotlin": "#A97BFF",
     "Lua": "#8278E4",
     "PHP": "#8993BE",
-    "PowerShell": "#6188E7",
+    "PowerShell": "#012456",
     "Python": "#3572A5",
     "Ruby": "#CC342D",
     "Rust": "#DEA584",
     "Shell": "#89E051",
     "Swift": "#F05138",
     "TypeScript": "#3178C6",
+}
+LANGUAGE_OUTLINES = {
+    "PowerShell": "#527AA6",
+    "Python": "#619AC7",
+    "Shell": "#B4F18E",
 }
 FALLBACK_COLORS = ("#62D9E7", "#B6A1F2", "#EB9CBC", "#72CCAA", "#E0BC66")
 
@@ -301,16 +306,18 @@ def distribution(languages):
         color = LANGUAGE_COLORS.get(name, FALLBACK_COLORS[index])
         if grouped and index == len(displayed) - 1:
             color = "#8BA5C5"
+        outline = LANGUAGE_OUTLINES.get(name)
+        stroke = f' stroke="{outline}" stroke-width="0.8"' if outline else ""
         visible_name = name if len(name) <= 27 else name[:26] + "…"
         label = percentage(share)
         w = svg_units(width)
         summaries.append(f"{name}: {label}")
-        rows.append(f"""  <circle cx="32" cy="{y - 4}" r="3.5" fill="{color}"/>
+        rows.append(f"""  <circle cx="32" cy="{y - 4}" r="3.5" fill="{color}"{stroke}/>
   <text x="43" y="{y}" fill="#E4F2FC" font-size="14" font-weight="600">{escape(visible_name)}</text>
   <text x="472" y="{y}" fill="#F5F9FF" text-anchor="end" font-size="13" font-weight="650">{escape(label)}</text>
   <rect x="28" y="{y + 6}" width="{BAR_WIDTH}" height="5" rx="2.5" fill="#233A4D"/>
-  <rect class="still" x="28" y="{y + 6}" width="{w}" height="5" rx="2.5" fill="{color}"/>
-  <rect class="motion" x="28" y="{y + 6}" width="{w}" height="5" rx="2.5" fill="{color}">
+  <rect class="still" x="28" y="{y + 6}" width="{w}" height="5" rx="2.5" fill="{color}"{stroke}/>
+  <rect class="motion" x="28" y="{y + 6}" width="{w}" height="5" rx="2.5" fill="{color}"{stroke}>
     <animate attributeName="width" from="0" to="{w}" begin="{index * .07:.2f}s" dur=".72s"
              calcMode="spline" keyTimes="0;1" keySplines=".23 .62 .31 1" fill="freeze"/>
   </rect>""")
@@ -319,7 +326,8 @@ def distribution(languages):
     rows.append("""  <text x="28" y="237" fill="#BFD8E8" font-size="13" font-weight="600">Combined distribution</text>
   <g clip-path="url(#languages-distribution)">""")
     rows.extend(segments)
-    rows.append("  </g>")
+    rows.append(f"""  </g>
+  <rect x="28" y="246" width="{BAR_WIDTH}" height="10" rx="5" fill="none" stroke="#527AA6" stroke-width="0.8"/>""")
     description = "Programming language shares by collected bytes. " + ", ".join(summaries) + "."
     if grouped:
         description += " Other combines the remaining programming languages."
@@ -514,8 +522,11 @@ def repository_traffic_card(snapshot):
     summary = "Traffic data unavailable."
     period = ""
     if totals is not None:
-        flags = [label for active, label in ((delayed, "Delayed"), (provisional, "Provisional")) if active]
-        indicator = " · ".join(flags) or "Recent"
+        flags = [
+            f"{label} at collection"
+            for active, label in ((delayed, "Delayed"), (provisional, "Provisional")) if active
+        ]
+        indicator = " · ".join(flags) or "Recent at collection"
         status_color = "#F1CE89" if flags or status == "partial" else "#8CDEB1"
         chart = f"""  <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · full coverage per point</text>

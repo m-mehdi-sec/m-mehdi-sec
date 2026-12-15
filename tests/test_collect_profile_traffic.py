@@ -129,7 +129,7 @@ class TrafficTests(unittest.TestCase):
         self.assertTrue(provisional)
         card = renderer.repository_traffic_card({"repository_traffic": result})
         self.assertIn("1 of 3 public repos covered", card)
-        self.assertIn("Delayed \u00b7 Provisional", card)
+        self.assertIn("Delayed at collection \u00b7 Provisional at collection", card)
 
     def test_empty_window_preserves_zero_totals_without_inventing_dates(self):
         result = self.collect_reports(("alpha",), [
