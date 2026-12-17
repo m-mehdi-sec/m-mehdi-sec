@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400"
      viewBox="0 0 1000 400" role="img" aria-labelledby="traffic-title traffic-description">
   <title id="traffic-title">Repository Traffic</title>
-  <desc id="traffic-description">Delayed at collection. Reported Dec 02–Dec 16, 2026 UTC · Totals sum varying windows. views: 288, summed unique visitors: 45, clones: 716, summed unique cloners: 423. Unique counts are summed per repository. Dashed marks below zero indicate incomplete views or clones. 17 of 17 public repos covered. Collected Dec 17, 2026 UTC.</desc>
+  <desc id="traffic-description">Recent at collection. Reported Dec 03–Dec 16, 2026 UTC · Totals share reported dates. views: 340, summed unique visitors: 46, clones: 775, summed unique cloners: 455. Unique counts are summed per repository. 17 of 17 public repos covered. Collected Dec 17, 2026 UTC.</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     .still { display: none; }
@@ -70,7 +70,7 @@
   <text x="74" y="47" fill="#F5F9FF" font-size="21" font-weight="700">Repository Traffic</text>
   <path d="M28 71h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 71h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
-  <text x="972" y="36" text-anchor="end" fill="#F1CE89" font-size="14" font-weight="700">Delayed at collection</text>
+  <text x="972" y="36" text-anchor="end" fill="#8CDEB1" font-size="14" font-weight="700">Recent at collection</text>
   <text x="972" y="54" text-anchor="end" fill="#BBD5E5" font-size="13">17 of 17 public repos covered</text>
   <path class="motion" d="M30 71h280" stroke="url(#traffic-reflection)" stroke-width="1.5" opacity=".3">
     <animate attributeName="opacity" values=".3;.85;.3;.3" keyTimes="0;.18;.36;1" dur="12s" repeatCount="indefinite"/>
@@ -78,19 +78,19 @@
   <rect x="28" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="44" y="106" fill="#8CE9F9" font-size="14" font-weight="600">Views</text>
   <text x="44" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">288</text>
+        style="font-variant-numeric: tabular-nums">340</text>
   <rect x="268" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="284" y="106" fill="#BBD5E5" font-size="14" font-weight="600">Summed unique visitors</text>
   <text x="284" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">45</text>
+        style="font-variant-numeric: tabular-nums">46</text>
   <rect x="508" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="524" y="106" fill="#8CDEB1" font-size="14" font-weight="600">Clones</text>
   <text x="524" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">716</text>
+        style="font-variant-numeric: tabular-nums">775</text>
   <rect x="748" y="85" width="224" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="764" y="106" fill="#BBD5E5" font-size="14" font-weight="600">Summed unique cloners</text>
   <text x="764" y="133" fill="#F5F9FF" font-size="27" font-weight="700"
-        style="font-variant-numeric: tabular-nums">423</text>
+        style="font-variant-numeric: tabular-nums">455</text>
   <rect x="28" y="158" width="944" height="194" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
   <text x="48" y="182" fill="#D6E8F4" font-size="14" font-weight="650">Daily traffic · full coverage per point</text>
   <path d="M774 177h21" stroke="#8CE9F9" stroke-width="2.5" stroke-linecap="round"/>
@@ -108,38 +108,31 @@
     <text x="91" y="235.75" text-anchor="end">150</text>
     <path d="M105 202.00H944" stroke="#60839C" stroke-opacity=".22"/>
     <text x="91" y="206.00" text-anchor="end">200</text>
-    <text x="105.00" y="344" text-anchor="middle">Dec 02</text>
-    <text x="164.93" y="344" text-anchor="middle">Dec 03</text>
-    <text x="224.86" y="344" text-anchor="middle">Dec 04</text>
-    <text x="284.79" y="344" text-anchor="middle">Dec 05</text>
-    <text x="344.71" y="344" text-anchor="middle">Dec 06</text>
-    <text x="404.64" y="344" text-anchor="middle">Dec 07</text>
-    <text x="464.57" y="344" text-anchor="middle">Dec 08</text>
-    <text x="524.50" y="344" text-anchor="middle">Dec 09</text>
-    <text x="584.43" y="344" text-anchor="middle">Dec 10</text>
-    <text x="644.36" y="344" text-anchor="middle">Dec 11</text>
-    <text x="704.29" y="344" text-anchor="middle">Dec 12</text>
-    <text x="764.21" y="344" text-anchor="middle">Dec 13</text>
-    <text x="824.14" y="344" text-anchor="middle">Dec 14</text>
-    <text x="884.07" y="344" text-anchor="middle">Dec 15</text>
+    <text x="105.00" y="344" text-anchor="middle">Dec 03</text>
+    <text x="169.54" y="344" text-anchor="middle">Dec 04</text>
+    <text x="234.08" y="344" text-anchor="middle">Dec 05</text>
+    <text x="298.62" y="344" text-anchor="middle">Dec 06</text>
+    <text x="363.15" y="344" text-anchor="middle">Dec 07</text>
+    <text x="427.69" y="344" text-anchor="middle">Dec 08</text>
+    <text x="492.23" y="344" text-anchor="middle">Dec 09</text>
+    <text x="556.77" y="344" text-anchor="middle">Dec 10</text>
+    <text x="621.31" y="344" text-anchor="middle">Dec 11</text>
+    <text x="685.85" y="344" text-anchor="middle">Dec 12</text>
+    <text x="750.38" y="344" text-anchor="middle">Dec 13</text>
+    <text x="814.92" y="344" text-anchor="middle">Dec 14</text>
+    <text x="879.46" y="344" text-anchor="middle">Dec 15</text>
     <text x="944.00" y="344" text-anchor="middle">Dec 16</text>
   </g>
-  <g class="incomplete-observations" fill="none" stroke="#A0AAB5"
-     stroke-opacity=".72" stroke-width="1.5" stroke-dasharray="3 3" stroke-linecap="round">
-    <path d="M527 177h21"/>
-    <path d="M96.00 327h18 M935.00 327h18"/>
-  </g>
-  <text x="557" y="182" fill="#D6E8F4" font-size="14">Incomplete views or clones</text>
   <g class="still" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="164.93,307.91 224.86,315.64 284.79,310.29 344.71,321.00 404.64,320.40 464.57,316.24 524.50,319.81 584.43,272.21 644.36,317.43 704.29,315.64 764.21,304.94 824.14,318.02 884.07,291.85" stroke="#8CE9F9"/>
-    <polyline points="164.93,294.82 224.86,300.18 284.79,316.24 344.71,316.83 404.64,311.48 464.57,299.58 524.50,313.86 584.43,266.26 644.36,230.56 704.29,265.07 764.21,288.87 824.14,297.80 884.07,257.33" stroke="#8CDEB1" stroke-dasharray="6 5"/>
+    <polyline points="105.00,307.91 169.54,315.64 234.08,310.29 298.62,321.00 363.15,320.40 427.69,316.24 492.23,319.81 556.77,272.21 621.31,317.43 685.85,315.64 750.38,304.94 814.92,318.02 879.46,291.85 944.00,260.31" stroke="#8CE9F9"/>
+    <polyline points="105.00,294.82 169.54,300.18 234.08,316.24 298.62,316.83 363.15,311.48 427.69,299.58 492.23,313.86 556.77,266.26 621.31,230.56 685.85,265.07 750.38,288.87 814.92,297.80 879.46,257.33 944.00,274.00" stroke="#8CDEB1" stroke-dasharray="6 5"/>
   </g>
   <g class="motion" clip-path="url(#traffic-chart-reveal)" fill="none" stroke-width="2.5"
      stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="164.93,307.91 224.86,315.64 284.79,310.29 344.71,321.00 404.64,320.40 464.57,316.24 524.50,319.81 584.43,272.21 644.36,317.43 704.29,315.64 764.21,304.94 824.14,318.02 884.07,291.85" stroke="#8CE9F9"/>
-    <polyline points="164.93,294.82 224.86,300.18 284.79,316.24 344.71,316.83 404.64,311.48 464.57,299.58 524.50,313.86 584.43,266.26 644.36,230.56 704.29,265.07 764.21,288.87 824.14,297.80 884.07,257.33" stroke="#8CDEB1" stroke-dasharray="6 5"/>
+    <polyline points="105.00,307.91 169.54,315.64 234.08,310.29 298.62,321.00 363.15,320.40 427.69,316.24 492.23,319.81 556.77,272.21 621.31,317.43 685.85,315.64 750.38,304.94 814.92,318.02 879.46,291.85 944.00,260.31" stroke="#8CE9F9"/>
+    <polyline points="105.00,294.82 169.54,300.18 234.08,316.24 298.62,316.83 363.15,311.48 427.69,299.58 492.23,313.86 556.77,266.26 621.31,230.56 685.85,265.07 750.38,288.87 814.92,297.80 879.46,257.33 944.00,274.00" stroke="#8CDEB1" stroke-dasharray="6 5"/>
   </g>
   <path d="M28 364h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
-  <text x="28" y="384" fill="#BBD5E5" font-size="13">Reported Dec 02–Dec 16, 2026 UTC · Totals sum varying windows</text>
+  <text x="28" y="384" fill="#BBD5E5" font-size="13">Reported Dec 03–Dec 16, 2026 UTC · Totals share reported dates</text>
   <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">Collected Dec 17, 2026 UTC</text>
 </svg>
