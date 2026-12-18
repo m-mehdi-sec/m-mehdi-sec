@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="400"
      viewBox="0 0 1000 400" role="img" aria-labelledby="traffic-title traffic-description">
   <title id="traffic-title">Repository Traffic</title>
-  <desc id="traffic-description">Recent at collection. Reported Dec 03–Dec 16, 2026 UTC · Totals share reported dates. views: 340, summed unique visitors: 46, clones: 775, summed unique cloners: 455. Unique counts are summed per repository. 17 of 17 public repos covered. Collected Dec 17, 2026 UTC.</desc>
+  <desc id="traffic-description">Delayed at collection. Reported Dec 03–Dec 16, 2026 UTC · Totals share reported dates. views: 340, summed unique visitors: 46, clones: 775, summed unique cloners: 455. Unique counts are summed per repository. 17 of 17 public repos covered. Collected Dec 18, 2026 UTC.</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     .still { display: none; }
@@ -70,7 +70,7 @@
   <text x="74" y="47" fill="#F5F9FF" font-size="21" font-weight="700">Repository Traffic</text>
   <path d="M28 71h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 71h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
-  <text x="972" y="36" text-anchor="end" fill="#8CDEB1" font-size="14" font-weight="700">Recent at collection</text>
+  <text x="972" y="36" text-anchor="end" fill="#F1CE89" font-size="14" font-weight="700">Delayed at collection</text>
   <text x="972" y="54" text-anchor="end" fill="#BBD5E5" font-size="13">17 of 17 public repos covered</text>
   <path class="motion" d="M30 71h280" stroke="url(#traffic-reflection)" stroke-width="1.5" opacity=".3">
     <animate attributeName="opacity" values=".3;.85;.3;.3" keyTimes="0;.18;.36;1" dur="12s" repeatCount="indefinite"/>
@@ -134,5 +134,5 @@
   </g>
   <path d="M28 364h944" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <text x="28" y="384" fill="#BBD5E5" font-size="13">Reported Dec 03–Dec 16, 2026 UTC · Totals share reported dates</text>
-  <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">Collected Dec 17, 2026 UTC</text>
+  <text x="972" y="384" text-anchor="end" fill="#BBD5E5" font-size="13">Collected Dec 18, 2026 UTC</text>
 </svg>
