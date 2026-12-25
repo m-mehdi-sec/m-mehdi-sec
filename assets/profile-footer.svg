@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="48"
      viewBox="0 0 520 48" role="img" aria-labelledby="heading">
   <title id="heading">Learn · Build · Test · Secure</title>
+  <style>
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  </style>
   <defs>
     <linearGradient id="surface" x2="100%" y2="100%">
       <stop stop-color="#0B2132"/>
@@ -14,6 +17,20 @@
     <clipPath id="profile-texture-clip">
       <rect x="1" y="1" width="518" height="46" rx="11"/>
     </clipPath>
+    <radialGradient id="profile-signal-glow">
+      <stop stop-color="#75EAFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#75EAFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="profile-heading-clearance" x="0" y="0" width="520" height="48"
+            filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2"/>
+      <feComponentTransfer><feFuncA type="linear" slope="16"/></feComponentTransfer>
+    </filter>
+    <mask id="profile-heading-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+          x="0" y="0" width="520" height="48" style="mask-type: luminance">
+      <rect width="520" height="48" fill="white"/>
+      <use href="#profile-heading-text" filter="url(#profile-heading-clearance)"/>
+    </mask>
   </defs>
   <rect x="1" y="1" width="518" height="46" rx="11" fill="url(#surface)"/>
   <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".80">
@@ -31,8 +48,91 @@
       <circle cx="470" cy="34" r="1.6"/>
     </g>
   </g>
+  <!-- Circuit arrival: .15s merge, .45s hold, .80s fade, .20s dark reset. -->
+  <g id="profile-circuit-motion" class="motion" clip-path="url(#profile-texture-clip)" aria-hidden="true" mask="url(#profile-heading-mask)">
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 26L19 26L29 16L47 16" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(47 16)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 36L41 36L50 27L69 27" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.74193548;1"
+                       dur="6.2s" begin="-1.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11129032;0.74193548;0.76612903;1"
+                 dur="6.2s" begin="-1.9s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(69 27)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.74193548;0.76612903;0.83870968;0.96774194;1"
+                 dur="6.2s" begin="-1.9s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M521 12L483 12L475 20L449 20" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.74603175;1"
+                       dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11190476;0.74603175;0.76984127;1"
+                 dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(449 20)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
+                 dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M521 22L505 22L493 34L470 34" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-1.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-1.9s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(470 34)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-1.9s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+  </g>
   <rect x="1" y="1" width="518" height="46" rx="11" fill="none" stroke="#2A5369"/>
-  <text x="260" y="24" dominant-baseline="central" text-anchor="middle" letter-spacing="2"
+  <text id="profile-heading-text" x="260" y="24" dominant-baseline="central" text-anchor="middle" letter-spacing="2"
         font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="18"
         font-weight="700" fill="#F5F9FF">Learn · Build · Test · Secure</text>
 </svg>

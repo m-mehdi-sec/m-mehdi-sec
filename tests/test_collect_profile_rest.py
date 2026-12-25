@@ -34,13 +34,15 @@ def http_error(status=403, body=b"", **values):
 
 
 def base_responses():
-    repo = {"name": "project", "owner": {"login": collector.LOGIN}, "visibility": "public",
-            "private": False, "fork": False, "archived": False, "disabled": False}
+    repo = {"name": "project", "id": 101, "owner": {"login": collector.LOGIN, "id": 1}, "visibility": "public",
+            "private": False, "fork": False, "archived": False, "disabled": False,
+            "html_url": f"https://github.com/{collector.LOGIN}/project", "description": None,
+            "pushed_at": None}
     return [
         response({"data": {"user": {"login": collector.LOGIN, "contributionsCollection": {
             "contributionCalendar": {"totalContributions": 1},
         }}}}),
-        response({"public_repos": 1}),
+        response({"public_repos": 1, "login": collector.LOGIN, "id": 1}),
         response([repo]),
         BytesIO(b"Python:\n  type: programming\n"),
     ]
@@ -52,25 +54,33 @@ class PublicRestTests(unittest.TestCase):
             response({"Python": 200}),
             response({"count": 0, "uniques": 0, "views": []}),
             response({"count": 0, "uniques": 0, "clones": []}),
-        ]
+            response([]),  # Confirmed no published stable release.
+            response([]),  # No attributed default-branch commits in this fixture.
+        ] + base_responses()[1:3]
         with patch.object(collector.OPENER, "open", side_effect=returned) as open_url:
             snapshot = collector.collect(STATS, TRAFFIC)
 
         requests = [call.args[0] for call in open_url.call_args_list]
-        self.assertEqual(len(requests), 7)
+        self.assertEqual(len(requests), 11)
         self.assertEqual([request.selector.split("?")[0] for request in requests], [
             "/graphql", f"/users/{collector.LOGIN}", f"/users/{collector.LOGIN}/repos",
             collector.LINGUIST_PATH.split("?")[0], LANGUAGES,
             f"/repos/{collector.LOGIN}/project/traffic/views", f"/repos/{collector.LOGIN}/project/traffic/clones",
+            f"/repos/{collector.LOGIN}/project/releases",
+            f"/repos/{collector.LOGIN}/project/commits",
+            f"/users/{collector.LOGIN}", f"/users/{collector.LOGIN}/repos",
         ])
         self.assertTrue(all(request.host == "api.github.com" and request.type == "https" for request in requests))
         self.assertEqual([request.get_header("Authorization") for request in requests],
-                         [f"Bearer {STATS}"] * 5 + [f"Bearer {TRAFFIC}"] * 2)
+                         [f"Bearer {STATS}"] * 5 + [f"Bearer {TRAFFIC}"] * 2 + [f"Bearer {STATS}"] * 4)
         self.assertEqual(snapshot["language_bytes"], {"Python": 200})
         self.assertEqual(snapshot["repository_traffic"]["status"], "unavailable")
+        self.assertEqual(snapshot["projects"]["status"], "complete")
+        self.assertIsNone(snapshot["projects"]["items"][0]["latest_stable_release"])
+        self.assertEqual(snapshot["development_activity"]["status"], "complete")
 
     def test_discovery_includes_new_public_project_on_the_next_page(self):
-        repo = {"owner": {"login": collector.LOGIN}, "visibility": "public",
+        repo = {"owner": {"login": collector.LOGIN, "id": 1}, "visibility": "public",
                 "private": False, "fork": False, "archived": False, "disabled": False}
         first_page = [
             repo | {"name": collector.LOGIN},
@@ -78,7 +88,8 @@ class PublicRestTests(unittest.TestCase):
             repo | {"name": "disabled", "disabled": True},
             repo | {"name": "project"},
         ] + [repo | {"name": f"fork-{index}", "fork": True} for index in range(96)]
-        new_repo = repo | {"name": "new-project"}
+        first_page = [item | {"id": index} for index, item in enumerate(first_page, 1)]
+        new_repo = repo | {"name": "new-project", "id": 101}
         pages = []
         language_reads = []
 
@@ -86,7 +97,7 @@ class PublicRestTests(unittest.TestCase):
             self.assertEqual(token, STATS)
             url = urlsplit(path)
             if url.path == f"/users/{collector.LOGIN}":
-                return {"public_repos": 101}
+                return {"public_repos": 101, "login": collector.LOGIN, "id": 1}
             if url.path == f"/users/{collector.LOGIN}/repos":
                 page = parse_qs(url.query)["page"][0]
                 pages.append(page)

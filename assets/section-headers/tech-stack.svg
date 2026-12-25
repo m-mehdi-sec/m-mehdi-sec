@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="58"
      viewBox="0 0 520 58" role="img" aria-labelledby="heading">
   <title id="heading">Tech Stack</title>
+  <style>
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  </style>
   <defs>
     <linearGradient id="surface" x2="100%" y2="100%">
       <stop stop-color="#0B2132"/>
@@ -14,6 +17,20 @@
     <clipPath id="profile-texture-clip">
       <rect x="1" y="1" width="518" height="56" rx="11"/>
     </clipPath>
+    <radialGradient id="profile-signal-glow">
+      <stop stop-color="#75EAFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#75EAFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="profile-heading-clearance" x="0" y="0" width="520" height="58"
+            filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="2"/>
+      <feComponentTransfer><feFuncA type="linear" slope="16"/></feComponentTransfer>
+    </filter>
+    <mask id="profile-heading-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+          x="0" y="0" width="520" height="58" style="mask-type: luminance">
+      <rect width="520" height="58" fill="white"/>
+      <use href="#profile-heading-text" filter="url(#profile-heading-clearance)"/>
+    </mask>
   </defs>
   <rect x="1" y="1" width="518" height="56" rx="11" fill="url(#surface)"/>
   <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".80">
@@ -23,19 +40,103 @@
       <path d="M-1 46h42l9-9h19"/>
       <path d="M521 12h-38l-8 8h-26"/>
       <path d="M521 22h-16l-12 12h-23"/>
+      <path d="M-1 13L14 13L21 6L108 6"/>
+      <path d="M-1 50L14 50L17 53L114 53"/>
     </g>
     <g fill="#61BEE0" fill-opacity=".53">
       <circle cx="47" cy="26" r="1.6"/>
       <circle cx="69" cy="37" r="1.6"/>
       <circle cx="449" cy="20" r="1.6"/>
       <circle cx="470" cy="34" r="1.6"/>
+      <circle cx="108" cy="6" r="1.6"/>
+      <circle cx="114" cy="53" r="1.6"/>
+    </g>
+  </g>
+  <!-- Circuit arrival: .15s merge, .45s hold, .80s fade, .20s dark reset. -->
+  <g id="profile-circuit-motion" class="motion" clip-path="url(#profile-texture-clip)" aria-hidden="true" mask="url(#profile-heading-mask)">
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 13L14 13L21 6L108 6" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.82417582;1"
+                       dur="9.1s" begin="-4.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12362637;0.82417582;0.84065934;1"
+                 dur="9.1s" begin="-4.5s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(108 6)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.82417582;0.84065934;0.89010989;0.97802198;1"
+                 dur="9.1s" begin="-4.5s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 50L14 50L17 53L114 53" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.77464789;1"
+                       dur="7.1s" begin="-1.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11619718;0.77464789;0.79577465;1"
+                 dur="7.1s" begin="-1.7s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(114 53)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.77464789;0.79577465;0.85915493;0.97183099;1"
+                 dur="7.1s" begin="-1.7s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M521 12L483 12L475 20L449 20" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.74603175;1"
+                       dur="6.3s" begin="-3.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11190476;0.74603175;0.76984127;1"
+                 dur="6.3s" begin="-3.1s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(449 20)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
+                 dur="6.3s" begin="-3.1s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M521 22L505 22L493 34L470 34" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-1.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-1.5s" repeatCount="indefinite"/>
+        <circle r="2.7" fill="url(#profile-signal-glow)"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(470 34)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-1.5s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.1" fill="#8DF9FF"/>
+      </g>
     </g>
   </g>
   <rect x="1" y="1" width="518" height="56" rx="11" fill="none" stroke="#2A5369"/>
-  <path d="M12 29h7l4-4h3" fill="none" stroke="#67E4F2" stroke-opacity=".73"
-        stroke-linecap="round" aria-hidden="true"/>
-  <circle cx="26" cy="25" r="1.5" fill="#67E4F2" fill-opacity=".73" aria-hidden="true"/>
-  <text x="34" y="29" dominant-baseline="central"
+  <text id="profile-heading-text" x="34" y="29" dominant-baseline="central"
         font-family="Segoe UI, system-ui, -apple-system, Arial, sans-serif" font-size="25"
         font-weight="700" fill="#F5F9FF">Tech Stack</text>
 </svg>

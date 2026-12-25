@@ -18,12 +18,25 @@ from urllib.error import HTTPError
 from urllib.parse import quote, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
+if __package__:
+    from .profile_projects import (REPOSITORY_NAME, primary_language, project_timestamp, project_url,
+                                   validate_release, validated_projects, xml_text)
+    from .profile_activity import (ACTIVITY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES, COMMIT_SHA,
+                                   commit_url, release_url, select_activity, validated_activity)
+else:
+    from profile_projects import (REPOSITORY_NAME, primary_language, project_timestamp, project_url,
+                                  validate_release, validated_projects, xml_text)
+    from profile_activity import (ACTIVITY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES, COMMIT_SHA,
+                                  commit_url, release_url, select_activity, validated_activity)
 
 LOGIN = "m-mehdi-sec"
 PROFILE_REPOSITORY = f"{LOGIN}/{LOGIN}"
 API_URL = "https://api.github.com"
 API_VERSION = "2022-11-28"
 RETRY_WAIT_BUDGET = 120
+COLLECTION_DEADLINE_SECONDS = 420
+REVALIDATION_RESERVE_SECONDS = 60
+REQUEST_TIMEOUT_SECONDS = 15
 MAX_TRAFFIC_BUCKETS = 15
 TRAFFIC_REPORTING_LAG_DAYS = 3
 LINGUIST_REVISION = "ebda35ed17a8c60935e25f0a9845507b1417e479"  # v9.8.2
@@ -31,7 +44,6 @@ LINGUIST_PATH = (
     "/repos/github-linguist/linguist/contents/lib/linguist/languages.yml"
     f"?ref={LINGUIST_REVISION}"
 )
-REPOSITORY_NAME = re.compile(r"[A-Za-z0-9._-]+")
 CONTRIBUTIONS_QUERY = """
 query ProfileContributions($login: String!, $from: DateTime!, $to: DateTime!) {
   user(login: $login) {
@@ -48,6 +60,10 @@ class CollectionError(Exception):
     """A complete, trustworthy snapshot could not be collected."""
 
 
+class CollectionDeadline(CollectionError):
+    """The remaining collection time must be reserved for final verification."""
+
+
 class GitHubHTTPError(CollectionError):
     def __init__(self, path, status, *, rate_limited):
         self.status = status
@@ -62,6 +78,30 @@ class NoRedirects(HTTPRedirectHandler):
 
 
 OPENER = build_opener(NoRedirects())
+
+
+class RequestBudget:
+    """Share a wall-clock deadline and outstanding rate-limit cooldowns."""
+
+    def __init__(self, seconds):
+        self.deadline = clock.monotonic() + seconds
+        self.cooldowns = {}
+
+    def remaining(self, reserve=0):
+        remaining = self.deadline - clock.monotonic() - reserve
+        if remaining <= 0:
+            raise CollectionDeadline("Collection time budget exhausted.")
+        return remaining
+
+    def check(self, path, token, reserve):
+        remaining = self.remaining(reserve)
+        until, status = self.cooldowns.get(token, (0, 429))
+        if clock.monotonic() < until:
+            raise GitHubHTTPError(path, status, rate_limited=True)
+        return remaining
+
+    def defer(self, token, status, delay):
+        self.cooldowns[token] = (clock.monotonic() + delay, status)
 
 
 def retry_waiter():
@@ -82,7 +122,7 @@ def retry_after_seconds(header):
     if re.fullmatch(r"[0-9]+", header):
         digits = header.lstrip("0") or "0"
         # A longer delay exceeds the entire run budget without parsing a huge integer.
-        return int(digits) if len(digits) <= 12 else RETRY_WAIT_BUDGET + 1
+        return int(digits) if len(digits) <= 12 else float("inf")
     if header:
         try:
             retry_at = parsedate_to_datetime(header)
@@ -93,13 +133,14 @@ def retry_after_seconds(header):
     return None
 
 
-def fetch(path, *, query=None, token=None, raw=False, wait=None):
+def fetch(path, *, query=None, token=None, raw=False, wait=None, budget=None, reserve=0):
     if not path.startswith("/") or path.startswith("//"):
         raise CollectionError("Expected a relative GitHub API path.")
     headers = {
         "Accept": "application/vnd.github.raw+json" if raw else "application/vnd.github+json",
         "User-Agent": "m-mehdi-sec-profile-statistics",
         "X-GitHub-Api-Version": API_VERSION,
+        "Cache-Control": "no-cache",
     }
     body = None
     if token is not None:
@@ -112,9 +153,36 @@ def fetch(path, *, query=None, token=None, raw=False, wait=None):
 
     for attempt in range(3):
         delay = 2 ** attempt
+        timeout = min(REQUEST_TIMEOUT_SECONDS, budget.check(path, token, reserve)) if budget else REQUEST_TIMEOUT_SECONDS
         try:
-            with OPENER.open(request, timeout=15) as response:
-                return response.read().decode("utf-8") if raw else json.load(response)
+            with OPENER.open(request, timeout=timeout) as response:
+                # Successful responses can consume the last request in a rate window.
+                response_headers = getattr(response, "headers", {})
+                if budget and response_headers.get("X-RateLimit-Remaining") == "0":
+                    reset = response_headers.get("X-RateLimit-Reset", "")
+                    delay_until_reset = max(0, int(reset) - clock.time() + 1) if re.fullmatch(
+                        r"[0-9]{1,12}", reset
+                    ) else float("inf")
+                    budget.defer(token, 429, delay_until_reset)
+                if path == "/graphql" and "repo" in {
+                    scope.strip() for scope in response_headers.get("X-OAuth-Scopes", "").split(",")
+                }:
+                    raise CollectionError("The statistics credential has the private-repository repo scope.")
+                # Check the wall clock while consuming a response rather than
+                # letting a slowly streaming body reset the socket timeout forever.
+                chunks = []
+                while True:
+                    if budget:
+                        budget.remaining(reserve)
+                    chunk = response.read1(65536) if hasattr(response, "read1") else response.read(65536)
+                    if not chunk:
+                        break
+                    chunks.append(chunk)
+                data = b"".join(chunks)
+                result = data.decode("utf-8") if raw else json.loads(data)
+                if budget:
+                    budget.remaining(reserve)
+                return result
         except HTTPError as error:
             status = error.code
             retry_header = error.headers.get("Retry-After", "")
@@ -126,8 +194,14 @@ def fetch(path, *, query=None, token=None, raw=False, wait=None):
                 # GitHub can signal a secondary limit in a 403 body without a retry header.
                 if status == 403 and not rate_limited:
                     try:
+                        if budget:
+                            budget.remaining(reserve)
                         rate_limited = b"rate limit" in error.read(8192).lower()
-                    except (OSError, http.client.HTTPException):
+                    except (CollectionDeadline, OSError, http.client.HTTPException):
+                        # An unreadable 403 may be a secondary rate limit. Avoid
+                        # immediately making another request with that credential.
+                        if budget:
+                            budget.defer(token, status, 60)
                         raise CollectionError(f"Could not classify GitHub HTTP 403 for {path}.") from None
             retryable = rate_limited or status in {500, 502, 503, 504}
             if retry_after is not None:
@@ -138,12 +212,16 @@ def fetch(path, *, query=None, token=None, raw=False, wait=None):
                 elif retry_after is None:
                     # The primary window is exhausted and its reset is unknown.
                     retryable = False
+                    delay = float("inf")
             elif rate_limited and retry_after is None:
                 delay = 60 * (2 ** attempt)
-            if not retryable or attempt == 2 or not wait(delay):
+            can_wait = not budget or delay < budget.deadline - clock.monotonic() - reserve
+            if not retryable or attempt == 2 or not can_wait or not wait(delay):
+                if rate_limited and budget:
+                    budget.defer(token, status, delay)
                 raise GitHubHTTPError(path, status, rate_limited=rate_limited) from None
         except (OSError, http.client.HTTPException):
-            if attempt == 2 or not wait(delay):
+            if attempt == 2 or (budget and delay >= budget.remaining(reserve)) or not wait(delay):
                 raise CollectionError(f"Could not complete the request for {path}.") from None
         except ValueError:
             raise CollectionError(f"GitHub returned an unreadable response for {path}.") from None
@@ -204,8 +282,12 @@ def public_repositories(token, *, request=None):
     request = request or fetch
     user_path = f"/users/{LOGIN}"
     user = as_dict(request(user_path, token=token), "public user")
+    login, owner_id = user.get("login"), user.get("id")
+    if not isinstance(login, str) or login.casefold() != LOGIN or type(owner_id) is not int or owner_id <= 0:
+        raise CollectionError("GitHub returned an unexpected public account identity.")
     expected_count = as_count(user.get("public_repos"), "public repositories")
     repositories = {}
+    identities = set()
     page_number = 1
     while True:
         params = urlencode(
@@ -223,6 +305,7 @@ def public_repositories(token, *, request=None):
         for item in page:
             repo = as_dict(item, "public repository")
             name = repo.get("name")
+            identity = repo.get("id")
             owner = as_dict(repo.get("owner"), "repository owner")
             owner_login = owner.get("login")
             if (
@@ -231,6 +314,8 @@ def public_repositories(token, *, request=None):
                 or name in {".", ".."}
                 or not isinstance(owner_login, str)
                 or owner_login.casefold() != LOGIN
+                or type(owner.get("id")) is not int or owner["id"] != owner_id
+                or type(identity) is not int or identity <= 0 or identity in identities
                 or repo.get("private") is not False
                 or repo.get("visibility") != "public"
                 or any(type(repo.get(flag)) is not bool for flag in ("fork", "archived", "disabled"))
@@ -239,6 +324,7 @@ def public_repositories(token, *, request=None):
             if name.casefold() in repositories:
                 raise CollectionError("The public repository listing contains a duplicate.")
             repositories[name.casefold()] = repo
+            identities.add(identity)
         if len(repositories) > expected_count:
             break
         if len(page) < 100:
@@ -248,6 +334,14 @@ def public_repositories(token, *, request=None):
     if len(repositories) != expected_count:
         raise CollectionError("GitHub's public repository count and listing disagree.")
     return expected_count, repositories.values()
+
+
+def repository_identities(repositories):
+    """Bind the public inventory to GitHub's stable IDs and qualification flags."""
+    return {(
+        repo["id"], repo["name"].casefold(), repo["owner"]["id"], repo["owner"]["login"].casefold(),
+        repo["visibility"], repo["private"], repo["fork"], repo["archived"], repo["disabled"],
+    ) for repo in repositories}
 
 
 def language_types(catalog):
@@ -279,7 +373,7 @@ def language_types(catalog):
     return types
 
 
-def project_languages(repositories, types, token, *, request=None):
+def project_languages(repositories, types, token, *, request=None, discovered=None):
     request = request or fetch
     count = 0
     total = Counter()
@@ -298,7 +392,7 @@ def project_languages(repositories, types, token, *, request=None):
                 continue
             if language not in types:
                 raise CollectionError(
-                    f"GitHub reported an unclassified language in {name}: {language!r}. "
+                    f"GitHub reported an unclassified language in {name}. "
                     "Review the pinned Linguist catalog."
                 )
             if types[language] == "programming":
@@ -306,7 +400,136 @@ def project_languages(repositories, types, token, *, request=None):
         if programming:
             count += 1
             total.update(programming)
+            if discovered is not None:
+                discovered.append((repo, programming))
     return count, dict(total)
+
+
+def latest_stable_release(name, token, *, request, release_events=None):
+    """Select the newest publication across all release pages, ignoring drafts/prereleases."""
+    seen = set()
+    latest = None
+    latest_key = None
+    page_number = 1
+    while True:
+        path = f"/repos/{LOGIN}/{quote(name, safe='')}/releases?per_page=100&page={page_number}"
+        page = request(path, token=token)
+        if not isinstance(page, list) or len(page) > 100:
+            raise CollectionError("Invalid project release page.")
+        for item in page:
+            release = as_dict(item, "project release")
+            identifier = release.get("id")
+            if (type(identifier) is not int or identifier <= 0 or identifier in seen
+                    or any(type(release.get(flag)) is not bool for flag in ("draft", "prerelease"))):
+                raise CollectionError("Invalid or duplicate release metadata.")
+            seen.add(identifier)
+            if release["draft"] or release["prerelease"]:
+                continue
+            candidate = {"tag": release.get("tag_name"), "published_at": release.get("published_at")}
+            key = (validate_release(candidate), identifier)
+            if latest_key is None or key > latest_key:
+                latest, latest_key = candidate, key
+            if release_events is not None:
+                # Reuse the release listing already needed by the dashboard.
+                # Keep only the best six release candidates across repositories.
+                release_events.append({"kind": "release", "repository": name, "release_id": identifier,
+                                       "tag": candidate["tag"], "timestamp": candidate["published_at"],
+                                       "url": release_url(LOGIN, name, candidate["tag"])})
+                release_events[:] = select_activity(release_events)
+        if len(page) < 100:
+            return latest
+        page_number += 1
+
+
+def collect_project_inventory(discovered, snapshot, token, *, request, release_events=None):
+    if len(discovered) != snapshot["public_code_project_count"]:
+        raise CollectionError("Project discovery did not match the qualifying project count.")
+    items = []
+    for repo, languages in discovered:
+        name = repo["name"]
+        url = project_url(LOGIN, name)
+        published_url = repo.get("html_url")
+        if not isinstance(published_url, str) or published_url.casefold() != url.casefold():
+            raise CollectionError("Invalid project repository URL.")
+        description = repo.get("description")
+        if description is not None and not xml_text(description):
+            raise CollectionError("Invalid project description.")
+        description = " ".join(description.split()) if description is not None else ""
+        items.append({
+            "name": name,
+            "url": url,
+            "description": description or None,
+            "language_bytes": languages,
+            "primary_language": primary_language(languages),
+            "pushed_at": repo.get("pushed_at"),
+            "latest_stable_release": latest_stable_release(name, token, request=request, release_events=release_events),
+        })
+    inventory = {"schema_version": 1, "status": "complete", "observed_at": utc_string(datetime.now(timezone.utc)),
+                 "items": items}
+    # Validate the entire inventory before exposing any of it to the renderer.
+    inventory["items"] = validated_projects(snapshot | {"projects": inventory})
+    return inventory
+
+
+def recent_project_commits(name, token, *, request):
+    """Scan a bounded default-branch commit listing, verifying GitHub attribution."""
+    events = []
+    for page_number in range(1, MAX_COMMIT_PAGES + 1):
+        # GitHub's list-commits endpoint defaults to the current default branch.
+        # Its author query filter can omit commits whose returned GitHub author
+        # is the account itself, so filter the observed identity locally.
+        params = urlencode({"per_page": COMMIT_PAGE_SIZE, "page": page_number})
+        path = f"/repos/{LOGIN}/{quote(name, safe='')}/commits?{params}"
+        page = request(path, token=token)
+        if not isinstance(page, list) or len(page) > COMMIT_PAGE_SIZE:
+            raise CollectionError("Invalid development commit page.")
+        for item in page:
+            record = as_dict(item, "development commit")
+            if "author" not in record:
+                raise CollectionError("Missing GitHub commit author metadata.")
+            if record["author"] is None:
+                continue
+            author = as_dict(record["author"], "GitHub commit author")
+            login, kind = author.get("login"), author.get("type")
+            if not isinstance(login, str) or not isinstance(kind, str):
+                raise CollectionError("Invalid GitHub commit author metadata.")
+            if kind != "User" or login.casefold() != LOGIN:
+                continue
+            sha = record.get("sha")
+            commit = as_dict(record.get("commit"), "commit metadata")
+            committer = as_dict(commit.get("committer"), "commit timestamp")
+            message = commit.get("message")
+            if not isinstance(sha, str) or not COMMIT_SHA.fullmatch(sha) or not isinstance(message, str):
+                raise CollectionError("Invalid attributed commit metadata.")
+            url = commit_url(LOGIN, name, sha)
+            published_url = record.get("html_url")
+            if not isinstance(published_url, str) or published_url.casefold() != url.casefold():
+                raise CollectionError("Invalid canonical commit URL.")
+            lines = message.splitlines()
+            first_line = lines[0] if lines else ""
+            project_timestamp(committer.get("date"))
+            if not xml_text(first_line):
+                raise CollectionError("Invalid commit message text.")
+            events.append({"kind": "commit", "repository": name, "sha": sha,
+                           "message": first_line, "author_login": login, "author_type": kind,
+                           "timestamp": committer.get("date"), "url": url})
+        events = select_activity(events)
+        if len(page) < COMMIT_PAGE_SIZE or len(events) >= ACTIVITY_LIMIT:
+            break
+    return events
+
+
+def collect_development_activity(snapshot, release_events, token, *, request):
+    projects = validated_projects(snapshot)
+    if projects is None:
+        raise CollectionError("Complete project inventory is required for development activity.")
+    events = list(release_events)
+    for project in projects:
+        events.extend(recent_project_commits(project["name"], token, request=request))
+    activity = {"schema_version": 1, "status": "complete", "observed_at": utc_string(datetime.now(timezone.utc)),
+                "items": select_activity(events)}
+    validated_activity(snapshot | {"development_activity": activity})
+    return activity
 
 
 def traffic_metric(repo, metric, token, today, *, request):
@@ -360,6 +583,16 @@ def traffic_freshness(latest, today):
 
 def repository_traffic(repositories, token, now, *, request=None):
     request = request or fetch
+    repositories = list(repositories)
+    names = set()
+    for repo in repositories:
+        name = repo.get("name") if isinstance(repo, dict) else None
+        if (not isinstance(name, str) or not REPOSITORY_NAME.fullmatch(name)
+                or name in {".", ".."} or name.casefold() in names):
+            raise CollectionError("Invalid or duplicate traffic repository identity.")
+        names.add(name.casefold())
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise CollectionError("Traffic observation requires a timezone-aware timestamp.")
     now = now.astimezone(timezone.utc)
     today = now.date()
     reports = []
@@ -385,6 +618,7 @@ def repository_traffic(repositories, token, now, *, request=None):
             except (CollectionError, OSError) as error:
                 detail = str(error) if isinstance(error, CollectionError) else "Traffic request failed."
                 report["issues"][metric] = {"reason": "invalid_or_unavailable", "detail": detail}
+                blocked = isinstance(error, CollectionDeadline)
                 print(f"Traffic excluded for {name} {metric}: {detail}", file=sys.stderr)
             else:
                 report[metric] = endpoint
@@ -407,16 +641,23 @@ def repository_traffic(repositories, token, now, *, request=None):
     }
 
 
-def collect(token, traffic_token=None):
+def collect(token, traffic_token=None, *, deadline_seconds=COLLECTION_DEADLINE_SECONDS):
     now = datetime.now(timezone.utc)
-    request = partial(fetch, wait=retry_waiter())
+    budget = RequestBudget(deadline_seconds)
+    wait = retry_waiter()
+    reserve = min(REVALIDATION_RESERVE_SECONDS, deadline_seconds / 4)
+    request = partial(fetch, wait=wait, budget=budget, reserve=reserve)
     contribution_stats = contributions(token, now, request=request)
     public_count, repositories = public_repositories(token, request=request)
+    initial_inventory = repository_identities(repositories)
+    discovered = []
+    release_events = []
     try:
         # These required reads verify access to the pinned upstream catalog and
         # every eligible repository before a snapshot can be published.
         types = language_types(request(LINGUIST_PATH, raw=True, token=token))
-        code_project_count, language_bytes = project_languages(repositories, types, token, request=request)
+        code_project_count, language_bytes = project_languages(repositories, types, token, request=request,
+                                                               discovered=discovered)
     except GitHubHTTPError as error:
         if error.status in {403, 404} and not error.rate_limited:
             raise CollectionError(
@@ -450,6 +691,27 @@ def collect(token, traffic_token=None):
                 file=sys.stderr,
             )
         snapshot["repository_traffic"] = traffic
+    try:
+        # Keep the existing statistics and traffic collection ahead of these
+        # additional reads, using the same authenticated client and retry budget.
+        snapshot["projects"] = collect_project_inventory(discovered, snapshot, token, request=request,
+                                                         release_events=release_events)
+    except (CollectionError, ValueError, OSError) as error:
+        reason = str(error) if isinstance(error, (CollectionError, ValueError)) else "Project request failed."
+        print(f"Project dashboard unavailable: {reason}", file=sys.stderr)
+        snapshot["projects"] = {"schema_version": 1, "status": "unavailable"}
+    try:
+        snapshot["development_activity"] = collect_development_activity(snapshot, release_events, token, request=request)
+    except (CollectionError, ValueError, OSError) as error:
+        reason = str(error) if isinstance(error, (CollectionError, ValueError)) else "Development activity request failed."
+        print(f"Development activity unavailable: {reason}", file=sys.stderr)
+        snapshot["development_activity"] = {"schema_version": 1, "status": "unavailable"}
+    # A formerly public repository may have been renamed, transferred or made
+    # private while a more privileged credential was still able to read it.
+    final_count, final_repositories = public_repositories(token, request=partial(fetch, wait=wait, budget=budget))
+    if final_count != public_count or repository_identities(final_repositories) != initial_inventory:
+        raise CollectionError("The public repository inventory changed during collection. Keeping the previous snapshot.")
+    budget.remaining()
     return snapshot
 
 
@@ -476,8 +738,17 @@ def main():
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if not token:
         parser.exit(1, "Set GITHUB_TOKEN in the environment for the GitHub GraphQL API.\n")
+    traffic_token = os.environ.get("PROFILE_TRAFFIC_TOKEN", "").strip()
     try:
-        snapshot = collect(token, os.environ.get("PROFILE_TRAFFIC_TOKEN", "").strip())
+        if not re.fullmatch(r"[!-~]+", token):
+            raise CollectionError("Invalid GITHUB_TOKEN format.")
+        snapshot = collect(token, traffic_token)
+        # Never persist a collection credential, even if a malformed response
+        # echoed it into an otherwise usable field.
+        serialized = json.dumps(snapshot, ensure_ascii=False)
+        if any(credential and json.dumps(credential, ensure_ascii=False)[1:-1] in serialized
+               for credential in (token, traffic_token)):
+            raise CollectionError("A collection credential appeared in the snapshot. No output was written.")
         write_snapshot(args.output, snapshot)
     except (CollectionError, OSError) as error:
         print(f"Profile statistics update failed: {error}", file=sys.stderr)

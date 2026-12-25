@@ -102,6 +102,13 @@ class TrafficRenderingTests(unittest.TestCase):
             tiles = [node.text for node in svg.iter(renderer.SVG + "text") if node.get("y") == "133"]
             self.assertEqual(tiles, ["24", "12", "6", "3"])
 
+    def test_circuit_signals_persist_across_verified_traffic_updates(self):
+        before, _ = self.render(snapshot(covered=16, views=24))
+        after, text = self.render(snapshot(covered=16, views=48))
+        signal_layer = f"{renderer.SVG}g[@id='profile-circuit-motion']"
+        self.assertEqual(ET.tostring(before.find(signal_layer)), ET.tostring(after.find(signal_layer)))
+        self.assertIn("48", text)
+
     def test_reporting_period_advances_with_reported_dates_even_when_counts_stay_the_same(self):
         before_svg, before = self.render(snapshot(covered=16, observed_on=date(2026, 12, 12)))
         after_svg, after = self.render(snapshot(

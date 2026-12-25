@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">YAML &#x2014; unofficial technology illustration</title>
+  <desc id="description">Original block-letter red YAML typography above indented configuration hierarchy lines. Original portfolio artwork.</desc>
+  <g fill="#D92343">
+    <path d="M2 5H7.5L10.5 14 13.5 5H19L13.1 21V29H7.9V21Z"/>
+    <path fill-rule="evenodd" d="M18.5 29 24 5H29.5L35 29H29.5L28.6 24.5H24.4L23.5 29ZM25.4 19.5H27.6L26.5 12.5Z"/>
+    <path d="M36 5H40.8L44 14.5 47.2 5H52V29H47.2V16L44 23.5 40.8 16V29H36Z"/>
+    <path d="M54 5H59V24H63V29H54Z"/>
+  </g>
+  <path d="M7 38H16M12 38V58H22M12 48H22" fill="none" stroke="#D92343" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#D92343">
+    <rect x="19" y="35" width="39" height="6" rx="2"/>
+    <rect x="25" y="45" width="34" height="6" rx="2"/>
+    <rect x="25" y="55" width="25" height="6" rx="2"/>
+  </g>
+</svg>

@@ -1,2 +1,7 @@
 __pycache__/
 *.pyc
+profile-stats.json
+profile-stats-*.json
+/preview/
+/preview-*/
+.profile-cards-*

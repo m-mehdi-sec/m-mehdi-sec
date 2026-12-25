@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">GraphQL &#x2014; unofficial technology illustration</title>
+  <desc id="description">A vivid magenta query symbol branching into three selectable graph fields. Original portfolio artwork.</desc>
+  <g fill="none" stroke="#D91A97" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 32H39L51 11M39 32H51M39 32L51 53"/>
+  </g>
+  <rect x="3" y="16" width="32" height="32" rx="9" fill="#D91A97"/>
+  <circle cx="18" cy="30.5" r="8" fill="none" stroke="#FFF" stroke-width="4.4"/>
+  <path d="m21 34 6 6" fill="none" stroke="#FFF" stroke-width="4.4" stroke-linecap="round"/>
+  <g fill="#D91A97">
+    <rect x="46" y="3" width="15" height="16" rx="4.5"/>
+    <rect x="46" y="24" width="15" height="16" rx="4.5"/>
+    <rect x="46" y="45" width="15" height="16" rx="4.5"/>
+  </g>
+</svg>

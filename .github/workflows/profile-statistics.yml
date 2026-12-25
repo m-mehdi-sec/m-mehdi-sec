@@ -31,16 +31,20 @@ jobs:
           persist-credentials: false
 
       - name: Collect GitHub statistics
+        timeout-minutes: 8
         env:
           GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
           PROFILE_TRAFFIC_TOKEN: ${{ secrets.PROFILE_TRAFFIC_TOKEN }}
-        run: python3 scripts/collect_profile_stats.py --output "$RUNNER_TEMP/profile-stats/profile-stats.json"
+        run: python3 scripts/collect_profile_stats.py --output "$RUNNER_TEMP/profile-stats-private.json"
 
-      - name: Render and validate all three SVG cards
+      - name: Render and validate statistics, projects and development activity
         run: |
+          trap 'rm -f -- "$RUNNER_TEMP/profile-stats-private.json"' EXIT
           python3 scripts/render_profile_stats.py \
-            --input "$RUNNER_TEMP/profile-stats/profile-stats.json" \
-            --output-dir "$RUNNER_TEMP/profile-stats"
+            --input "$RUNNER_TEMP/profile-stats-private.json" \
+            --output-dir "$RUNNER_TEMP/profile-stats" \
+            --readme README.md \
+            --publication
 
       - name: Compare the rendered cards with the checkout
         id: compare
@@ -48,15 +52,26 @@ jobs:
           source_sha=$(git rev-parse HEAD)
           echo "source_sha=$source_sha" >> "$GITHUB_OUTPUT"
 
-          if cmp -s "$RUNNER_TEMP/profile-stats/github-stats.svg" assets/github-stats.svg &&
-             cmp -s "$RUNNER_TEMP/profile-stats/languages.svg" assets/languages.svg &&
-             cmp -s "$RUNNER_TEMP/profile-stats/repository-traffic.svg" assets/repository-traffic.svg; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-          else
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          cards_dir="$RUNNER_TEMP/profile-stats"
+          changed=false
+          for card in github-stats.svg languages.svg repository-traffic.svg; do
+            if ! cmp -s "$cards_dir/$card" "assets/$card"; then
+              changed=true
+            fi
+          done
+          if [[ -f "$cards_dir/security-project-dashboard.svg" ]]; then
+            if ! cmp -s "$cards_dir/security-project-dashboard.svg" assets/security-project-dashboard.svg ||
+               ! cmp -s "$cards_dir/README.md" README.md; then
+              changed=true
+            fi
           fi
+          if [[ -f "$cards_dir/live-development-activity.svg" ]] &&
+             ! cmp -s "$cards_dir/live-development-activity.svg" assets/live-development-activity.svg; then
+            changed=true
+          fi
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
-      - name: Upload the validated snapshot and cards
+      - name: Upload the minimized snapshot and validated cards
         id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -66,7 +81,11 @@ jobs:
             ${{ runner.temp }}/profile-stats/github-stats.svg
             ${{ runner.temp }}/profile-stats/languages.svg
             ${{ runner.temp }}/profile-stats/repository-traffic.svg
+            ${{ runner.temp }}/profile-stats/security-project-dashboard.svg
+            ${{ runner.temp }}/profile-stats/live-development-activity.svg
+            ${{ runner.temp }}/profile-stats/README.md
           if-no-files-found: error
+          retention-days: 1
 
   publish:
     needs: collect
@@ -101,18 +120,25 @@ jobs:
           python3 -B - "$cards_dir" <<'PY'
           from pathlib import Path
           import sys
-          from scripts.render_profile_stats import CARD_NAMES, TRAFFIC_CARD, TRAFFIC_SIZE, validate_svg
+          from scripts.render_profile_stats import validate_publication
 
           cards_dir = Path(sys.argv[1])
-          for name in CARD_NAMES:
-              validate_svg((cards_dir / name).read_bytes())
-          validate_svg((cards_dir / TRAFFIC_CARD).read_bytes(), size=TRAFFIC_SIZE)
+          validate_publication(cards_dir, Path("README.md"))
           PY
 
           cards=(assets/github-stats.svg assets/languages.svg assets/repository-traffic.svg)
           for card in "${cards[@]}"; do
             cp -- "$cards_dir/${card##*/}" "$card"
           done
+          if [[ -f "$cards_dir/security-project-dashboard.svg" ]]; then
+            cp -- "$cards_dir/security-project-dashboard.svg" assets/security-project-dashboard.svg
+            cp -- "$cards_dir/README.md" README.md
+            cards+=(assets/security-project-dashboard.svg README.md)
+          fi
+          if [[ -f "$cards_dir/live-development-activity.svg" ]]; then
+            cp -- "$cards_dir/live-development-activity.svg" assets/live-development-activity.svg
+            cards+=(assets/live-development-activity.svg)
+          fi
           git add -- "${cards[@]}"
 
           if git diff --cached --quiet -- "${cards[@]}"; then

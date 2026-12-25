@@ -1,0 +1,245 @@
+"""Synthetic development activity checks; no fixtures are published as data."""
+
+from copy import deepcopy
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
+import xml.etree.ElementTree as ET
+
+from scripts import collect_profile_stats as collector, render_profile_stats as renderer
+from scripts.profile_activity import (ACTIVITY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES, commit_url,
+                                      release_url, replace_activity_links, select_activity, validated_activity)
+from scripts.profile_projects import replace_project_links, validated_projects
+from test_project_dashboard import LOGIN, TOKEN, NOW, project, repo, release, snapshot
+
+
+README = (b"Outside before\r\n<!-- BEGIN GENERATED PROJECT LINKS -->\r\nold project links\r\n"
+          b"<!-- END GENERATED PROJECT LINKS -->\r\nBetween blocks\r\n"
+          b"<!-- BEGIN GENERATED ACTIVITY LINKS -->\r\nold activity links\r\n"
+          b"<!-- END GENERATED ACTIVITY LINKS -->\r\nOutside after\n")
+
+
+def sha_for(identifier):
+    return f"{identifier:040x}"
+
+
+def commit_record(repository, identifier, *, author=LOGIN, kind="User", timestamp="2026-12-23T12:00:00Z",
+                  message="Documentation and navigation\nOther commit details"):
+    sha = sha_for(identifier)
+    return {"sha": sha, "html_url": commit_url(LOGIN, repository, sha),
+            "author": None if author is None else {"login": author, "type": kind},
+            "commit": {"message": message, "author": {"date": "2026-12-01T12:00:00Z"},
+                       "committer": {"date": timestamp}}}
+
+
+def commit_event(repository, identifier, *, timestamp="2026-12-23T12:00:00Z", message="Update README"):
+    sha = sha_for(identifier)
+    return {"kind": "commit", "repository": repository, "sha": sha, "message": message,
+            "author_login": LOGIN, "author_type": "User", "timestamp": timestamp,
+            "url": commit_url(LOGIN, repository, sha)}
+
+
+def release_event(repository, identifier, tag="v1.0.0", timestamp="2026-12-21T12:00:00Z"):
+    return {"kind": "release", "repository": repository, "release_id": identifier, "tag": tag,
+            "timestamp": timestamp, "url": release_url(LOGIN, repository, tag)}
+
+
+def activity_snapshot(events):
+    data = snapshot([project("new-project", stable={"tag": "v1.0.0", "published_at": "2026-12-21T12:00:00Z"}),
+                     project("other-project")])
+    data["development_activity"] = {"schema_version": 1, "status": "complete", "observed_at": "2026-12-24T12:00:05Z",
+                                    "items": select_activity(events)}
+    return data
+
+
+class ActivityCollectionTests(unittest.TestCase):
+    def test_attribution_pagination_deduplication_and_committer_timestamp(self):
+        # A full first page has too few eligible commits. Continue to the next page.
+        genuine = commit_record("new-project", 1, message="Improve README navigation\nNot displayed")
+        first = [genuine, genuine, commit_record("new-project", 2, author=None)]
+        first += [commit_record("new-project", i, author="automation[bot]", kind="Bot")
+                  for i in range(3, COMMIT_PAGE_SIZE)]
+        second = [commit_record("new-project", 90+i, timestamp=f"2026-12-23T13:0{i}:00Z") for i in range(5)]
+        with patch.object(collector, "fetch", side_effect=[first, second]) as request:
+            items = collector.recent_project_commits("new-project", TOKEN, request=request)
+        self.assertEqual(len(items), 6)
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(items[-1]["message"], "Improve README navigation")
+        self.assertEqual(items[-1]["timestamp"], "2026-12-23T12:00:00Z")
+        self.assertEqual(items[-1]["sha"], sha_for(1))
+        for i, call in enumerate(request.call_args_list, 1):
+            url = urlsplit(call.args[0])
+            self.assertEqual(url.path, f"/repos/{LOGIN}/new-project/commits")
+            self.assertEqual(parse_qs(url.query), {"per_page": [str(COMMIT_PAGE_SIZE)], "page": [str(i)]})
+            self.assertEqual(call.kwargs["token"], TOKEN)
+
+    def test_bounded_scan_excludes_other_authors_and_unattributed_commits(self):
+        page = [commit_record("new-project", i, author="another-user") for i in range(COMMIT_PAGE_SIZE)]
+        with patch.object(collector, "fetch", return_value=page) as request:
+            self.assertEqual(collector.recent_project_commits("new-project", TOKEN, request=request), [])
+        self.assertEqual(request.call_count, MAX_COMMIT_PAGES)
+
+    def test_all_projects_are_scanned_and_commit_release_events_remain_distinct(self):
+        data = activity_snapshot([])
+        release_events = [release_event("new-project", 1), release_event("new-project", 2, "v0.9.0", "2026-12-20T12:00:00Z")]
+        first = [commit_record("new-project", i, timestamp=f"2026-12-21T12:00:0{i}Z") for i in range(1, 7)]
+        second = [commit_record("other-project", 20+i, timestamp=f"2026-12-23T12:00:0{i}Z") for i in range(4)]
+        # Project order is deterministic by push timestamp/name.
+        with patch.object(collector, "fetch", side_effect=[first, second]) as request, patch.object(collector, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = NOW.replace(second=10)
+            observed = collector.collect_development_activity(data, release_events, TOKEN, request=request)
+        self.assertEqual(request.call_count, 2)
+        self.assertEqual(len(observed["items"]), ACTIVITY_LIMIT)
+        self.assertEqual(observed["items"][0]["repository"], "other-project")
+        same_time = [commit_event("new-project", 1, timestamp="2026-12-21T12:00:00Z"), release_events[0]]
+        self.assertEqual([e["kind"] for e in select_activity([*same_time, same_time[0]])], ["commit", "release"])
+
+    def test_activity_failure_is_optional_and_does_not_replace_project_inventory(self):
+        # A normal base collection plus valid release list and failed commit request.
+        repositories = [repo("new-project")]
+
+        def request(path, *, token, **kwargs):
+            url = urlsplit(path)
+            if url.path == "/graphql":
+                return {"data": {"user": {"login": LOGIN, "contributionsCollection": {
+                    "contributionCalendar": {"totalContributions": 12}}}}}
+            if url.path == f"/users/{LOGIN}":
+                return {"public_repos": 1, "login": LOGIN, "id": 1}
+            if url.path == f"/users/{LOGIN}/repos":
+                return repositories
+            if path == collector.LINGUIST_PATH:
+                return "Python:\n  type: programming\n"
+            if path.endswith("/languages"):
+                return {"Python": 100}
+            if url.path.endswith("/releases"):
+                return [release(1, "v1.0.0")]
+            if url.path.endswith("/commits"):
+                raise collector.GitHubHTTPError(path, 403, rate_limited=False)
+            raise AssertionError(path)
+
+        with patch.object(collector, "fetch", side_effect=request), patch.object(collector, "datetime", wraps=datetime) as clock:
+            clock.now.return_value = NOW
+            data = collector.collect(TOKEN)
+        self.assertEqual(data["projects"]["status"], "complete")
+        self.assertEqual(data["development_activity"], {"schema_version": 1, "status": "unavailable"})
+        self.assertEqual(data["public_code_project_count"], 1)
+
+
+class ActivityRenderingTests(unittest.TestCase):
+    def test_snapshot_rejects_malformed_unattributed_and_duplicate_events(self):
+        data = activity_snapshot([commit_event("new-project", 1), release_event("new-project", 1)])
+        self.assertEqual(len(validated_activity(data)), 2)
+        for change in (
+            lambda items: items[0].update(author_login="another-user"),
+            lambda items: items[0].update(author_type="Bot"),
+            lambda items: items[0].update(sha="abcd"),
+            lambda items: items[0].update(repository=LOGIN),
+            lambda items: items[0].update(url="https://example.invalid/commit"),
+            lambda items: items[0].update(message="two\nlines"),
+            lambda items: items[0].update(timestamp="2027-01-01T00:00:00Z"),
+            lambda items: items.append(deepcopy(items[0])),
+            lambda items: items.reverse(),
+        ):
+            with self.subTest(change=change):
+                invalid = deepcopy(data)
+                change(invalid["development_activity"]["items"])
+                with self.assertRaises(ValueError):
+                    validated_activity(invalid)
+
+    def test_rendered_activity_contains_authentic_types_metadata_and_aligned_animation(self):
+        message = "README <script> documentation " + "long message " * 40
+        data = activity_snapshot([commit_event("new-project", 1, message=message), release_event("new-project", 1)])
+        source = renderer.development_activity_card(data)
+        renderer.validate_activity_svg(source)
+        root = ET.fromstring(source)
+        text = [t.text for t in root.iter(renderer.SVG + "text")]
+        self.assertIn("Commit", text)
+        self.assertIn("Release", text)
+        self.assertIn("Stable release v1.0.0", text)
+        self.assertIn(f"Author {LOGIN} · SHA {sha_for(1)[:12]}", text)
+        self.assertIn("Committer 2026-12-23 12:00:00 UTC", text)
+        self.assertIn("Published 2026-12-21 12:00:00 UTC", text)
+        self.assertNotIn("<script>", source)
+        self.assertIn("&lt;script&gt;", source)
+        self.assertIn("prefers-reduced-motion: reduce", source)
+        self.assertGreater(int(root.get("height")), int(ET.fromstring(renderer.development_activity_card(None)).get("height")))
+        layer = root.find(f"{renderer.SVG}g[@id='profile-circuit-motion']")
+        static = root.find(f"{renderer.SVG}g[@clip-path='url(#profile-texture-clip)']")
+        paths = {p.get("d") for p in static.iter(renderer.SVG + "path")}
+        nodes = {(c.get("cx"), c.get("cy")) for c in static.iter(renderer.SVG + "circle")}
+        for particle, endpoint in layer:
+            motion = particle.find(renderer.SVG + "animateMotion")
+            self.assertIn(motion.get("path"), paths)
+            point = tuple(motion.get("path").rsplit("L", 1)[1].split())
+            self.assertIn(point, nodes)
+            self.assertEqual(endpoint.get("transform"), f"translate({' '.join(point)})")
+            opacity = endpoint.find(renderer.SVG + "animate")
+            self.assertEqual(opacity.get("begin"), motion.get("begin"))
+            self.assertEqual(opacity.get("dur"), motion.get("dur"))
+            self.assertEqual(opacity.get("keyTimes").split(";")[1], motion.get("keyTimes").split(";")[1])
+
+    def test_generation_and_publication_keep_previous_activity_on_failure(self):
+        data = activity_snapshot([commit_event("new-project", 1), release_event("new-project", 1)])
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source_readme = root / "README-source.md"
+            source_readme.write_bytes(README)
+            out = root / "generated"
+            out.mkdir()
+            path = out / "profile-stats.json"
+
+            def run():
+                path.write_text(json.dumps(data), encoding="utf-8")
+                result = subprocess.run([sys.executable, "-B", str(renderer.ROOT / "scripts/render_profile_stats.py"),
+                                         "--input", str(path), "--output-dir", str(out), "--readme", str(source_readme)],
+                                        capture_output=True, text=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+            run()
+            renderer.validate_project_publication(out, source_readme)
+            card = out / renderer.ACTIVITY_CARD
+            prior = card.read_bytes()
+            candidate = out / "README.md"
+            links = candidate.read_bytes()
+            expected = replace_activity_links(replace_project_links(README, validated_projects(data)), validated_activity(data))
+            self.assertEqual(links, expected)
+            self.assertIn(commit_url(LOGIN, "new-project", sha_for(1)).encode(), links)
+            self.assertTrue(links.endswith(b"<!-- END GENERATED ACTIVITY LINKS -->\r\nOutside after\n"))
+            card.write_text(renderer.development_activity_card(None), encoding="utf-8", newline="\n")
+            with self.assertRaises(ValueError):
+                renderer.validate_project_publication(out, source_readme)
+            card.write_bytes(prior)
+            candidate.write_bytes(links.replace(b"Between blocks", b"Tampered outside"))
+            with self.assertRaises(ValueError):
+                renderer.validate_project_publication(out, source_readme)
+            source_readme.write_bytes(links)
+            data["development_activity"] = {"schema_version": 1, "status": "unavailable"}
+            run()
+            self.assertEqual(card.read_bytes(), prior)
+            self.assertEqual(candidate.read_bytes(), links)
+            del data["development_activity"]  # Older snapshots also preserve activity.
+            run()
+            self.assertEqual(card.read_bytes(), prior)
+            self.assertEqual(candidate.read_bytes(), links)
+            out = root / "fresh"
+            out.mkdir()
+            path = out / "profile-stats.json"
+            run()
+            self.assertFalse((out / renderer.ACTIVITY_CARD).exists())
+            renderer.validate_project_publication(out, source_readme)
+
+    def test_workflow_explicitly_publishes_only_validated_activity_artifact(self):
+        workflow = (renderer.ROOT / ".github/workflows/profile-statistics.yml").read_text(encoding="utf-8")
+        self.assertIn("${{ runner.temp }}/profile-stats/live-development-activity.svg", workflow)
+        self.assertIn('validate_publication(cards_dir, Path("README.md"))', workflow)
+        self.assertIn('cards+=(assets/live-development-activity.svg)', workflow)
+
+
+if __name__ == "__main__":
+    unittest.main()

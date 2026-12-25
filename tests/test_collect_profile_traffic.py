@@ -22,6 +22,8 @@ NOW = datetime(2026, 12, 11, 12, tzinfo=timezone.utc)
 FIRST_DAY = "2026-11-28T00:00:00Z"
 LAST_DAY = "2026-12-11T00:00:00Z"
 TOKEN = "mock-traffic-secret"
+PUBLIC_REPO = {"name": "alpha", "id": 101, "owner": {"login": collector.LOGIN, "id": 1},
+               "visibility": "public", "private": False, "fork": False, "archived": False, "disabled": False}
 
 
 def traffic_response(metric, *days, uniques):
@@ -227,7 +229,7 @@ class TrafficTests(unittest.TestCase):
     def test_auth_failure_preserves_base_snapshot(self):
         with (
             patch.object(collector, "contributions", return_value={"total": 42}),
-            patch.object(collector, "public_repositories", return_value=(1, [{"name": "alpha"}])),
+            patch.object(collector, "public_repositories", return_value=(1, [PUBLIC_REPO])),
             patch.object(collector, "project_languages", return_value=(1, {"Python": 10})),
             patch.object(collector, "fetch", return_value="Python:\n  type: programming\n"),
             patch.object(collector, "repository_traffic", side_effect=denied("/traffic/views", 401)),
@@ -245,6 +247,8 @@ class TrafficTests(unittest.TestCase):
             def read(self, *args):
                 raise ssl.SSLError(TOKEN)
 
+            read1 = read
+
         for responses in ([OSError(TOKEN)] * 6, [InterruptedResponse() for _ in range(6)]):
             with self.subTest(failure=type(responses[0]).__name__), TemporaryDirectory() as temp:
                 root = Path(temp)
@@ -253,7 +257,7 @@ class TrafficTests(unittest.TestCase):
                 with (
                     patch.object(collector, "datetime", wraps=datetime) as clock,
                     patch.object(collector, "contributions", return_value=contributions),
-                    patch.object(collector, "public_repositories", return_value=(1, [{"name": "alpha"}])),
+                    patch.object(collector, "public_repositories", return_value=(1, [PUBLIC_REPO])),
                     patch.object(collector, "project_languages", return_value=(1, {"Python": 10})),
                     patch.object(collector.OPENER, "open",
                                  side_effect=[BytesIO(b"Python:\n  type: programming\n"), *responses]) as open_url,

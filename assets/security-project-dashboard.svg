@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1573"
+     viewBox="0 0 680 1573" role="img" aria-labelledby="dashboard-title dashboard-description">
+  <title id="dashboard-title">Security Project Dashboard</title>
+  <desc id="dashboard-description">9 qualifying public code projects. 9 with published stable releases. Collected 2026-12-24 21:08 UTC.</desc>
+  <style>
+    text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+    @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
+  </style>
+  <defs>
+    <linearGradient id="dashboard-background" x2="1" y2="1">
+      <stop stop-color="#122D42"/>
+      <stop offset=".46" stop-color="#0B1C2C"/>
+      <stop offset="1" stop-color="#080F1D"/>
+    </linearGradient>
+    <linearGradient id="dashboard-edge" x2="1" y2="1">
+      <stop stop-color="#6198B1"/>
+      <stop offset=".5" stop-color="#28485B"/>
+      <stop offset="1" stop-color="#365E72"/>
+    </linearGradient>
+    <radialGradient id="dashboard-halo" cx=".23" cy=".4" r=".7">
+      <stop stop-color="#43BBD7" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="profile-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#61BEE0" stroke-opacity=".095"/>
+      <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
+    </pattern>
+    <clipPath id="profile-texture-clip">
+      <rect x="1" y="1" width="678" height="1571" rx="18"/>
+    </clipPath>
+    <radialGradient id="profile-signal-glow">
+      <stop stop-color="#75EAFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#75EAFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="profile-dashboard-clearance" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
+          x="0" y="0" width="680" height="1573" style="mask-type: luminance">
+      <rect width="680" height="1573" fill="white"/>
+      <rect x="24" y="18" width="566" height="60" fill="black"/>
+      <rect x="24" y="88" width="632" height="1467" fill="black"/>
+    </mask>
+  </defs>
+  <rect x="1" y="1" width="678" height="1571" rx="18" fill="url(#dashboard-background)"/>
+  <rect x="1" y="1" width="678" height="1571" rx="18" fill="url(#dashboard-halo)"/>
+  <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".66">
+    <rect width="680" height="1573" fill="url(#profile-grid)"/>
+    <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
+      <path d="M-1 15L16 15L23 8L112 8"/>
+      <path d="M681 12L643 12L635 20L609 20"/>
+      <path d="M681 22L665 22L653 34L630 34"/>
+      <path d="M-1 96L9 96L18 105L18 146"/>
+      <path d="M681 96L671 96L662 105L662 146"/>
+      <path d="M-1 1560L18 1560L23 1565L132 1565"/>
+      <path d="M681 1560L662 1560L657 1565L548 1565"/>
+      <path d="M-1 176L9 176L18 185L18 285"/>
+      <path d="M681 329L671 329L662 338L662 458"/>
+      <path d="M-1 502L9 502L18 511L18 611"/>
+      <path d="M681 655L671 655L662 664L662 764"/>
+      <path d="M-1 808L9 808L18 817L18 917"/>
+      <path d="M681 961L671 961L662 970L662 1070"/>
+      <path d="M-1 1114L9 1114L18 1123L18 1223"/>
+      <path d="M681 1267L671 1267L662 1276L662 1376"/>
+      <path d="M-1 1420L9 1420L18 1429L18 1529"/>
+    </g>
+    <g fill="#61BEE0" fill-opacity=".53">
+      <circle cx="112" cy="8" r="1.6"/>
+      <circle cx="609" cy="20" r="1.6"/>
+      <circle cx="630" cy="34" r="1.6"/>
+      <circle cx="18" cy="146" r="1.6"/>
+      <circle cx="662" cy="146" r="1.6"/>
+      <circle cx="132" cy="1565" r="1.6"/>
+      <circle cx="548" cy="1565" r="1.6"/>
+      <circle cx="18" cy="285" r="1.6"/>
+      <circle cx="662" cy="458" r="1.6"/>
+      <circle cx="18" cy="611" r="1.6"/>
+      <circle cx="662" cy="764" r="1.6"/>
+      <circle cx="18" cy="917" r="1.6"/>
+      <circle cx="662" cy="1070" r="1.6"/>
+      <circle cx="18" cy="1223" r="1.6"/>
+      <circle cx="662" cy="1376" r="1.6"/>
+      <circle cx="18" cy="1529" r="1.6"/>
+    </g>
+  </g>
+  <!-- Circuit arrival: .15s merge, .45s hold, .80s fade, .20s dark reset. -->
+  <g id="profile-circuit-motion" class="motion" clip-path="url(#profile-texture-clip)" aria-hidden="true" mask="url(#profile-dashboard-clearance)">
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 15L16 15L23 8L112 8" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.78378378;1"
+                       dur="7.4s" begin="-4.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11756757;0.78378378;0.80405405;1"
+                 dur="7.4s" begin="-4.2s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(112 8)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.78378378;0.80405405;0.86486486;0.97297297;1"
+                 dur="7.4s" begin="-4.2s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 12L643 12L635 20L609 20" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.72881356;1"
+                       dur="5.9s" begin="-1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10932203;0.72881356;0.75423729;1"
+                 dur="5.9s" begin="-1.8s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(609 20)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.72881356;0.75423729;0.83050847;0.96610169;1"
+                 dur="5.9s" begin="-1.8s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 22L665 22L653 34L630 34" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.74603175;1"
+                       dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11190476;0.74603175;0.76984127;1"
+                 dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(630 34)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
+                 dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 96L9 96L18 105L18 146" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-2s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 146)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-2s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 96L671 96L662 105L662 146" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.72881356;1"
+                       dur="5.9s" begin="-0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10932203;0.72881356;0.75423729;1"
+                 dur="5.9s" begin="-0.8s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(662 146)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.72881356;0.75423729;0.83050847;0.96610169;1"
+                 dur="5.9s" begin="-0.8s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 1560L18 1560L23 1565L132 1565" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.8490566;1"
+                       dur="10.6s" begin="-5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12735849;0.8490566;0.86320755;1"
+                 dur="10.6s" begin="-5s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(132 1565)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.8490566;0.86320755;0.90566038;0.98113208;1"
+                 dur="10.6s" begin="-5s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 1560L662 1560L657 1565L548 1565" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.8;1"
+                       dur="8s" begin="-1.7s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12;0.8;0.81875;1"
+                 dur="8s" begin="-1.7s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(548 1565)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.8;0.81875;0.875;0.975;1"
+                 dur="8s" begin="-1.7s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 176L9 176L18 185L18 285" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.82795699;1"
+                       dur="9.3s" begin="-4.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12419355;0.82795699;0.84408602;1"
+                 dur="9.3s" begin="-4.9s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 285)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.82795699;0.84408602;0.89247312;0.97849462;1"
+                 dur="9.3s" begin="-4.9s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 329L671 329L662 338L662 458" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.81609195;1"
+                       dur="8.7s" begin="-2.3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12241379;0.81609195;0.83333333;1"
+                 dur="8.7s" begin="-2.3s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(662 458)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.81609195;0.83333333;0.88505747;0.97701149;1"
+                 dur="8.7s" begin="-2.3s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 502L9 502L18 511L18 611" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.80952381;1"
+                       dur="8.4s" begin="-4.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12142857;0.80952381;0.82738095;1"
+                 dur="8.4s" begin="-4.8s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 611)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.80952381;0.82738095;0.88095238;0.97619048;1"
+                 dur="8.4s" begin="-4.8s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 655L671 655L662 664L662 764" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.77777778;1"
+                       dur="7.2s" begin="-2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11666667;0.77777778;0.79861111;1"
+                 dur="7.2s" begin="-2.2s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(662 764)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.77777778;0.79861111;0.86111111;0.97222222;1"
+                 dur="7.2s" begin="-2.2s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 808L9 808L18 817L18 917" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.81818182;1"
+                       dur="8.8s" begin="-5.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12272727;0.81818182;0.83522727;1"
+                 dur="8.8s" begin="-5.5s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 917)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.81818182;0.83522727;0.88636364;0.97727273;1"
+                 dur="8.8s" begin="-5.5s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 961L671 961L662 970L662 1070" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.80246914;1"
+                       dur="8.1s" begin="-3.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12037037;0.80246914;0.82098765;1"
+                 dur="8.1s" begin="-3.1s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(662 1070)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.80246914;0.82098765;0.87654321;0.97530864;1"
+                 dur="8.1s" begin="-3.1s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 1114L9 1114L18 1123L18 1223" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.83673469;1"
+                       dur="9.8s" begin="-1.4s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.1255102;0.83673469;0.85204082;1"
+                 dur="9.8s" begin="-1.4s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 1223)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.83673469;0.85204082;0.89795918;0.97959184;1"
+                 dur="9.8s" begin="-1.4s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 1267L671 1267L662 1276L662 1376" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.78378378;1"
+                       dur="7.4s" begin="-3.1s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11756757;0.78378378;0.80405405;1"
+                 dur="7.4s" begin="-3.1s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(662 1376)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.78378378;0.80405405;0.86486486;0.97297297;1"
+                 dur="7.4s" begin="-3.1s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 1420L9 1420L18 1429L18 1529" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.82795699;1"
+                       dur="9.3s" begin="-1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.12419355;0.82795699;0.84408602;1"
+                 dur="9.3s" begin="-1.8s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 1529)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.82795699;0.84408602;0.89247312;0.97849462;1"
+                 dur="9.3s" begin="-1.8s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+  </g>
+  <rect x="1" y="1" width="678" height="1571" rx="18" fill="none" stroke="url(#dashboard-edge)" stroke-width="1.5"/>
+  <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
+  <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">Security Project Dashboard</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="11" font-weight="400">Collected 2026-12-24 21:08 UTC</text>
+  <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
+  <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
+  <rect x="28" y="86" width="306" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="44" y="107" fill="#BBD5E5" font-size="13" font-weight="400">Qualifying code projects</text>
+  <text x="44" y="134" fill="#F5F9FF" font-size="24" font-weight="500">9</text>
+  <rect x="346" y="86" width="306" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
+  <text x="362" y="107" fill="#BBD5E5" font-size="13" font-weight="400">Projects with stable releases</text>
+  <text x="362" y="134" fill="#F5F9FF" font-size="24" font-weight="500">9</text>
+  <g>
+    <rect x="28" y="164" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="192" fill="#F5F9FF" font-size="18" font-weight="500">NordhamnSecurityAnalyzer</text>
+    <text x="44" y="217" fill="#BBD5E5" font-size="13" font-weight="400">Python-based security baseline analysis with simulated system data, input validation,</text>
+    <text x="44" y="237" fill="#BBD5E5" font-size="13" font-weight="400">rule-based security checks, error handling, logging, and automated CSV reporting.</text>
+    <path d="M44 250H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="267" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="285" fill="#F5F9FF" font-size="13" font-weight="400">Python</text>
+    <text x="198" y="267" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="285" fill="#F5F9FF" font-size="13" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-21</tspan></text>
+    <text x="464" y="267" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="285" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-21</text>
+  </g>
+  <g>
+    <rect x="28" y="317" width="624" height="159" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="345" fill="#F5F9FF" font-size="18" font-weight="500">HybridSecurityAutomation</text>
+    <text x="44" y="370" fill="#BBD5E5" font-size="13" font-weight="400">Hybrid security automation using Bash, PowerShell, and Python for live and simulated system</text>
+    <text x="44" y="390" fill="#BBD5E5" font-size="13" font-weight="400">collection, rule-based security analysis, security snapshots, drift detection, and automated</text>
+    <text x="44" y="410" fill="#BBD5E5" font-size="13" font-weight="400">reporting across Windows and Linux.</text>
+    <path d="M44 423H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="440" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="458" fill="#F5F9FF" font-size="13" font-weight="400">Python</text>
+    <text x="198" y="440" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="458" fill="#F5F9FF" font-size="13" font-weight="400">v1.2.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-18</tspan></text>
+    <text x="464" y="440" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="458" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-18</text>
+  </g>
+  <g>
+    <rect x="28" y="490" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="518" fill="#F5F9FF" font-size="18" font-weight="500">SecurityBaselineChecker</text>
+    <text x="44" y="543" fill="#BBD5E5" font-size="13" font-weight="400">Python-based security automation tool for endpoint baseline checks, risk scoring, endpoint</text>
+    <text x="44" y="563" fill="#BBD5E5" font-size="13" font-weight="400">prioritization, and structured reporting.</text>
+    <path d="M44 576H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="593" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="611" fill="#F5F9FF" font-size="13" font-weight="400">Python</text>
+    <text x="198" y="593" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="611" fill="#F5F9FF" font-size="13" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-10</tspan></text>
+    <text x="464" y="593" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="611" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-10</text>
+  </g>
+  <g>
+    <rect x="28" y="643" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="671" fill="#F5F9FF" font-size="18" font-weight="500">FjordvikSecurityAudit</text>
+    <text x="44" y="696" fill="#BBD5E5" font-size="13" font-weight="400">Bash and PowerShell security audit tool for server inventory checks, authentication event</text>
+    <text x="44" y="716" fill="#BBD5E5" font-size="13" font-weight="400">analysis, and structured security reporting.</text>
+    <path d="M44 729H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="746" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="764" fill="#F5F9FF" font-size="13" font-weight="400">Shell</text>
+    <text x="198" y="746" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="764" fill="#F5F9FF" font-size="13" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-08</tspan></text>
+    <text x="464" y="746" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="764" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-08</text>
+  </g>
+  <g>
+    <rect x="28" y="796" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="824" fill="#F5F9FF" font-size="18" font-weight="500">SecurityIdentityAnalyzer</text>
+    <text x="44" y="849" fill="#BBD5E5" font-size="13" font-weight="400">PowerShell-based identity security analyzer for authentication event correlation, threat</text>
+    <text x="44" y="869" fill="#BBD5E5" font-size="13" font-weight="400">detection, and structured security reporting.</text>
+    <path d="M44 882H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="899" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="917" fill="#F5F9FF" font-size="13" font-weight="400">PowerShell</text>
+    <text x="198" y="899" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="917" fill="#F5F9FF" font-size="13" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-03</tspan></text>
+    <text x="464" y="899" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="917" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-03</text>
+  </g>
+  <g>
+    <rect x="28" y="949" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="977" fill="#F5F9FF" font-size="18" font-weight="500">SecurityAutomationToolkit</text>
+    <text x="44" y="1002" fill="#BBD5E5" font-size="13" font-weight="400">Bash and PowerShell toolkit for authentication log analysis, security monitoring, and</text>
+    <text x="44" y="1022" fill="#BBD5E5" font-size="13" font-weight="400">automated reporting.</text>
+    <path d="M44 1035H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="1052" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="1070" fill="#F5F9FF" font-size="13" font-weight="400">PowerShell</text>
+    <text x="198" y="1052" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="1070" fill="#F5F9FF" font-size="13" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-01</tspan></text>
+    <text x="464" y="1052" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="1070" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-02</text>
+  </g>
+  <g>
+    <rect x="28" y="1102" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="1130" fill="#F5F9FF" font-size="18" font-weight="500">SecurityLogAnalyzer</text>
+    <text x="44" y="1155" fill="#BBD5E5" font-size="13" font-weight="400">PowerShell-based security log analyzer for authentication monitoring, event correlation,</text>
+    <text x="44" y="1175" fill="#BBD5E5" font-size="13" font-weight="400">threat detection, and structured reporting.</text>
+    <path d="M44 1188H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="1205" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="1223" fill="#F5F9FF" font-size="13" font-weight="400">PowerShell</text>
+    <text x="198" y="1205" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="1223" fill="#F5F9FF" font-size="13" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-12-02</tspan></text>
+    <text x="464" y="1205" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="1223" fill="#F5F9FF" font-size="13" font-weight="400">2026-12-02</text>
+  </g>
+  <g>
+    <rect x="28" y="1255" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="1283" fill="#F5F9FF" font-size="18" font-weight="500">SecOpsForge</text>
+    <text x="44" y="1308" fill="#BBD5E5" font-size="13" font-weight="400">Microsoft security operations lab with Entra ID, Intune, Defender, Windows/Linux endpoint</text>
+    <text x="44" y="1328" fill="#BBD5E5" font-size="13" font-weight="400">security, PowerShell automation, and SOC reporting.</text>
+    <path d="M44 1341H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="1358" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="1376" fill="#F5F9FF" font-size="13" font-weight="400">PowerShell</text>
+    <text x="198" y="1358" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="1376" fill="#F5F9FF" font-size="13" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-10-30</tspan></text>
+    <text x="464" y="1358" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="1376" fill="#F5F9FF" font-size="13" font-weight="400">2026-11-05</text>
+  </g>
+  <g>
+    <rect x="28" y="1408" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <text x="44" y="1436" fill="#F5F9FF" font-size="18" font-weight="500">LogVigil</text>
+    <text x="44" y="1461" fill="#BBD5E5" font-size="13" font-weight="400">Python-based SOC log analysis and threat detection tool with rule-based investigations, local</text>
+    <text x="44" y="1481" fill="#BBD5E5" font-size="13" font-weight="400">Ollama/Qwen AI assistance, and security-focused validation.</text>
+    <path d="M44 1494H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <text x="44" y="1511" fill="#8CE9F9" font-size="11" font-weight="400">Language</text>
+    <text x="44" y="1529" fill="#F5F9FF" font-size="13" font-weight="400">Python</text>
+    <text x="198" y="1511" fill="#8CE9F9" font-size="11" font-weight="400">Latest release</text>
+    <text x="198" y="1529" fill="#F5F9FF" font-size="13" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400"> Published 2026-10-18</tspan></text>
+    <text x="464" y="1511" fill="#8CE9F9" font-size="11" font-weight="400">Last push</text>
+    <text x="464" y="1529" fill="#F5F9FF" font-size="13" font-weight="400">2026-10-18</text>
+  </g>
+</svg>
