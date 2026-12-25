@@ -19,12 +19,12 @@ if __package__:
     from .collect_profile_stats import (COLLECTION_DEADLINE_SECONDS, MAX_TRAFFIC_BUCKETS,
                                         traffic_freshness, write_snapshot)
     from .profile_projects import REPOSITORY_NAME, displayed_projects, replace_project_links, validated_projects
-    from .profile_activity import replace_activity_links, validated_activity
+    from .profile_activity import displayed_activity, replace_activity_links, validated_activity
 else:
     from collect_profile_stats import (COLLECTION_DEADLINE_SECONDS, MAX_TRAFFIC_BUCKETS,
                                        traffic_freshness, write_snapshot)
     from profile_projects import REPOSITORY_NAME, displayed_projects, replace_project_links, validated_projects
-    from profile_activity import replace_activity_links, validated_activity
+    from profile_activity import displayed_activity, replace_activity_links, validated_activity
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1146,27 +1146,29 @@ def project_dashboard_card(snapshot):
 
 def activity_row(event, y):
     is_commit = event["kind"] == "commit"
-    # As in the project dashboard, retain the approved wrap and row geometry.
+    # Keep the approved wrap estimates while tightening baseline spacing.
     name = wrap_project_text(event["repository"], 592, 18)
     message = (event["message"] if event["message"].strip() else "Empty commit message") if is_commit else f"Stable release {event['tag']}"
     lines = wrap_project_text(message, 592, 13)
     timestamp = utc_date(event["timestamp"], "Activity timestamp")
     timestamp_label = "Committer" if is_commit else "Published"
-    name_y = y + 44
-    message_y = name_y + (len(name) - 1) * 24 + 24
+    name_step = 22
+    message_step = 18
+    name_y = y + 40
+    message_y = name_y + (len(name) - 1) * name_step + 21
     content = [
-        project_text(["Commit" if is_commit else "Release"], 44, y + 20, PROJECT_VALUE_SIZE, "#8CE9F9", 500, step=18),
-        f'    <text x="636" y="{y + 20}" text-anchor="end" font-size="{PROJECT_METADATA_SIZE}" font-weight="400"'
+        project_text(["Commit" if is_commit else "Release"], 44, y + 19, PROJECT_VALUE_SIZE, "#8CE9F9", 500, step=18),
+        f'    <text x="636" y="{y + 19}" text-anchor="end" font-size="{PROJECT_METADATA_SIZE}" font-weight="400"'
         f' fill="#BBD5E5">{timestamp_label} {timestamp:%Y-%m-%d %H:%M:%S} UTC</text>',
-        project_text(name, 44, name_y, PROJECT_NAME_SIZE, "#F5F9FF", 500, step=24),
-        project_text(lines, 44, message_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=20),
+        project_text(name, 44, name_y, PROJECT_NAME_SIZE, "#F5F9FF", 500, step=name_step),
+        project_text(lines, 44, message_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=message_step),
     ]
-    bottom = message_y + (len(lines) - 1) * 20
+    bottom = message_y + (len(lines) - 1) * message_step
     if is_commit:
         content.append(project_text([f"Author {event['author_login']} · SHA {event['sha'][:12]}"],
-                                    44, bottom + 21, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=16))
-        bottom += 21
-    height = bottom - y + 18
+                                    44, bottom + 18, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=16))
+        bottom += 18
+    height = bottom - y + 16
     return f'''  <g>
     <rect x="28" y="{y}" width="624" height="{height}" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
 {chr(10).join(content)}
@@ -1184,10 +1186,10 @@ def activity_circuit_texture(height, rows):
     ]
     for index, (y, row_height) in enumerate(rows):
         if index % 2 == 0:
-            traces.append(((-1, y + 12), (9, y + 12), (18, y + 21), (18, y + row_height - 18)))
+            traces.append(((-1, y + 12), (9, y + 12), (18, y + 21), (18, y + row_height - 16)))
         else:
             traces.append(((w + 1, y + 12), (w - 9, y + 12), (w - 18, y + 21),
-                           (w - 18, y + row_height - 18)))
+                           (w - 18, y + row_height - 16)))
     clearance = f'''    <mask id="profile-activity-clearance" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
           x="0" y="0" width="{w}" height="{height}" style="mask-type: luminance">
       <rect width="{w}" height="{height}" fill="white"/>
@@ -1200,6 +1202,7 @@ def activity_circuit_texture(height, rows):
 
 def development_activity_card(snapshot):
     events = validated_activity(snapshot)
+    selected = displayed_activity(events or [])
     title = "Live Development Activity"
     if events is None:
         freshness = "Development activity unavailable"
@@ -1207,14 +1210,14 @@ def development_activity_card(snapshot):
     else:
         observed = utc_date(snapshot["development_activity"]["observed_at"], "Activity observation")
         freshness = f"Collected {observed:%Y-%m-%d %H:%M} UTC · Recent verified commits and releases"
-        description = f"{len(events)} recent events from a bounded history of qualifying public code projects. {freshness}."
+        description = f"{len(selected)} recent events from a bounded history of qualifying public code projects. {freshness}."
     rows, geometry = [], []
     y = 90
-    for event in events or []:
+    for event in selected:
         row, row_height = activity_row(event, y)
         rows.append(row)
         geometry.append((y, row_height))
-        y += row_height + 14
+        y += row_height + 12
     if not rows:
         message = ("Waiting for a complete development activity observation." if events is None
                    else "No qualifying activity observed in the scanned history.")

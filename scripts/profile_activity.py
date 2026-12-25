@@ -10,7 +10,10 @@ else:
     from profile_projects import project_timestamp, project_url, replace_generated_block, validated_projects, validate_release, xml_text
 
 
+# Keep the bounded six-event observation and per-repository search compatible
+# with existing verified snapshots. Only four events are presented.
 ACTIVITY_LIMIT = 6
+ACTIVITY_DISPLAY_LIMIT = 4
 COMMIT_PAGE_SIZE = 30
 MAX_COMMIT_PAGES = 3
 COMMIT_SHA = re.compile(r"[0-9a-f]{40}")
@@ -61,7 +64,7 @@ def validated_activity(snapshot):
     if observed < project_timestamp(snapshot["projects"]["observed_at"]):
         raise ValueError("Development activity predates project collection.")
     if len(items) > ACTIVITY_LIMIT:
-        raise ValueError("Development activity exceeds the display limit.")
+        raise ValueError("Development activity exceeds the observation limit.")
     login = snapshot["github_login"]
     by_name = {item["name"]: item for item in projects}
     for event in items:
@@ -95,10 +98,15 @@ def validated_activity(snapshot):
     return items
 
 
+def displayed_activity(events):
+    """Select recent rows from the complete, chronologically ordered observation."""
+    return events[:ACTIVITY_DISPLAY_LIMIT]
+
+
 def replace_activity_links(readme, events):
     """Generate compact direct links from the same validated events as the card."""
     links = []
-    for event in events:
+    for event in displayed_activity(events):
         detail = event["sha"][:12] if event["kind"] == "commit" else event["tag"]
         label = f"{event['kind'].capitalize()} · {event['repository']} · {detail}"
         label = re.sub(r"([\\`*_\[\]])", r"\\\1", escape(label, quote=False))

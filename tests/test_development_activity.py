@@ -13,8 +13,9 @@ from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
 from scripts import collect_profile_stats as collector, render_profile_stats as renderer
-from scripts.profile_activity import (ACTIVITY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES, commit_url,
-                                      release_url, replace_activity_links, select_activity, validated_activity)
+from scripts.profile_activity import (ACTIVITY_LIMIT, ACTIVITY_DISPLAY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES,
+                                      commit_url, displayed_activity, release_url, replace_activity_links,
+                                      select_activity, validated_activity)
 from scripts.profile_projects import replace_project_links, validated_projects
 from test_project_dashboard import LOGIN, TOKEN, NOW, project, repo, release, snapshot
 
@@ -100,6 +101,51 @@ class ActivityCollectionTests(unittest.TestCase):
         same_time = [commit_event("new-project", 1, timestamp="2026-12-21T12:00:00Z"), release_events[0]]
         self.assertEqual([e["kind"] for e in select_activity([*same_time, same_time[0]])], ["commit", "release"])
 
+    def test_new_project_activity_replaces_oldest_displayed_event(self):
+        published = "2026-12-23T13:00:00Z"
+        stable = {"tag": "v1", "published_at": published}
+        projects = [project("alpha", stable=stable), project("zulu")]
+        release_candidate = release_event("alpha", 1, "v1", published)
+        records = {
+            "alpha": [commit_record("alpha", 10, timestamp="2026-12-23T14:00:00Z"),
+                      commit_record("alpha", 3, timestamp="2026-12-23T11:00:00Z"),
+                      commit_record("alpha", 5, timestamp="2026-12-23T10:00:00Z")],
+            "zulu": [commit_record("zulu", 20, timestamp="2026-12-23T12:00:00Z"),
+                     commit_record("zulu", 4, timestamp="2026-12-23T11:00:00Z")],
+            "new-project": [commit_record("new-project", 50, timestamp="2026-12-23T15:00:00Z")],
+        }
+
+        def observe(items):
+            data = snapshot(items)
+            called = []
+
+            def request(path, *, token):
+                name = urlsplit(path).path.split("/")[-2]
+                called.append(name)
+                return records[name]
+
+            with patch.object(collector, "datetime", wraps=datetime) as clock:
+                clock.now.return_value = NOW.replace(second=10)
+                data["development_activity"] = collector.collect_development_activity(
+                    data, [release_candidate], TOKEN, request=request,
+                )
+            self.assertCountEqual(called, [item["name"] for item in items])
+            return validated_activity(data)
+
+        previous = observe(projects)
+        self.assertEqual(len(previous), ACTIVITY_LIMIT)
+        self.assertEqual([event["url"] for event in displayed_activity(previous)], [
+            commit_url(LOGIN, "alpha", sha_for(10)), release_candidate["url"],
+            commit_url(LOGIN, "zulu", sha_for(20)), commit_url(LOGIN, "alpha", sha_for(3)),
+        ])
+        self.assertEqual(previous[3]["timestamp"], previous[4]["timestamp"])
+        self.assertEqual(previous[4]["repository"], "zulu")
+        updated = observe([*projects, project("new-project")])
+        self.assertEqual(len(updated), ACTIVITY_LIMIT)
+        self.assertEqual([event["url"] for event in displayed_activity(updated)],
+                         [commit_url(LOGIN, "new-project", sha_for(50)),
+                          *[event["url"] for event in displayed_activity(previous)[:3]]])
+
     def test_activity_failure_is_optional_and_does_not_replace_project_inventory(self):
         # A normal base collection plus valid release list and failed commit request.
         repositories = [repo("new-project")]
@@ -132,6 +178,71 @@ class ActivityCollectionTests(unittest.TestCase):
 
 
 class ActivityRenderingTests(unittest.TestCase):
+    def test_compact_activity_rows_and_links_match_at_each_display_boundary(self):
+        events = [commit_event("new-project", i, timestamp=f"2026-12-23T12:00:0{i}Z",
+                               message=f"Verified commit message {i}") for i in range(1, 9)]
+        heights = {}
+        for count in (0, 3, 4, 6, 8):
+            with self.subTest(count=count):
+                data = activity_snapshot(list(reversed(events[:count])))
+                observed = validated_activity(data)
+                self.assertEqual(len(observed), min(count, ACTIVITY_LIMIT))
+                expected = list(reversed(events[:count]))[:ACTIVITY_DISPLAY_LIMIT]
+                self.assertEqual(displayed_activity(observed), expected)
+                source = renderer.development_activity_card(data)
+                renderer.validate_activity_svg(source)
+                root = ET.fromstring(source)
+                rows = [g for g in root.findall(renderer.SVG + "g") if g.find(f"{renderer.SVG}rect[@width='624']") is not None]
+                self.assertEqual(len(rows), len(expected))
+                messages = [row.find(f"{renderer.SVG}text[@font-size='11.25']").text for row in rows]
+                self.assertEqual(messages, [event["message"] for event in expected])
+                self.assertIn(f"{len(expected)} recent events", root.findtext(renderer.SVG + "desc"))
+                linked = replace_activity_links(README, observed)
+                for event in events:
+                    self.assertEqual(event["url"].encode() in linked, event in expected)
+                layer = root.find(f"{renderer.SVG}g[@id='profile-circuit-motion']")
+                self.assertEqual(len(layer), 5 + max(1, len(expected)))
+                for i, row in enumerate(rows):
+                    rect = row.find(renderer.SVG + "rect")
+                    x = 18 if i % 2 == 0 else renderer.ACTIVITY_WIDTH - 18
+                    y = int(rect.get("y")) + int(rect.get("height")) - 16
+                    particle, endpoint = layer[5 + i]
+                    motion = particle.find(renderer.SVG + "animateMotion")
+                    self.assertTrue(motion.get("path").endswith(f"L{x} {y}"))
+                    self.assertEqual(endpoint.get("transform"), f"translate({x} {y})")
+                    blink = endpoint.find(renderer.SVG + "animate")
+                    self.assertEqual((blink.get("begin"), blink.get("dur")), (motion.get("begin"), motion.get("dur")))
+                heights[count] = int(root.get("height"))
+        self.assertGreater(heights[3], heights[0])
+        self.assertGreater(heights[4], heights[3])
+        self.assertEqual(heights[4], heights[6])
+        self.assertEqual(heights[4], heights[8])
+
+    def test_publication_rejects_link_to_verified_but_undisplayed_activity(self):
+        data = activity_snapshot([commit_event("new-project", i, timestamp=f"2026-12-23T12:00:0{i}Z")
+                                  for i in range(1, 7)])
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source.json"
+            source.write_text(json.dumps(data), encoding="utf-8")
+            readme = root / "source.md"
+            readme.write_bytes(README)
+            out = root / "publication"
+            run = subprocess.run([sys.executable, "-B", str(renderer.ROOT / "scripts/render_profile_stats.py"),
+                                  "--input", str(source), "--output-dir", str(out), "--readme", str(readme),
+                                  "--publication"], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            renderer.validate_publication(out, readme)
+            published = renderer.read_snapshot(out / "profile-stats.json")
+            self.assertEqual(len(validated_activity(published)), ACTIVITY_LIMIT)
+            candidate = out / "README.md"
+            content = candidate.read_bytes()
+            hidden = commit_url(LOGIN, "new-project", sha_for(2)).encode()
+            self.assertNotIn(hidden, content)
+            candidate.write_bytes(content.replace(b"**Activity links**", b"**Activity links**\n\n[Hidden](" + hidden + b")"))
+            with self.assertRaises(ValueError):
+                renderer.validate_publication(out, readme)
+
     def test_publication_keeps_activity_from_repository_outside_five_project_dashboard(self):
         excluded = "outside-dashboard"
         data = snapshot([project(f"visible-{i}", pushed="2026-12-22T12:00:00Z") for i in range(5)]
