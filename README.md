@@ -38,9 +38,9 @@ Scripting, security tool development, automation and version control.
     <td align="center" valign="middle" width="150" height="105"><a href="https://www.python.org/"><img src="assets/icons/python.svg" height="42" alt="Python"></a><br>Python™</td>
     <td align="center" valign="middle" width="150" height="105"><a href="https://learn.microsoft.com/powershell/"><img src="assets/icons/powershell.svg" height="42" alt="PowerShell"></a><br>PowerShell</td>
     <td align="center" valign="middle" width="150" height="105"><a href="https://www.gnu.org/software/bash/"><img src="assets/icons/bash.svg" height="42" alt="Bash"></a><br>Bash</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://code.visualstudio.com/"><img src="assets/icons/visual-studio-code.svg" height="42" alt="VS Code website"></a><br>VS Code</td>
     <td align="center" valign="middle" width="150" height="105"><a href="https://git-scm.com/"><img src="assets/icons/git.svg" height="42" alt="Git"></a><br>Git™</td>
     <td align="center" valign="middle" width="150" height="105"><a href="https://github.com/m-mehdi-sec"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/github-dark.svg"><img src="assets/icons/github.svg" height="42" alt="GitHub profile"></picture></a><br>GitHub</td>
-    <td align="center" valign="middle" width="150" height="105"><a href="https://code.visualstudio.com/"><img src="assets/icons/visual-studio-code.svg" height="42" alt="Visual Studio Code website"></a><br>Visual Studio Code</td>
   </tr>
 </table>
 
@@ -68,7 +68,7 @@ Threat detection, intrusion detection and prevention, network analysis, vulnerab
     <td align="center" valign="middle" width="150" height="105"><a href="https://opnsense.org/"><img src="assets/icons/opnsense.svg" height="42" alt="OPNsense website"></a><br>OPNsense®</td>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/suricata.png" height="42" alt=""><br>Suricata</td>
     <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/wireshark.png" height="42" alt=""><br>Wireshark</td>
-    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/nessus.png" width="150" alt=""><br>Nessus</td>
+    <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: light)" srcset="assets/icons/Tenable-nessus_Black_RGB.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/icons/Tenable-nessus_White_RGB.svg"><img src="assets/icons/nessus-fallback.svg" width="150" alt="Tenable Nessus"></picture><br>Nessus</td>
   </tr>
 </table>
 
@@ -118,8 +118,8 @@ Local AI integration for security log analysis and AI-assisted security workflow
 
 <table>
   <tr>
-    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/ollama.png" height="42" alt=""><br>Ollama</td>
-    <td align="center" valign="middle" width="150" height="105"><img src="assets/icons/qwen.png" height="42" alt=""><br>Qwen</td>
+    <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: light)" srcset="assets/icons/ollama-light.png"><img src="assets/icons/ollama-dark.png" width="42" height="42" alt="Ollama"></picture><br>Ollama</td>
+    <td align="center" valign="middle" width="150" height="105"><picture><source media="(prefers-color-scheme: light)" srcset="assets/icons/qwen.svg"><img src="assets/icons/qwen-avatar.jpg" width="42" height="42" alt="Qwen"></picture><br>Qwen</td>
   </tr>
 </table>
 
