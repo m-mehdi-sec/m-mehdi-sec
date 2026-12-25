@@ -46,10 +46,10 @@ Scripting, security tool development, automation and version control.
 
 <table>
   <tr>
-    <td align="center" valign="middle" width="150" height="105"><a href="https://docs.github.com/actions"><img src="assets/icons/github-actions-illustration.svg" height="42" alt="GitHub Actions unofficial illustration"></a><br>GitHub Actions</td>
-    <td align="center" valign="middle" width="150" height="105"><a href="https://www.json.org/"><img src="assets/icons/json-illustration.svg" height="42" alt="JSON unofficial illustration"></a><br>JSON</td>
-    <td align="center" valign="middle" width="150" height="105"><a href="https://yaml.org/"><img src="assets/icons/yaml-illustration.svg" height="42" alt="YAML unofficial illustration"></a><br>YAML</td>
-    <td align="center" valign="middle" width="150" height="105"><a href="https://graphql.org/"><img src="assets/icons/graphql-illustration.svg" height="42" alt="GraphQL™ unofficial illustration"></a><br>GraphQL™</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://docs.github.com/actions"><img src="assets/icons/github-actions.svg" height="42" alt="GitHub Actions"></a><br>GitHub Actions</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://www.json.org/"><img src="assets/icons/json.svg" height="42" alt="JSON"></a><br>JSON</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://yaml.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/yaml-dark.svg"><img src="assets/icons/yaml.svg" height="42" alt="YAML"></picture></a><br>YAML</td>
+    <td align="center" valign="middle" width="150" height="105"><a href="https://graphql.org/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/icons/graphql-dark.svg"><img src="assets/icons/graphql.svg" height="42" alt="GraphQL™"></picture></a><br>GraphQL™</td>
     <td align="center" valign="middle" width="150" height="105"><a href="https://www.w3.org/Graphics/SVG/"><img src="assets/icons/svg.svg" height="42" alt="SVG"></a><br>SVG</td>
   </tr>
 </table>
@@ -133,9 +133,11 @@ Local AI integration for security log analysis and AI-assisted security workflow
 
 <!-- BEGIN GENERATED PROJECT LINKS -->
 
-**Repository links**
+**Repository links** · Showing 5 of 9 projects
 
-[NordhamnSecurityAnalyzer](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer) · [HybridSecurityAutomation](https://github.com/m-mehdi-sec/HybridSecurityAutomation) · [SecurityBaselineChecker](https://github.com/m-mehdi-sec/SecurityBaselineChecker) · [FjordvikSecurityAudit](https://github.com/m-mehdi-sec/FjordvikSecurityAudit) · [SecurityIdentityAnalyzer](https://github.com/m-mehdi-sec/SecurityIdentityAnalyzer) · [SecurityAutomationToolkit](https://github.com/m-mehdi-sec/SecurityAutomationToolkit) · [SecurityLogAnalyzer](https://github.com/m-mehdi-sec/SecurityLogAnalyzer) · [SecOpsForge](https://github.com/m-mehdi-sec/SecOpsForge) · [LogVigil](https://github.com/m-mehdi-sec/LogVigil)
+[NordhamnSecurityAnalyzer](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer) · [HybridSecurityAutomation](https://github.com/m-mehdi-sec/HybridSecurityAutomation) · [SecurityBaselineChecker](https://github.com/m-mehdi-sec/SecurityBaselineChecker) · [FjordvikSecurityAudit](https://github.com/m-mehdi-sec/FjordvikSecurityAudit) · [SecurityIdentityAnalyzer](https://github.com/m-mehdi-sec/SecurityIdentityAnalyzer)
+
+[View all public repositories](https://github.com/m-mehdi-sec?tab=repositories&type=public)
 
 <!-- END GENERATED PROJECT LINKS -->
 

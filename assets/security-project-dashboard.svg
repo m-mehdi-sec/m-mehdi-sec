@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1573"
-     viewBox="0 0 680 1573" role="img" aria-labelledby="dashboard-title dashboard-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="961"
+     viewBox="0 0 680 961" role="img" aria-labelledby="dashboard-title dashboard-description">
   <title id="dashboard-title">Security Project Dashboard</title>
-  <desc id="dashboard-description">9 qualifying public code projects. 9 with published stable releases. Collected 2026-12-24 21:08 UTC.</desc>
+  <desc id="dashboard-description">9 qualifying public code projects. 9 with published stable releases. Showing 5 of 9 projects. Collected 2026-12-24 21:08 UTC.</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
@@ -26,40 +26,36 @@
       <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
     </pattern>
     <clipPath id="profile-texture-clip">
-      <rect x="1" y="1" width="678" height="1571" rx="18"/>
+      <rect x="1" y="1" width="678" height="959" rx="18"/>
     </clipPath>
     <radialGradient id="profile-signal-glow">
       <stop stop-color="#75EAFF" stop-opacity=".45"/>
       <stop offset="1" stop-color="#75EAFF" stop-opacity="0"/>
     </radialGradient>
     <mask id="profile-dashboard-clearance" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-          x="0" y="0" width="680" height="1573" style="mask-type: luminance">
-      <rect width="680" height="1573" fill="white"/>
+          x="0" y="0" width="680" height="961" style="mask-type: luminance">
+      <rect width="680" height="961" fill="white"/>
       <rect x="24" y="18" width="566" height="60" fill="black"/>
-      <rect x="24" y="88" width="632" height="1467" fill="black"/>
+      <rect x="24" y="88" width="632" height="855" fill="black"/>
     </mask>
   </defs>
-  <rect x="1" y="1" width="678" height="1571" rx="18" fill="url(#dashboard-background)"/>
-  <rect x="1" y="1" width="678" height="1571" rx="18" fill="url(#dashboard-halo)"/>
+  <rect x="1" y="1" width="678" height="959" rx="18" fill="url(#dashboard-background)"/>
+  <rect x="1" y="1" width="678" height="959" rx="18" fill="url(#dashboard-halo)"/>
   <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".66">
-    <rect width="680" height="1573" fill="url(#profile-grid)"/>
+    <rect width="680" height="961" fill="url(#profile-grid)"/>
     <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
       <path d="M-1 15L16 15L23 8L112 8"/>
       <path d="M681 12L643 12L635 20L609 20"/>
       <path d="M681 22L665 22L653 34L630 34"/>
       <path d="M-1 96L9 96L18 105L18 146"/>
       <path d="M681 96L671 96L662 105L662 146"/>
-      <path d="M-1 1560L18 1560L23 1565L132 1565"/>
-      <path d="M681 1560L662 1560L657 1565L548 1565"/>
+      <path d="M-1 948L18 948L23 953L132 953"/>
+      <path d="M681 948L662 948L657 953L548 953"/>
       <path d="M-1 176L9 176L18 185L18 285"/>
       <path d="M681 329L671 329L662 338L662 458"/>
       <path d="M-1 502L9 502L18 511L18 611"/>
       <path d="M681 655L671 655L662 664L662 764"/>
       <path d="M-1 808L9 808L18 817L18 917"/>
-      <path d="M681 961L671 961L662 970L662 1070"/>
-      <path d="M-1 1114L9 1114L18 1123L18 1223"/>
-      <path d="M681 1267L671 1267L662 1276L662 1376"/>
-      <path d="M-1 1420L9 1420L18 1429L18 1529"/>
     </g>
     <g fill="#61BEE0" fill-opacity=".53">
       <circle cx="112" cy="8" r="1.6"/>
@@ -67,17 +63,13 @@
       <circle cx="630" cy="34" r="1.6"/>
       <circle cx="18" cy="146" r="1.6"/>
       <circle cx="662" cy="146" r="1.6"/>
-      <circle cx="132" cy="1565" r="1.6"/>
-      <circle cx="548" cy="1565" r="1.6"/>
+      <circle cx="132" cy="953" r="1.6"/>
+      <circle cx="548" cy="953" r="1.6"/>
       <circle cx="18" cy="285" r="1.6"/>
       <circle cx="662" cy="458" r="1.6"/>
       <circle cx="18" cy="611" r="1.6"/>
       <circle cx="662" cy="764" r="1.6"/>
       <circle cx="18" cy="917" r="1.6"/>
-      <circle cx="662" cy="1070" r="1.6"/>
-      <circle cx="18" cy="1223" r="1.6"/>
-      <circle cx="662" cy="1376" r="1.6"/>
-      <circle cx="18" cy="1529" r="1.6"/>
     </g>
   </g>
   <!-- Circuit arrival: .15s merge, .45s hold, .80s fade, .20s dark reset. -->
@@ -184,7 +176,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 1560L18 1560L23 1565L132 1565" calcMode="linear"
+        <animateMotion path="M-1 948L18 948L23 953L132 953" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.8490566;1"
                        dur="10.6s" begin="-5s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -193,7 +185,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(132 1565)" opacity="0">
+      <g transform="translate(132 953)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.8490566;0.86320755;0.90566038;0.98113208;1"
                  dur="10.6s" begin="-5s" repeatCount="indefinite"/>
@@ -204,7 +196,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 1560L662 1560L657 1565L548 1565" calcMode="linear"
+        <animateMotion path="M681 948L662 948L657 953L548 953" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.8;1"
                        dur="8s" begin="-1.7s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -213,7 +205,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(548 1565)" opacity="0">
+      <g transform="translate(548 953)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.8;0.81875;0.875;0.975;1"
                  dur="8s" begin="-1.7s" repeatCount="indefinite"/>
@@ -322,91 +314,12 @@
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
     </g>
-    <g>
-      <g opacity="0">
-        <animateMotion path="M681 961L671 961L662 970L662 1070" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.80246914;1"
-                       dur="8.1s" begin="-3.1s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.12037037;0.80246914;0.82098765;1"
-                 dur="8.1s" begin="-3.1s" repeatCount="indefinite"/>
-        <circle r="3.2" fill="url(#profile-signal-glow)"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-      <g transform="translate(662 1070)" opacity="0">
-        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.80246914;0.82098765;0.87654321;0.97530864;1"
-                 dur="8.1s" begin="-3.1s" repeatCount="indefinite"/>
-        <circle r="3.4" fill="url(#profile-signal-glow)"/>
-        <circle r="1.6" fill="#75EAFF"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-    </g>
-    <g>
-      <g opacity="0">
-        <animateMotion path="M-1 1114L9 1114L18 1123L18 1223" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.83673469;1"
-                       dur="9.8s" begin="-1.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.1255102;0.83673469;0.85204082;1"
-                 dur="9.8s" begin="-1.4s" repeatCount="indefinite"/>
-        <circle r="3.2" fill="url(#profile-signal-glow)"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-      <g transform="translate(18 1223)" opacity="0">
-        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.83673469;0.85204082;0.89795918;0.97959184;1"
-                 dur="9.8s" begin="-1.4s" repeatCount="indefinite"/>
-        <circle r="3.4" fill="url(#profile-signal-glow)"/>
-        <circle r="1.6" fill="#75EAFF"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-    </g>
-    <g>
-      <g opacity="0">
-        <animateMotion path="M681 1267L671 1267L662 1276L662 1376" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.78378378;1"
-                       dur="7.4s" begin="-3.1s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.11756757;0.78378378;0.80405405;1"
-                 dur="7.4s" begin="-3.1s" repeatCount="indefinite"/>
-        <circle r="3.2" fill="url(#profile-signal-glow)"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-      <g transform="translate(662 1376)" opacity="0">
-        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.78378378;0.80405405;0.86486486;0.97297297;1"
-                 dur="7.4s" begin="-3.1s" repeatCount="indefinite"/>
-        <circle r="3.4" fill="url(#profile-signal-glow)"/>
-        <circle r="1.6" fill="#75EAFF"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-    </g>
-    <g>
-      <g opacity="0">
-        <animateMotion path="M-1 1420L9 1420L18 1429L18 1529" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.82795699;1"
-                       dur="9.3s" begin="-1.8s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.12419355;0.82795699;0.84408602;1"
-                 dur="9.3s" begin="-1.8s" repeatCount="indefinite"/>
-        <circle r="3.2" fill="url(#profile-signal-glow)"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-      <g transform="translate(18 1529)" opacity="0">
-        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.82795699;0.84408602;0.89247312;0.97849462;1"
-                 dur="9.3s" begin="-1.8s" repeatCount="indefinite"/>
-        <circle r="3.4" fill="url(#profile-signal-glow)"/>
-        <circle r="1.6" fill="#75EAFF"/>
-        <circle r="1.4" fill="#8DF9FF"/>
-      </g>
-    </g>
   </g>
-  <rect x="1" y="1" width="678" height="1571" rx="18" fill="none" stroke="url(#dashboard-edge)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="678" height="959" rx="18" fill="none" stroke="url(#dashboard-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">Security Project Dashboard</text>
   <text x="28" y="63" fill="#BBD5E5" font-size="10" font-weight="400">Collected 2026-12-24 21:08 UTC</text>
+  <text x="652" y="63" text-anchor="end" fill="#BBD5E5" font-size="10" font-weight="400">Showing 5 of 9 projects</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
   <rect x="28" y="86" width="306" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
@@ -480,57 +393,5 @@
     <text x="198" y="917" fill="#F5F9FF" font-size="11" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-03</tspan></text>
     <text x="464" y="899" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
     <text x="464" y="917" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-03</text>
-  </g>
-  <g>
-    <rect x="28" y="949" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="977" fill="#F5F9FF" font-size="16" font-weight="500">SecurityAutomationToolkit</text>
-    <text x="44" y="1002" fill="#BBD5E5" font-size="11.25" font-weight="400">Bash and PowerShell toolkit for authentication log analysis, security monitoring, and</text>
-    <text x="44" y="1022" fill="#BBD5E5" font-size="11.25" font-weight="400">automated reporting.</text>
-    <path d="M44 1035H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="1052" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="1070" fill="#F5F9FF" font-size="11" font-weight="400">PowerShell</text>
-    <text x="198" y="1052" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="1070" fill="#F5F9FF" font-size="11" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-01</tspan></text>
-    <text x="464" y="1052" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="1070" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-02</text>
-  </g>
-  <g>
-    <rect x="28" y="1102" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="1130" fill="#F5F9FF" font-size="16" font-weight="500">SecurityLogAnalyzer</text>
-    <text x="44" y="1155" fill="#BBD5E5" font-size="11.25" font-weight="400">PowerShell-based security log analyzer for authentication monitoring, event correlation,</text>
-    <text x="44" y="1175" fill="#BBD5E5" font-size="11.25" font-weight="400">threat detection, and structured reporting.</text>
-    <path d="M44 1188H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="1205" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="1223" fill="#F5F9FF" font-size="11" font-weight="400">PowerShell</text>
-    <text x="198" y="1205" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="1223" fill="#F5F9FF" font-size="11" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-02</tspan></text>
-    <text x="464" y="1205" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="1223" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-02</text>
-  </g>
-  <g>
-    <rect x="28" y="1255" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="1283" fill="#F5F9FF" font-size="16" font-weight="500">SecOpsForge</text>
-    <text x="44" y="1308" fill="#BBD5E5" font-size="11.25" font-weight="400">Microsoft security operations lab with Entra ID, Intune, Defender, Windows/Linux endpoint</text>
-    <text x="44" y="1328" fill="#BBD5E5" font-size="11.25" font-weight="400">security, PowerShell automation, and SOC reporting.</text>
-    <path d="M44 1341H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="1358" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="1376" fill="#F5F9FF" font-size="11" font-weight="400">PowerShell</text>
-    <text x="198" y="1358" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="1376" fill="#F5F9FF" font-size="11" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-10-30</tspan></text>
-    <text x="464" y="1358" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="1376" fill="#F5F9FF" font-size="11" font-weight="400">2026-11-05</text>
-  </g>
-  <g>
-    <rect x="28" y="1408" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="1436" fill="#F5F9FF" font-size="16" font-weight="500">LogVigil</text>
-    <text x="44" y="1461" fill="#BBD5E5" font-size="11.25" font-weight="400">Python-based SOC log analysis and threat detection tool with rule-based investigations, local</text>
-    <text x="44" y="1481" fill="#BBD5E5" font-size="11.25" font-weight="400">Ollama/Qwen AI assistance, and security-focused validation.</text>
-    <path d="M44 1494H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="1511" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="1529" fill="#F5F9FF" font-size="11" font-weight="400">Python</text>
-    <text x="198" y="1511" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="1529" fill="#F5F9FF" font-size="11" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-10-18</tspan></text>
-    <text x="464" y="1511" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="1529" fill="#F5F9FF" font-size="11" font-weight="400">2026-10-18</text>
   </g>
 </svg>

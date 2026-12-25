@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -14,7 +15,7 @@ from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as ET
 
 from scripts import collect_profile_stats as collector, render_profile_stats as renderer
-from scripts.profile_projects import primary_language, replace_project_links, validated_projects
+from scripts.profile_projects import displayed_projects, primary_language, replace_project_links, validated_projects
 
 
 NOW = datetime(2026, 12, 24, 12, 0, tzinfo=timezone.utc)
@@ -58,9 +59,10 @@ def snapshot(items):
 
 
 class ProjectCollectionTests(unittest.TestCase):
-    def collect_inventory(self, fail_release=False):
+    def collect_inventory(self, fail_release=False, extra_repositories=()):
         repositories = [repo(LOGIN), repo("archived", archived=True), repo("disabled", disabled=True),
-                        repo("fork", fork=True), repo("docs"), repo("old-project"), repo("future-project")]
+                        repo("fork", fork=True), repo("docs"), repo("old-project"), repo("future-project"),
+                        *extra_repositories]
         calls = []
 
         def request(path, *, token, **kwargs):
@@ -79,7 +81,7 @@ class ProjectCollectionTests(unittest.TestCase):
             if path.endswith("/languages"):
                 name = path.split("/")[-2]
                 return {"docs": {"Markdown": 200}, "old-project": {"Python": 30, "Shell": 5},
-                        "future-project": {"Shell": 40, "Markdown": 300}}[name]
+                        "future-project": {"Shell": 40, "Markdown": 300}}.get(name, {"Python": 10})
             if url.path.endswith("/releases"):
                 self.assertEqual(parse_qs(url.query), {"per_page": ["100"], "page": ["1"]})
                 if "future-project" in path:
@@ -111,6 +113,27 @@ class ProjectCollectionTests(unittest.TestCase):
         self.assertEqual(len([p for p in calls if "/commits?" in p]), 2)
         self.assertEqual([item["kind"] for item in result["development_activity"]["items"]], ["release"])
         self.assertFalse(any(f"/{name}/languages" in p for p in calls for name in (LOGIN, "archived", "disabled", "fork")))
+
+    def test_newly_discovered_project_enters_five_rows_without_limiting_collection(self):
+        extra = [repo("Zulu", pushed_at="2026-12-20T12:00:00Z"),
+                 repo("alpha", pushed_at="2026-12-20T12:00:00Z"),
+                 repo("older", pushed_at="2026-12-19T12:00:00Z"),
+                 repo("missing-date", pushed_at=None)]
+        before, _ = self.collect_inventory(extra_repositories=extra)
+        previous = displayed_projects(validated_projects(before))
+        self.assertEqual([p["name"] for p in previous], ["alpha", "future-project", "old-project", "Zulu", "older"])
+
+        data, calls = self.collect_inventory(extra_repositories=[*extra, repo("new-project", pushed_at="2026-12-23T12:00:00Z")])
+        projects = validated_projects(data)
+        self.assertEqual([p["name"] for p in projects],
+                         ["new-project", "alpha", "future-project", "old-project", "Zulu", "older", "missing-date"])
+        self.assertEqual(displayed_projects(projects)[0]["name"], "new-project")
+        self.assertEqual(len(displayed_projects(projects)), 5)
+        self.assertEqual(data["public_code_project_count"], 7)
+        self.assertEqual(data["language_bytes"], {"Python": 80, "Shell": 45})
+        self.assertEqual(len(renderer.publication_snapshot(data)["projects"]["items"]), 7)
+        self.assertEqual(len([p for p in calls if "/releases?" in p]), 7)
+        self.assertEqual(len([p for p in calls if "/commits?" in p]), 7)
 
     def test_listing_rejects_nonpublic_or_unowned_repository_metadata(self):
         for invalid in (repo("private", private=True, visibility="private"),
@@ -245,7 +268,7 @@ class DashboardRenderingTests(unittest.TestCase):
         self.assertIn(b"[new\\_project](https://github.com/m-mehdi-sec/new_project)", generated)
         for invalid in (b"missing", README + README, README.replace(b"BEGIN", b"END", 1)):
             with self.assertRaises(ValueError):
-                replace_project_links(invalid, projects)
+                replace_project_links(invalid, projects, login=LOGIN)
         with TemporaryDirectory() as temp:
             directory = Path(temp)
             source_readme = directory / "source.md"
@@ -267,6 +290,38 @@ class DashboardRenderingTests(unittest.TestCase):
             (directory / "profile-stats.json").write_text(json.dumps(data), encoding="utf-8")
             with self.assertRaises(ValueError):
                 renderer.validate_project_publication(directory, source_readme)
+
+    def test_compact_dashboard_and_links_agree_at_every_display_boundary(self):
+        items = [project(f"project-{i}", pushed=f"2026-12-{i + 15:02d}T12:00:00Z",
+                         stable={"tag": "v1", "published_at": "2026-12-21T12:00:00Z"})
+                 for i in range(7)]
+        heights = {}
+        for total in (0, 3, 5, 7):
+            with self.subTest(total=total):
+                data = snapshot(items[:total])
+                projects = validated_projects(data)
+                selected = displayed_projects(projects)
+                expected = [f"project-{i}" for i in reversed(range(total))][:5]
+                source, root = self.render(data)
+                rows = [g for g in root.findall(renderer.SVG + "g") if g.find(f"{renderer.SVG}rect[@width='624']") is not None]
+                self.assertEqual(len(rows), min(total, 5))
+                self.assertEqual([row.find(f"{renderer.SVG}text[@font-size='16']").text for row in rows], expected)
+                self.assertIn(f"Showing {min(total, 5)} of {total} projects", [n.text for n in root.iter(renderer.SVG + "text")])
+                metrics = [n.text for n in root.iter(renderer.SVG + "text") if n.get("font-size") == "24"]
+                self.assertEqual(metrics, [str(total), str(total)])
+                links = replace_project_links(README, projects, login=LOGIN)
+                self.assertIn(f"Showing {min(total, 5)} of {total} projects".encode(), links)
+                self.assertIn(f"[View all public repositories](https://github.com/{LOGIN}?tab=repositories&type=public)".encode(), links)
+                self.assertEqual(re.findall(rb"\]\(https://github\.com/m-mehdi-sec/(project-\d+)\)", links),
+                                 [name.encode() for name in expected])
+                self.assertEqual([p["name"] for p in selected], expected)
+                self.assertEqual(len(projects), total)
+                heights[total] = int(root.get("height"))
+                layer = root.find(f"{renderer.SVG}g[@id='profile-circuit-motion']")
+                self.assertEqual(len(layer), 7 + max(1, min(total, 5)))
+        self.assertGreater(heights[3], heights[0])
+        self.assertGreater(heights[5], heights[3])
+        self.assertEqual(heights[5], heights[7])
 
     def test_renderer_preserves_existing_dashboard_on_unavailable_and_legacy_snapshots(self):
         with TemporaryDirectory() as temp:
@@ -307,7 +362,7 @@ class DashboardRenderingTests(unittest.TestCase):
             dashboard = directory / renderer.DASHBOARD_CARD
             readme = directory / "README.md"
             renderer.write_cards({renderer.DASHBOARD_CARD: renderer.project_dashboard_card(old)}, directory,
-                                 readme=replace_project_links(README, validated_projects(old)))
+                                 readme=replace_project_links(README, validated_projects(old), login=LOGIN))
             previous = dashboard.read_bytes(), readme.read_bytes()
             replace = os.replace
 
@@ -319,7 +374,7 @@ class DashboardRenderingTests(unittest.TestCase):
             with patch.object(renderer.os, "replace", side_effect=fail_on_readme):
                 with self.assertRaises(OSError):
                     renderer.write_cards({renderer.DASHBOARD_CARD: renderer.project_dashboard_card(new)}, directory,
-                                         readme=replace_project_links(README, validated_projects(new)))
+                                         readme=replace_project_links(README, validated_projects(new), login=LOGIN))
             self.assertEqual((dashboard.read_bytes(), readme.read_bytes()), previous)
 
     def test_workflow_uses_validated_optional_artifacts(self):

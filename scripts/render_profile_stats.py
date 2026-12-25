@@ -18,12 +18,12 @@ from xml.sax.saxutils import escape
 if __package__:
     from .collect_profile_stats import (COLLECTION_DEADLINE_SECONDS, MAX_TRAFFIC_BUCKETS,
                                         traffic_freshness, write_snapshot)
-    from .profile_projects import REPOSITORY_NAME, replace_project_links, validated_projects
+    from .profile_projects import REPOSITORY_NAME, displayed_projects, replace_project_links, validated_projects
     from .profile_activity import replace_activity_links, validated_activity
 else:
     from collect_profile_stats import (COLLECTION_DEADLINE_SECONDS, MAX_TRAFFIC_BUCKETS,
                                        traffic_freshness, write_snapshot)
-    from profile_projects import REPOSITORY_NAME, replace_project_links, validated_projects
+    from profile_projects import REPOSITORY_NAME, displayed_projects, replace_project_links, validated_projects
     from profile_activity import replace_activity_links, validated_activity
 
 
@@ -1067,7 +1067,9 @@ def dashboard_circuit_texture(height, rows):
 
 def project_dashboard_card(snapshot):
     projects = validated_projects(snapshot)
+    selected = displayed_projects(projects or [])
     title = "Security Project Dashboard"
+    display_summary = ""
     if projects is None:
         total = released = "Unavailable"
         freshness = "Project data unavailable"
@@ -1077,11 +1079,14 @@ def project_dashboard_card(snapshot):
         released = f"{sum(p['latest_stable_release'] is not None for p in projects):,}"
         observed = utc_date(snapshot["projects"]["observed_at"], "Project observation")
         freshness = f"Collected {observed:%Y-%m-%d %H:%M} UTC"
-        description = f"{total} qualifying public code projects. {released} with published stable releases. {freshness}."
+        showing = f"Showing {len(selected):,} of {total} projects"
+        description = f"{total} qualifying public code projects. {released} with published stable releases. {showing}. {freshness}."
+        display_summary = (f'  <text x="652" y="63" text-anchor="end" fill="#BBD5E5" '
+                           f'font-size="{PROJECT_METADATA_SIZE}" font-weight="400">{showing}</text>\n')
     rows = []
     geometry = []
     y = 164
-    for project in projects or []:
+    for project in selected:
         row, row_height = dashboard_project_row(project, y)
         rows.append(row)
         geometry.append((y, row_height))
@@ -1131,7 +1136,7 @@ def project_dashboard_card(snapshot):
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">{title}</text>
   <text x="28" y="63" fill="#BBD5E5" font-size="{PROJECT_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>
-  <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
+{display_summary}  <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
 {chr(10).join(metrics)}
 {chr(10).join(rows)}
@@ -1335,7 +1340,7 @@ def validate_project_publication(cards_dir, readme_path, *, snapshot=None):
     validate_dashboard_svg(source)
     if source != project_dashboard_card(snapshot).encode("utf-8"):
         raise ValueError("Dashboard artifact does not match the collected inventory.")
-    expected_readme = replace_project_links(readme_path.read_bytes(), projects)
+    expected_readme = replace_project_links(readme_path.read_bytes(), projects, login=snapshot["github_login"])
     if events is not None:
         activity_source = activity.read_bytes()
         validate_activity_svg(activity_source)
@@ -1448,7 +1453,7 @@ def main():
         if projects is not None or args.initialize:
             cards[DASHBOARD_CARD] = project_dashboard_card(snapshot)
         if projects is not None and args.readme is not None:
-            readme = replace_project_links(args.readme.read_bytes(), projects)
+            readme = replace_project_links(args.readme.read_bytes(), projects, login=snapshot["github_login"])
         if events is not None or args.initialize:
             cards[ACTIVITY_CARD] = development_activity_card(snapshot)
         if events is not None and readme is not None:

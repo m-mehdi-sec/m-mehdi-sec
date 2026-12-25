@@ -132,6 +132,41 @@ class ActivityCollectionTests(unittest.TestCase):
 
 
 class ActivityRenderingTests(unittest.TestCase):
+    def test_publication_keeps_activity_from_repository_outside_five_project_dashboard(self):
+        excluded = "outside-dashboard"
+        data = snapshot([project(f"visible-{i}", pushed="2026-12-22T12:00:00Z") for i in range(5)]
+                        + [project(excluded, pushed="2026-12-20T12:00:00Z")])
+        data["development_activity"] = {"schema_version": 1, "status": "complete",
+                                        "observed_at": "2026-12-24T12:00:05Z",
+                                        "items": [commit_event(excluded, 1, timestamp="2026-12-19T12:00:00Z")]}
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "source.json"
+            source.write_text(json.dumps(data), encoding="utf-8")
+            readme = root / "source.md"
+            readme.write_bytes(README)
+            out = root / "publication"
+            run = subprocess.run([sys.executable, "-B", str(renderer.ROOT / "scripts/render_profile_stats.py"),
+                                  "--input", str(source), "--output-dir", str(out), "--readme", str(readme),
+                                  "--publication"], capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            renderer.validate_publication(out, readme)
+            published = renderer.read_snapshot(out / "profile-stats.json")
+            self.assertEqual(published["public_code_project_count"], 6)
+            self.assertEqual(len(published["projects"]["items"]), 6)
+            self.assertEqual(published["language_bytes"], {"Python": 600})
+            self.assertNotIn(excluded.encode(), (out / renderer.DASHBOARD_CARD).read_bytes())
+            self.assertIn(excluded.encode(), (out / renderer.ACTIVITY_CARD).read_bytes())
+            candidate = out / "README.md"
+            content = candidate.read_bytes()
+            project_block, activity_block = content.split(b"<!-- END GENERATED PROJECT LINKS -->")
+            self.assertNotIn(excluded.encode(), project_block)
+            self.assertIn(commit_url(LOGIN, excluded, sha_for(1)).encode(), activity_block)
+            forged_link = f"[{excluded}](https://github.com/{LOGIN}/{excluded}) ".encode()
+            candidate.write_bytes(content.replace(b"[View all public repositories]", forged_link + b"[View all public repositories]"))
+            with self.assertRaises(ValueError):
+                renderer.validate_publication(out, readme)
+
     def test_snapshot_rejects_malformed_unattributed_and_duplicate_events(self):
         data = activity_snapshot([commit_event("new-project", 1), release_event("new-project", 1)])
         self.assertEqual(len(validated_activity(data)), 2)
@@ -226,7 +261,7 @@ class ActivityRenderingTests(unittest.TestCase):
             prior = card.read_bytes()
             candidate = out / "README.md"
             links = candidate.read_bytes()
-            expected = replace_activity_links(replace_project_links(README, validated_projects(data)), validated_activity(data))
+            expected = replace_activity_links(replace_project_links(README, validated_projects(data), login=LOGIN), validated_activity(data))
             self.assertEqual(links, expected)
             self.assertIn(commit_url(LOGIN, "new-project", sha_for(1)).encode(), links)
             self.assertTrue(links.endswith(b"<!-- END GENERATED ACTIVITY LINKS -->\r\nOutside after\n"))

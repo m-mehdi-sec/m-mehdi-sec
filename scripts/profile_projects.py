@@ -8,6 +8,7 @@ import re
 REPOSITORY_NAME = re.compile(r"[A-Za-z0-9._-]{1,100}")
 LINKS_START = b"<!-- BEGIN GENERATED PROJECT LINKS -->"
 LINKS_END = b"<!-- END GENERATED PROJECT LINKS -->"
+PROJECT_DISPLAY_LIMIT = 5
 
 
 def project_timestamp(value):
@@ -103,16 +104,25 @@ def validated_projects(snapshot):
     return sorted(ordered, key=lambda item: item.get("pushed_at") or "", reverse=True)
 
 
-def replace_project_links(readme, projects):
-    """Replace only the uniquely delimited block, preserving outside bytes."""
-    if projects:
+def displayed_projects(projects):
+    """Select recent rows from the complete, push-ordered validated inventory."""
+    return projects[:PROJECT_DISPLAY_LIMIT]
+
+
+def replace_project_links(readme, projects, *, login="m-mehdi-sec"):
+    """Replace only the generated block with links matching the dashboard rows."""
+    selected = displayed_projects(projects)
+    heading = f"**Repository links** · Showing {len(selected):,} of {len(projects):,} projects"
+    if selected:
         links = []
-        for project in projects:
+        for project in selected:
             label = project["name"].replace("_", "\\_")
             links.append(f"[{label}]({project['url']})")
-        content = "**Repository links**\n\n" + " · ".join(links)
+        content = " · ".join(links)
     else:
         content = "No qualifying public code projects were found."
+    content = (f"{heading}\n\n{content}\n\n"
+               f"[View all public repositories](https://github.com/{login}?tab=repositories&type=public)")
     return replace_generated_block(readme, LINKS_START, LINKS_END, content)
 
 
