@@ -195,23 +195,23 @@ class DashboardRenderingTests(unittest.TestCase):
             top, bottom = int(rect.get("y")), int(rect.get("y")) + int(rect.get("height"))
             for label in row.findall(renderer.SVG + "text"):
                 self.assertTrue(top < int(label.get("y")) < bottom)
-                width = sum(renderer.project_character_width(c) for c in label.text) * int(label.get("font-size"))
+                width = sum(renderer.project_character_width(c) for c in label.text) * float(label.get("font-size"))
                 for span in label.findall(renderer.SVG + "tspan"):
-                    width += int(span.get("dx")) + sum(renderer.project_character_width(c) for c in span.text) * int(span.get("font-size"))
+                    width += int(span.get("dx")) + sum(renderer.project_character_width(c) for c in span.text) * float(span.get("font-size"))
                     self.assertEqual(span.get("font-weight"), "400")
                 self.assertLessEqual(int(label.get("x")) + width, 652)
         first_row_text = rows[0].findall(renderer.SVG + "text")
-        self.assertEqual("".join(t.text for t in first_row_text if t.get("font-size") == "18" and t.get("font-weight") == "500"), long_name)
-        description_lines = [t for t in first_row_text if t.get("font-size") == "13" and t.get("fill") == "#BBD5E5"]
+        self.assertEqual("".join(t.text for t in first_row_text if t.get("font-size") == "16" and t.get("font-weight") == "500"), long_name)
+        description_lines = [t for t in first_row_text if t.get("font-size") == "11.25" and t.get("fill") == "#BBD5E5"]
         self.assertEqual(" ".join(t.text for t in description_lines),
                          " ".join(validated_projects(data)[0]["description"].split()))
         self.assertTrue(all(int(b.get("y")) - int(a.get("y")) == 20 for a, b in zip(description_lines, description_lines[1:])))
         self.assertEqual(root.find(f"{renderer.SVG}text[@font-size='22']").get("font-weight"), "500")
-        self.assertTrue(root.findall(f".//{renderer.SVG}tspan[@font-size='11'][@font-weight='400']"))
+        self.assertTrue(root.findall(f".//{renderer.SVG}tspan[@font-size='10'][@font-weight='400']"))
         for row in rows:
             self.assertIsNotNone(row.find(f"{renderer.SVG}path[@stroke='#2D4B5D']"))
             for label in row.findall(renderer.SVG + "text"):
-                expected = "500" if label.get("font-size") == "18" else "400"
+                expected = "500" if label.get("font-size") == "16" else "400"
                 self.assertEqual(label.get("font-weight"), expected)
         self.assertTrue(all(t.get("font-weight") in {"400", "500"} for t in root.iter(renderer.SVG + "text")))
         self.assertNotIn("Primary language", source)

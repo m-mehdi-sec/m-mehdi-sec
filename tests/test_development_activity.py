@@ -165,6 +165,25 @@ class ActivityRenderingTests(unittest.TestCase):
         self.assertIn(f"Author {LOGIN} · SHA {sha_for(1)[:12]}", text)
         self.assertIn("Committer 2026-12-23 12:00:00 UTC", text)
         self.assertIn("Published 2026-12-21 12:00:00 UTC", text)
+        self.assertEqual(root.find(f"{renderer.SVG}text[@font-size='22']").get("font-weight"), "500")
+        rows = [g for g in root.findall(renderer.SVG + "g") if g.find(f"{renderer.SVG}rect[@width='624']") is not None]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            rect = row.find(renderer.SVG + "rect")
+            top = int(rect.get("y"))
+            bottom = top + int(rect.get("height"))
+            for label in row.findall(renderer.SVG + "text"):
+                size = float(label.get("font-size"))
+                width = sum(renderer.project_character_width(c) for c in label.text) * size
+                x = int(label.get("x"))
+                self.assertTrue(top + size <= int(label.get("y")) < bottom)
+                if label.get("text-anchor") == "end":
+                    self.assertGreaterEqual(x - width, 44)
+                else:
+                    self.assertLessEqual(x + width, 636)
+            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='16'][@font-weight='500']"))
+            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='11.25'][@font-weight='400']"))
+            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='10'][@font-weight='400']"))
         self.assertNotIn("<script>", source)
         self.assertIn("&lt;script&gt;", source)
         self.assertIn("prefers-reduced-motion: reduce", source)

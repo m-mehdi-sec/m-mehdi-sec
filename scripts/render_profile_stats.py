@@ -40,6 +40,12 @@ DASHBOARD_CARD = "security-project-dashboard.svg"
 DASHBOARD_WIDTH = 680
 ACTIVITY_CARD = "live-development-activity.svg"
 ACTIVITY_WIDTH = 680
+# GitHub's wide desktop profile has an approximately 846 CSS-pixel README
+# column and 14px f5 body text. 11.25 SVG units match that text at 846/680 scale.
+PROJECT_DESCRIPTION_SIZE = 11.25
+PROJECT_NAME_SIZE = 16
+PROJECT_VALUE_SIZE = 11
+PROJECT_METADATA_SIZE = 10
 TRAFFIC_METRICS = (
     ("views", "Views", "#8CE9F9"),
     ("summed_repository_unique_visitors", "Summed unique visitors", "#BBD5E5"),
@@ -983,6 +989,8 @@ def project_text(lines, x, y, size, color, weight, *, step):
 
 
 def dashboard_project_row(project, y):
+    # Keep the approved wrapping estimates and baseline spacing so smaller
+    # typography preserves row geometry, columns and circuit routes.
     name = wrap_project_text(project["name"], 592, 18)
     description = wrap_project_text(project.get("description") or "Description unavailable", 592, 13)
     release = project["latest_stable_release"]
@@ -996,13 +1004,13 @@ def dashboard_project_row(project, y):
         (198, 252, "Latest release", release["tag"] if release else "No stable release"),
         (464, 172, "Last push", project["pushed_at"][:10] if project.get("pushed_at") else "Unavailable"),
     )
-    content = [project_text(name, 44, name_y, 18, "#F5F9FF", 500, step=24),
-               project_text(description, 44, description_y, 13, "#BBD5E5", 400, step=20),
+    content = [project_text(name, 44, name_y, PROJECT_NAME_SIZE, "#F5F9FF", 500, step=24),
+               project_text(description, 44, description_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=20),
                f'    <path d="M44 {separator_y}H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>']
     bottom = values_y
     for x, width, label, value in columns:
         wrapped = wrap_project_text(value, width, 13)
-        content.append(project_text([label], x, labels_y, 11, "#8CE9F9", 400, step=18))
+        content.append(project_text([label], x, labels_y, PROJECT_METADATA_SIZE, "#8CE9F9", 400, step=18))
         last_line = values_y + (len(wrapped) - 1) * 19
         published = "Published " + release["published_at"][:10] if label == "Latest release" and release else None
         # Keep the publication timestamp alongside a short release tag when it fits.
@@ -1011,14 +1019,14 @@ def dashboard_project_row(project, y):
             sum(project_character_width(ch) for ch in value) * 13 + 8
             + sum(project_character_width(ch) for ch in " " + published) * 11 <= width
         ):
-            content.append(f'    <text x="{x}" y="{values_y}" fill="#F5F9FF" font-size="13" font-weight="400">'
-                           f'{escape(value)}<tspan dx="8" fill="#BBD5E5" font-size="11" font-weight="400">'
+            content.append(f'    <text x="{x}" y="{values_y}" fill="#F5F9FF" font-size="{PROJECT_VALUE_SIZE}" font-weight="400">'
+                           f'{escape(value)}<tspan dx="8" fill="#BBD5E5" font-size="{PROJECT_METADATA_SIZE}" font-weight="400">'
                            f' {escape(published)}</tspan></text>')
         else:
-            content.append(project_text(wrapped, x, values_y, 13, "#F5F9FF", 400, step=19))
+            content.append(project_text(wrapped, x, values_y, PROJECT_VALUE_SIZE, "#F5F9FF", 400, step=19))
             if published:
                 lines = wrap_project_text(published, width, 11)
-                content.append(project_text(lines, x, last_line + 17, 11, "#BBD5E5", 400, step=17))
+                content.append(project_text(lines, x, last_line + 17, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=17))
                 last_line += 17 + (len(lines) - 1) * 17
         bottom = max(bottom, last_line)
     height = bottom - y + 18
@@ -1081,7 +1089,7 @@ def project_dashboard_card(snapshot):
     if not rows:
         message = "Waiting for a verified project inventory." if projects is None else "No qualifying public code projects."
         rows.append(f'''  <rect x="28" y="{y}" width="624" height="76" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="340" y="{y + 43}" text-anchor="middle" font-size="13" font-weight="400" fill="#BBD5E5">{message}</text>''')
+  <text x="340" y="{y + 43}" text-anchor="middle" font-size="{PROJECT_DESCRIPTION_SIZE}" font-weight="400" fill="#BBD5E5">{message}</text>''')
         geometry.append((y, 76))
         y += 88
     height = y + 12
@@ -1089,7 +1097,7 @@ def project_dashboard_card(snapshot):
     metrics = []
     for x, label, value in ((28, "Qualifying code projects", total), (346, "Projects with stable releases", released)):
         metrics.append(f'''  <rect x="{x}" y="86" width="306" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="{x + 16}" y="107" fill="#BBD5E5" font-size="13" font-weight="400">{label}</text>
+  <text x="{x + 16}" y="107" fill="#BBD5E5" font-size="{PROJECT_VALUE_SIZE}" font-weight="400">{label}</text>
   <text x="{x + 16}" y="134" fill="#F5F9FF" font-size="24" font-weight="500">{value}</text>''')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{DASHBOARD_WIDTH}" height="{height}"
      viewBox="0 0 {DASHBOARD_WIDTH} {height}" role="img" aria-labelledby="dashboard-title dashboard-description">
@@ -1122,7 +1130,7 @@ def project_dashboard_card(snapshot):
   <rect x="1" y="1" width="678" height="{height - 2}" rx="18" fill="none" stroke="url(#dashboard-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">{title}</text>
-  <text x="28" y="63" fill="#BBD5E5" font-size="11" font-weight="400">{escape(freshness)}</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="{PROJECT_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
 {chr(10).join(metrics)}
@@ -1133,6 +1141,7 @@ def project_dashboard_card(snapshot):
 
 def activity_row(event, y):
     is_commit = event["kind"] == "commit"
+    # As in the project dashboard, retain the approved wrap and row geometry.
     name = wrap_project_text(event["repository"], 592, 18)
     message = (event["message"] if event["message"].strip() else "Empty commit message") if is_commit else f"Stable release {event['tag']}"
     lines = wrap_project_text(message, 592, 13)
@@ -1141,16 +1150,16 @@ def activity_row(event, y):
     name_y = y + 44
     message_y = name_y + (len(name) - 1) * 24 + 24
     content = [
-        project_text(["Commit" if is_commit else "Release"], 44, y + 20, 12, "#8CE9F9", 500, step=18),
-        f'    <text x="636" y="{y + 20}" text-anchor="end" font-size="11" font-weight="400"'
+        project_text(["Commit" if is_commit else "Release"], 44, y + 20, PROJECT_VALUE_SIZE, "#8CE9F9", 500, step=18),
+        f'    <text x="636" y="{y + 20}" text-anchor="end" font-size="{PROJECT_METADATA_SIZE}" font-weight="400"'
         f' fill="#BBD5E5">{timestamp_label} {timestamp:%Y-%m-%d %H:%M:%S} UTC</text>',
-        project_text(name, 44, name_y, 18, "#F5F9FF", 500, step=24),
-        project_text(lines, 44, message_y, 13, "#BBD5E5", 400, step=20),
+        project_text(name, 44, name_y, PROJECT_NAME_SIZE, "#F5F9FF", 500, step=24),
+        project_text(lines, 44, message_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=20),
     ]
     bottom = message_y + (len(lines) - 1) * 20
     if is_commit:
         content.append(project_text([f"Author {event['author_login']} · SHA {event['sha'][:12]}"],
-                                    44, bottom + 21, 11, "#BBD5E5", 400, step=16))
+                                    44, bottom + 21, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=16))
         bottom += 21
     height = bottom - y + 18
     return f'''  <g>
@@ -1205,7 +1214,7 @@ def development_activity_card(snapshot):
         message = ("Waiting for a complete development activity observation." if events is None
                    else "No qualifying activity observed in the scanned history.")
         rows.append(f'''  <rect x="28" y="{y}" width="624" height="76" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="340" y="{y + 43}" text-anchor="middle" font-size="13" font-weight="400" fill="#BBD5E5">{message}</text>''')
+  <text x="340" y="{y + 43}" text-anchor="middle" font-size="{PROJECT_DESCRIPTION_SIZE}" font-weight="400" fill="#BBD5E5">{message}</text>''')
         geometry.append((y, 76))
         y += 88
     height = y + 12
@@ -1241,7 +1250,7 @@ def development_activity_card(snapshot):
   <rect x="1" y="1" width="678" height="{height - 2}" rx="18" fill="none" stroke="url(#activity-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">{title}</text>
-  <text x="28" y="63" fill="#BBD5E5" font-size="11" font-weight="400">{escape(freshness)}</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="{PROJECT_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
 {chr(10).join(rows)}
