@@ -174,7 +174,7 @@ Local AI integration for security log analysis and AI-assisted security workflow
 
 **Activity links**
 
-[Commit · NordhamnSecurityAnalyzer · 4be64a749e02](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/commit/4be64a749e02851e23daa6a05299fa09ace1f2cd) · [Release · NordhamnSecurityAnalyzer · v1.0.0](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/releases/tag/v1.0.0) · [Commit · NordhamnSecurityAnalyzer · b3c89a1baeae](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/commit/b3c89a1baeae05770a87c0a22dad5d89df032a07) · [Release · HybridSecurityAutomation · v1.2.0](https://github.com/m-mehdi-sec/HybridSecurityAutomation/releases/tag/v1.2.0)
+[Release · NordhamnSecurityAnalyzer · v1.1.0](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/releases/tag/v1.1.0) · [Commit · NordhamnSecurityAnalyzer · 34455d85aff3](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/commit/34455d85aff33c06be072d3175c3bf4b5a26f0c5) · [Commit · NordhamnSecurityAnalyzer · 4be64a749e02](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/commit/4be64a749e02851e23daa6a05299fa09ace1f2cd) · [Release · NordhamnSecurityAnalyzer · v1.0.0](https://github.com/m-mehdi-sec/NordhamnSecurityAnalyzer/releases/tag/v1.0.0)
 
 <!-- END GENERATED ACTIVITY LINKS -->
 
