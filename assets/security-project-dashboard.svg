@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="961"
-     viewBox="0 0 680 961" role="img" aria-labelledby="dashboard-title dashboard-description">
-  <title id="dashboard-title">Security Project Dashboard</title>
-  <desc id="dashboard-description">9 qualifying public code projects. 9 with published stable releases. Showing 5 of 9 projects. Collected 2026-12-30 02:07 UTC.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="681"
+     viewBox="0 0 680 681" role="img" aria-labelledby="unified-title unified-description">
+  <title id="unified-title">Security Projects &amp; Engineering</title>
+  <desc id="unified-description">Collected 2026-12-30 09:46 UTC · Complete. Radial geometry is decorative. Verified security code projects: 9 (Source review). Projects with automated test suites: 5 (Source review). Projects with verified CI: 2 (GitHub Actions · 7 unknown; 7 unverified). Projects with live integrations: 3 (Documentation). 5 of 9 · 2026-12-30 09:46 UTC. NordhamnSecurityAnalyzer, Python, v1.1.0. HybridSecurityAutomation, Python, v1.2.0. SecurityBaselineChecker, Python, v1.1.0. FjordvikSecurityAudit, Shell, v1.0.0. SecurityIdentityAnalyzer, PowerShell, v1.1.0. LogVigil, Python Tests, Workflow active, Success, 2026-10-18. SecOpsForge, PowerShell CI, Workflow active, Success, 2026-11-05</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
   </style>
   <defs>
-    <linearGradient id="dashboard-background" x2="1" y2="1">
+    <linearGradient id="unified-background" x2="1" y2="1">
       <stop stop-color="#122D42"/>
       <stop offset=".46" stop-color="#0B1C2C"/>
       <stop offset="1" stop-color="#080F1D"/>
     </linearGradient>
-    <linearGradient id="dashboard-edge" x2="1" y2="1">
+    <linearGradient id="unified-edge" x2="1" y2="1">
       <stop stop-color="#6198B1"/>
       <stop offset=".5" stop-color="#28485B"/>
       <stop offset="1" stop-color="#365E72"/>
     </linearGradient>
-    <radialGradient id="dashboard-halo" cx=".23" cy=".4" r=".7">
+    <radialGradient id="unified-halo" cx=".23" cy=".4" r=".7">
       <stop stop-color="#43BBD7" stop-opacity=".16"/>
       <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
     </radialGradient>
@@ -26,36 +26,43 @@
       <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
     </pattern>
     <clipPath id="profile-texture-clip">
-      <rect x="1" y="1" width="678" height="959" rx="18"/>
+      <rect x="1" y="1" width="678" height="679" rx="18"/>
     </clipPath>
     <radialGradient id="profile-signal-glow">
       <stop stop-color="#75EAFF" stop-opacity=".45"/>
       <stop offset="1" stop-color="#75EAFF" stop-opacity="0"/>
     </radialGradient>
     <mask id="profile-dashboard-clearance" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-          x="0" y="0" width="680" height="961" style="mask-type: luminance">
-      <rect width="680" height="961" fill="white"/>
+          x="0" y="0" width="680" height="681" style="mask-type: luminance">
+      <rect width="680" height="681" fill="white"/>
       <rect x="24" y="18" width="566" height="60" fill="black"/>
-      <rect x="24" y="88" width="632" height="855" fill="black"/>
+      <rect x="24" y="88" width="632" height="575" fill="black"/>
     </mask>
+    <radialGradient id="unified-ring-halo" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#43BBD7" stop-opacity=".08"/>
+      <stop offset=".82" stop-color="#43BBD7" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#43BBD7" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="1" y="1" width="678" height="959" rx="18" fill="url(#dashboard-background)"/>
-  <rect x="1" y="1" width="678" height="959" rx="18" fill="url(#dashboard-halo)"/>
+  <rect x="1" y="1" width="678" height="679" rx="18" fill="url(#unified-background)"/>
+  <rect x="1" y="1" width="678" height="679" rx="18" fill="url(#unified-halo)"/>
   <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".66">
-    <rect width="680" height="961" fill="url(#profile-grid)"/>
+    <rect width="680" height="681" fill="url(#profile-grid)"/>
     <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
       <path d="M-1 15L16 15L23 8L112 8"/>
       <path d="M681 12L643 12L635 20L609 20"/>
       <path d="M681 22L665 22L653 34L630 34"/>
       <path d="M-1 96L9 96L18 105L18 146"/>
       <path d="M681 96L671 96L662 105L662 146"/>
-      <path d="M-1 948L18 948L23 953L132 953"/>
-      <path d="M681 948L662 948L657 953L548 953"/>
-      <path d="M-1 176L9 176L18 185L18 285"/>
-      <path d="M681 329L671 329L662 338L662 458"/>
-      <path d="M-1 502L9 502L18 511L18 611"/>
-      <path d="M681 655L671 655L662 664L662 764"/>
-      <path d="M-1 808L9 808L18 817L18 917"/>
+      <path d="M-1 668L18 668L23 673L132 673"/>
+      <path d="M681 668L662 668L657 673L548 673"/>
+      <path d="M-1 180L9 180L18 189L18 220"/>
+      <path d="M681 298L671 298L662 307L662 318"/>
+      <path d="M-1 348L9 348L18 357L18 368"/>
+      <path d="M681 398L671 398L662 407L662 418"/>
+      <path d="M-1 448L9 448L18 457L18 468"/>
+      <path d="M681 498L671 498L662 507L662 518"/>
+      <path d="M-1 585L9 585L18 594L18 639"/>
     </g>
     <g fill="#61BEE0" fill-opacity=".53">
       <circle cx="112" cy="8" r="1.6"/>
@@ -63,13 +70,15 @@
       <circle cx="630" cy="34" r="1.6"/>
       <circle cx="18" cy="146" r="1.6"/>
       <circle cx="662" cy="146" r="1.6"/>
-      <circle cx="132" cy="953" r="1.6"/>
-      <circle cx="548" cy="953" r="1.6"/>
-      <circle cx="18" cy="285" r="1.6"/>
-      <circle cx="662" cy="458" r="1.6"/>
-      <circle cx="18" cy="611" r="1.6"/>
-      <circle cx="662" cy="764" r="1.6"/>
-      <circle cx="18" cy="917" r="1.6"/>
+      <circle cx="132" cy="673" r="1.6"/>
+      <circle cx="548" cy="673" r="1.6"/>
+      <circle cx="18" cy="220" r="1.6"/>
+      <circle cx="662" cy="318" r="1.6"/>
+      <circle cx="18" cy="368" r="1.6"/>
+      <circle cx="662" cy="418" r="1.6"/>
+      <circle cx="18" cy="468" r="1.6"/>
+      <circle cx="662" cy="518" r="1.6"/>
+      <circle cx="18" cy="639" r="1.6"/>
     </g>
   </g>
   <!-- Circuit arrival: .15s merge, .45s hold, .80s fade, .20s dark reset. -->
@@ -176,7 +185,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 948L18 948L23 953L132 953" calcMode="linear"
+        <animateMotion path="M-1 668L18 668L23 673L132 673" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.8490566;1"
                        dur="10.6s" begin="-5s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -185,7 +194,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(132 953)" opacity="0">
+      <g transform="translate(132 673)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.8490566;0.86320755;0.90566038;0.98113208;1"
                  dur="10.6s" begin="-5s" repeatCount="indefinite"/>
@@ -196,7 +205,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 948L662 948L657 953L548 953" calcMode="linear"
+        <animateMotion path="M681 668L662 668L657 673L548 673" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.8;1"
                        dur="8s" begin="-1.7s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -205,7 +214,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(548 953)" opacity="0">
+      <g transform="translate(548 673)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.8;0.81875;0.875;0.975;1"
                  dur="8s" begin="-1.7s" repeatCount="indefinite"/>
@@ -216,19 +225,19 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 176L9 176L18 185L18 285" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.82795699;1"
-                       dur="9.3s" begin="-4.9s" repeatCount="indefinite"/>
+        <animateMotion path="M-1 180L9 180L18 189L18 220" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.72881356;1"
+                       dur="5.9s" begin="-2.7s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.12419355;0.82795699;0.84408602;1"
-                 dur="9.3s" begin="-4.9s" repeatCount="indefinite"/>
+                 keyTimes="0;0.10932203;0.72881356;0.75423729;1"
+                 dur="5.9s" begin="-2.7s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(18 285)" opacity="0">
+      <g transform="translate(18 220)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.82795699;0.84408602;0.89247312;0.97849462;1"
-                 dur="9.3s" begin="-4.9s" repeatCount="indefinite"/>
+                 keyTimes="0;0.72881356;0.75423729;0.83050847;0.96610169;1"
+                 dur="5.9s" begin="-2.7s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
@@ -236,19 +245,19 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 329L671 329L662 338L662 458" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.81609195;1"
-                       dur="8.7s" begin="-2.3s" repeatCount="indefinite"/>
+        <animateMotion path="M681 298L671 298L662 307L662 318" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.74603175;1"
+                       dur="6.3s" begin="-1.6s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.12241379;0.81609195;0.83333333;1"
-                 dur="8.7s" begin="-2.3s" repeatCount="indefinite"/>
+                 keyTimes="0;0.11190476;0.74603175;0.76984127;1"
+                 dur="6.3s" begin="-1.6s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(662 458)" opacity="0">
+      <g transform="translate(662 318)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.81609195;0.83333333;0.88505747;0.97701149;1"
-                 dur="8.7s" begin="-2.3s" repeatCount="indefinite"/>
+                 keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
+                 dur="6.3s" begin="-1.6s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
@@ -256,19 +265,19 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 502L9 502L18 511L18 611" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.80952381;1"
-                       dur="8.4s" begin="-4.8s" repeatCount="indefinite"/>
+        <animateMotion path="M-1 348L9 348L18 357L18 368" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.12142857;0.80952381;0.82738095;1"
-                 dur="8.4s" begin="-4.8s" repeatCount="indefinite"/>
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(18 611)" opacity="0">
+      <g transform="translate(18 368)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.80952381;0.82738095;0.88095238;0.97619048;1"
-                 dur="8.4s" begin="-4.8s" repeatCount="indefinite"/>
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
@@ -276,19 +285,19 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 655L671 655L662 664L662 764" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.77777778;1"
-                       dur="7.2s" begin="-2.2s" repeatCount="indefinite"/>
+        <animateMotion path="M681 398L671 398L662 407L662 418" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.72881356;1"
+                       dur="5.9s" begin="-1.7s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.11666667;0.77777778;0.79861111;1"
-                 dur="7.2s" begin="-2.2s" repeatCount="indefinite"/>
+                 keyTimes="0;0.10932203;0.72881356;0.75423729;1"
+                 dur="5.9s" begin="-1.7s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(662 764)" opacity="0">
+      <g transform="translate(662 418)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.77777778;0.79861111;0.86111111;0.97222222;1"
-                 dur="7.2s" begin="-2.2s" repeatCount="indefinite"/>
+                 keyTimes="0;0.72881356;0.75423729;0.83050847;0.96610169;1"
+                 dur="5.9s" begin="-1.7s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
@@ -296,102 +305,245 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 808L9 808L18 817L18 917" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.81818182;1"
-                       dur="8.8s" begin="-5.5s" repeatCount="indefinite"/>
+        <animateMotion path="M-1 448L9 448L18 457L18 468" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.74603175;1"
+                       dur="6.3s" begin="-3.6s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.12272727;0.81818182;0.83522727;1"
-                 dur="8.8s" begin="-5.5s" repeatCount="indefinite"/>
+                 keyTimes="0;0.11190476;0.74603175;0.76984127;1"
+                 dur="6.3s" begin="-3.6s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(18 917)" opacity="0">
+      <g transform="translate(18 468)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.81818182;0.83522727;0.88636364;0.97727273;1"
-                 dur="8.8s" begin="-5.5s" repeatCount="indefinite"/>
+                 keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
+                 dur="6.3s" begin="-3.6s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M681 498L671 498L662 507L662 518" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-1.9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-1.9s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(662 518)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-1.9s" repeatCount="indefinite"/>
+        <circle r="3.4" fill="url(#profile-signal-glow)"/>
+        <circle r="1.6" fill="#75EAFF"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+    </g>
+    <g>
+      <g opacity="0">
+        <animateMotion path="M-1 585L9 585L18 594L18 639" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.73770492;1"
+                       dur="6.1s" begin="-0.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0;0"
+                 keyTimes="0;0.11065574;0.73770492;0.76229508;1"
+                 dur="6.1s" begin="-0.8s" repeatCount="indefinite"/>
+        <circle r="3.2" fill="url(#profile-signal-glow)"/>
+        <circle r="1.4" fill="#8DF9FF"/>
+      </g>
+      <g transform="translate(18 639)" opacity="0">
+        <animate attributeName="opacity" values="0;0;.85;.85;0;0"
+                 keyTimes="0;0.73770492;0.76229508;0.83606557;0.96721311;1"
+                 dur="6.1s" begin="-0.8s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
     </g>
   </g>
-  <rect x="1" y="1" width="678" height="959" rx="18" fill="none" stroke="url(#dashboard-edge)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="678" height="679" rx="18" fill="none" stroke="url(#unified-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
-  <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">Security Project Dashboard</text>
-  <text x="28" y="63" fill="#BBD5E5" font-size="10" font-weight="400">Collected 2026-12-30 02:07 UTC</text>
-  <text x="652" y="63" text-anchor="end" fill="#BBD5E5" font-size="10" font-weight="400">Showing 5 of 9 projects</text>
+  <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">Security Projects &amp; Engineering</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="12" font-weight="400"></text>
+  <text x="652" y="63" text-anchor="end" fill="#BBD5E5" font-size="12" font-weight="400">Collected 2026-12-30 09:46 UTC · Complete</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
-  <rect x="28" y="86" width="306" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="44" y="107" fill="#BBD5E5" font-size="11" font-weight="400">Qualifying code projects</text>
-  <text x="44" y="134" fill="#F5F9FF" font-size="24" font-weight="500">9</text>
-  <rect x="346" y="86" width="306" height="60" rx="10" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="362" y="107" fill="#BBD5E5" font-size="11" font-weight="400">Projects with stable releases</text>
-  <text x="362" y="134" fill="#F5F9FF" font-size="24" font-weight="500">9</text>
-  <g>
-    <rect x="28" y="164" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="192" fill="#F5F9FF" font-size="16" font-weight="500">NordhamnSecurityAnalyzer</text>
-    <text x="44" y="217" fill="#BBD5E5" font-size="11.25" font-weight="400">Python-based security automation with SHA-256 integrity verification, dataset validation,</text>
-    <text x="44" y="237" fill="#BBD5E5" font-size="11.25" font-weight="400">rule-based security analysis, atomic reporting, and execution traceability.</text>
-    <path d="M44 250H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="267" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="285" fill="#F5F9FF" font-size="11" font-weight="400">Python</text>
-    <text x="198" y="267" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="285" fill="#F5F9FF" font-size="11" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-27</tspan></text>
-    <text x="464" y="267" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="285" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-27</text>
+  <g id="unified-overview">
+    <g id="unified-metric-1">
+      <g aria-hidden="true">
+        <circle cx="106" cy="139" r="59" fill="url(#unified-ring-halo)"/>
+        <circle cx="106" cy="139" r="50" fill="#31586B"/>
+        <circle cx="106" cy="139" r="48" fill="#0B1C2C"/>
+        <circle cx="106" cy="139" r="44" fill="#285169"/>
+        <circle cx="106" cy="139" r="43" fill="#102337"/>
+        <circle cx="106" cy="139" r="37" fill="#0C1928"/>
+        <path d="M157 139L161 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M153 159L157 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M142 175L145 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M126 186L127 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M106 190L106 194" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M86 186L85 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M70 175L67 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M59 159L55 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M55 139L51 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M59 119L55 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M70 103L67 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M86 92L85 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M106 88L106 84" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M126 92L127 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M142 103L145 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M153 119L157 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    <text x="106" y="151" text-anchor="middle" fill="#F5F9FF" font-size="34" font-weight="500">9</text>
+    <text x="106" y="211" text-anchor="middle" fill="#BBD5E5" font-size="15" font-weight="400">Security projects</text>
+    </g>
+    <g id="unified-metric-2">
+      <g aria-hidden="true">
+        <circle cx="262" cy="139" r="59" fill="url(#unified-ring-halo)"/>
+        <circle cx="262" cy="139" r="50" fill="#31586B"/>
+        <circle cx="262" cy="139" r="48" fill="#0B1C2C"/>
+        <circle cx="262" cy="139" r="44" fill="#285169"/>
+        <circle cx="262" cy="139" r="43" fill="#102337"/>
+        <circle cx="262" cy="139" r="37" fill="#0C1928"/>
+        <path d="M313 139L317 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M309 159L313 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M298 175L301 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M282 186L283 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M262 190L262 194" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M242 186L241 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M226 175L223 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M215 159L211 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M211 139L207 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M215 119L211 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M226 103L223 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M242 92L241 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M262 88L262 84" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M282 92L283 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M298 103L301 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M309 119L313 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    <text x="262" y="151" text-anchor="middle" fill="#F5F9FF" font-size="34" font-weight="500">5</text>
+    <text x="262" y="211" text-anchor="middle" fill="#BBD5E5" font-size="15" font-weight="400">Automated testing</text>
+    </g>
+    <g id="unified-metric-3">
+      <g aria-hidden="true">
+        <circle cx="418" cy="139" r="59" fill="url(#unified-ring-halo)"/>
+        <circle cx="418" cy="139" r="50" fill="#31586B"/>
+        <circle cx="418" cy="139" r="48" fill="#0B1C2C"/>
+        <circle cx="418" cy="139" r="44" fill="#285169"/>
+        <circle cx="418" cy="139" r="43" fill="#102337"/>
+        <circle cx="418" cy="139" r="37" fill="#0C1928"/>
+        <path d="M469 139L473 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M465 159L469 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M454 175L457 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M438 186L439 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M418 190L418 194" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M398 186L397 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M382 175L379 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M371 159L367 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M367 139L363 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M371 119L367 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M382 103L379 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M398 92L397 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M418 88L418 84" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M438 92L439 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M454 103L457 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M465 119L469 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    <text x="418" y="151" text-anchor="middle" fill="#F5F9FF" font-size="34" font-weight="500">2</text>
+    <text x="418" y="211" text-anchor="middle" fill="#BBD5E5" font-size="15" font-weight="400">Projects with CI</text>
+    <text x="418" y="229" text-anchor="middle" fill="#E0BC66" font-size="12" font-weight="400">7 unverified</text>
+    </g>
+    <g id="unified-metric-4">
+      <g aria-hidden="true">
+        <circle cx="574" cy="139" r="59" fill="url(#unified-ring-halo)"/>
+        <circle cx="574" cy="139" r="50" fill="#31586B"/>
+        <circle cx="574" cy="139" r="48" fill="#0B1C2C"/>
+        <circle cx="574" cy="139" r="44" fill="#285169"/>
+        <circle cx="574" cy="139" r="43" fill="#102337"/>
+        <circle cx="574" cy="139" r="37" fill="#0C1928"/>
+        <path d="M625 139L629 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M621 159L625 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M610 175L613 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M594 186L595 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M574 190L574 194" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M554 186L553 190" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M538 175L535 178" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M527 159L523 160" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M523 139L519 139" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M527 119L523 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M538 103L535 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M554 92L553 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M574 88L574 84" fill="none" stroke="#8CE9F9" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M594 92L595 88" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M610 103L613 100" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M621 119L625 118" fill="none" stroke="#426A80" stroke-width="1.5" stroke-linecap="round"/>
+      </g>
+    <text x="574" y="151" text-anchor="middle" fill="#F5F9FF" font-size="34" font-weight="500">3</text>
+    <text x="574" y="211" text-anchor="middle" fill="#BBD5E5" font-size="15" font-weight="400">Live integrations</text>
+    </g>
+    <text x="340" y="249" text-anchor="middle" fill="#BBD5E5" font-size="12" font-weight="400">Projects &amp; tests: reviewed · CI: GitHub · Live: documented</text>
   </g>
-  <g>
-    <rect x="28" y="317" width="624" height="159" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="345" fill="#F5F9FF" font-size="16" font-weight="500">HybridSecurityAutomation</text>
-    <text x="44" y="370" fill="#BBD5E5" font-size="11.25" font-weight="400">Hybrid security automation using Bash, PowerShell, and Python for live and simulated system</text>
-    <text x="44" y="390" fill="#BBD5E5" font-size="11.25" font-weight="400">collection, rule-based security analysis, security snapshots, drift detection, and automated</text>
-    <text x="44" y="410" fill="#BBD5E5" font-size="11.25" font-weight="400">reporting across Windows and Linux.</text>
-    <path d="M44 423H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="440" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="458" fill="#F5F9FF" font-size="11" font-weight="400">Python</text>
-    <text x="198" y="440" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="458" fill="#F5F9FF" font-size="11" font-weight="400">v1.2.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-18</tspan></text>
-    <text x="464" y="440" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="458" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-18</text>
+  <text x="28" y="274" fill="#F5F9FF" font-size="17" font-weight="500">Recent security projects</text>
+  <text x="652" y="274" text-anchor="end" fill="#BBD5E5" font-size="12" font-weight="400">5 of 9 · 2026-12-30 09:46 UTC</text>
+  <g id="unified-project-list">
+    <rect x="28" y="286" width="624" height="250" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <g id="unified-project-row-1">
+<ns0:g xmlns:ns0="http://www.w3.org/2000/svg" id="unified-logo-1-python" transform="translate(44 293)" aria-hidden="true"><ns0:rect width="104" height="36" rx="6" fill="#F5F9FF" /><ns0:svg x="4" y="2" width="96" height="32" viewBox="0 0 518.453333333 153.36" preserveAspectRatio="xMidYMid meet"><ns0:defs><ns0:linearGradient x1="150.96111" y1="192.35176" x2="112.03144" y2="137.27299" id="logo-1-python-linearGradient1475" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.562541,0,0,0.567972,-9.399749,-5.305317)"><ns0:stop offset="0" stop-color="#ffd43b" stop-opacity="1" /><ns0:stop offset="1" stop-color="#ffe873" stop-opacity="1" /></ns0:linearGradient><ns0:linearGradient x1="26.648937" y1="20.603781" x2="135.66525" y2="114.39767" id="logo-1-python-linearGradient1478" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.562541,0,0,0.567972,-9.399749,-5.305317)"><ns0:stop offset="0" stop-color="#5a9fd4" stop-opacity="1" /><ns0:stop offset="1" stop-color="#306998" stop-opacity="1" /></ns0:linearGradient><ns0:radialGradient cx="61.518883" cy="132.28575" r="29.036913" fx="61.518883" fy="132.28575" id="logo-1-python-radialGradient1480" gradientUnits="userSpaceOnUse" gradientTransform="matrix(2.382716e-8,-0.296405,1.43676,4.683673e-7,-128.544,150.5202)"><ns0:stop offset="0" stop-color="#b8b8b8" stop-opacity="0.49803922" /><ns0:stop offset="1" stop-color="#7f7f7f" stop-opacity="0" /></ns0:radialGradient></ns0:defs><ns0:g><ns0:path d="M 184.61344,61.929363 C 184.61344,47.367213 180.46118,39.891193 172.15666,39.481813 C 168.85239,39.325863 165.62611,39.852203 162.48754,41.070593 C 159.98254,41.967323 158.2963,42.854313 157.40931,43.751043 L 157.40931,78.509163 C 162.72147,81.842673 167.43907,83.392453 171.55234,83.148783 C 180.25649,82.573703 184.61344,75.507063 184.61344,61.929363 z M 194.85763,62.533683 C 194.85763,69.931723 193.12265,76.072393 189.63319,80.955683 C 185.7441,86.482283 180.35396,89.328433 173.46277,89.484393 C 168.26757,89.650093 162.91642,88.022323 157.40931,84.610843 L 157.40931,116.20116 L 148.50047,113.02361 L 148.50047,42.903043 C 149.96253,41.109583 151.84372,39.569543 154.12454,38.263433 C 159.42696,35.173603 165.86978,33.584823 173.45302,33.506853 L 173.57973,33.633563 C 180.50991,33.545833 185.85132,36.391993 189.60395,42.162263 C 193.10315,47.454933 194.85763,54.238913 194.85763,62.533683 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 249.30487,83.265743 C 249.30487,93.188283 248.31067,100.05998 246.32227,103.88084 C 244.32411,107.7017 240.52275,110.75254 234.90842,113.02361 C 230.35653,114.81707 225.43425,115.79178 220.15133,115.95748 L 218.67952,110.34316 C 224.05016,109.61213 227.83204,108.88109 230.02513,108.15006 C 234.34309,106.688 237.30621,104.44617 238.93397,101.44406 C 240.24008,98.997543 240.88339,94.328693 240.88339,87.418003 L 240.88339,85.098203 C 234.79146,87.866373 228.40711,89.240713 221.73036,89.240713 C 217.34417,89.240713 213.47457,87.866373 210.14107,85.098203 C 206.39818,82.086343 204.52674,78.265483 204.52674,73.635623 L 204.52674,36.557693 L 213.43558,33.506853 L 213.43558,70.828453 C 213.43558,74.815013 214.7222,77.885353 217.29543,80.039463 C 219.86866,82.193563 223.20217,83.226753 227.2862,83.148783 C 231.37023,83.061053 235.74667,81.482023 240.39603,78.392203 L 240.39603,34.851953 L 249.30487,34.851953 L 249.30487,83.265743 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 284.08249,88.997033 C 283.02006,89.084753 282.04535,89.123743 281.14862,89.123743 C 276.10937,89.123743 272.18129,87.924853 269.37413,85.517323 C 266.57671,83.109793 265.17314,79.786033 265.17314,75.546053 L 265.17314,40.456523 L 259.07146,40.456523 L 259.07146,34.851953 L 265.17314,34.851953 L 265.17314,19.968143 L 274.07223,16.800333 L 274.07223,34.851953 L 284.08249,34.851953 L 284.08249,40.456523 L 274.07223,40.456523 L 274.07223,75.302373 C 274.07223,78.645623 274.96896,81.014163 276.76243,82.398253 C 278.30247,83.538663 280.74899,84.191723 284.08249,84.357423 L 284.08249,88.997033 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 338.02288,88.266003 L 329.11404,88.266003 L 329.11404,53.878273 C 329.11404,50.379063 328.29528,47.367213 326.66753,44.852463 C 324.78634,42.006313 322.17411,40.583233 318.82112,40.583233 C 314.73708,40.583233 309.6296,42.737343 303.4987,47.045563 L 303.4987,88.266003 L 294.58985,88.266003 L 294.58985,6.0687929 L 303.4987,3.2616329 L 303.4987,40.700203 C 309.191,36.557693 315.40963,34.481563 322.16436,34.481563 C 326.88196,34.481563 330.70282,36.070333 333.62694,39.238143 C 336.56082,42.405943 338.02288,46.353513 338.02288,51.071103 L 338.02288,88.266003 L 338.02288,88.266003 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 385.37424,60.525783 C 385.37424,54.930953 384.31182,50.310833 382.19669,46.655673 C 379.68195,42.201253 375.77337,39.852203 370.49044,39.608523 C 360.72386,40.173863 355.85032,47.172273 355.85032,60.584263 C 355.85032,66.734683 356.86401,71.871393 358.91089,75.994413 C 361.52312,81.248093 365.44145,83.840823 370.66589,83.753103 C 380.47146,83.675123 385.37424,75.935933 385.37424,60.525783 z M 395.13109,60.584263 C 395.13109,68.547643 393.09395,75.175663 389.02941,80.468333 C 384.5555,86.394563 378.37584,89.367423 370.49044,89.367423 C 362.67328,89.367423 356.58135,86.394563 352.18541,80.468333 C 348.19885,75.175663 346.21044,68.547643 346.21044,60.584263 C 346.21044,53.098503 348.36455,46.801883 352.67276,41.674913 C 357.22466,36.236033 363.20937,33.506853 370.6074,33.506853 C 378.00545,33.506853 384.02914,36.236033 388.66877,41.674913 C 392.97697,46.801883 395.13109,53.098503 395.13109,60.584263 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 446.20583,88.266003 L 437.29699,88.266003 L 437.29699,51.928853 C 437.29699,47.942293 436.0981,44.832973 433.70032,42.591133 C 431.30253,40.359053 428.10549,39.277123 424.11893,39.364853 C 419.8887,39.442833 415.86314,40.826913 412.04229,43.507363 L 412.04229,88.266003 L 403.13345,88.266003 L 403.13345,42.405943 C 408.26042,38.672813 412.97801,36.236033 417.28621,35.095623 C 421.35076,34.033193 424.93769,33.506853 428.02752,33.506853 C 430.14264,33.506853 432.13104,33.711543 434.00248,34.120913 C 437.50169,34.929923 440.34783,36.430973 442.54093,38.633823 C 444.98744,41.070593 446.20583,43.994723 446.20583,47.415943 L 446.20583,88.266003 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 60.510156,6.3979729 C 55.926503,6.4192712 51.549217,6.8101906 47.697656,7.4917229 C 36.35144,9.4962267 34.291407,13.691825 34.291406,21.429223 L 34.291406,31.647973 L 61.103906,31.647973 L 61.103906,35.054223 L 34.291406,35.054223 L 24.228906,35.054223 C 16.436447,35.054223 9.6131468,39.73794 7.4789058,48.647973 C 5.0170858,58.860939 4.9078907,65.233996 7.4789058,75.897973 C 9.3848341,83.835825 13.936449,89.491721 21.728906,89.491723 L 30.947656,89.491723 L 30.947656,77.241723 C 30.947656,68.391821 38.6048,60.585475 47.697656,60.585473 L 74.478906,60.585473 C 81.933857,60.585473 87.885159,54.447309 87.885156,46.960473 L 87.885156,21.429223 C 87.885156,14.162884 81.755176,8.7044455 74.478906,7.4917229 C 69.872919,6.7249976 65.093809,6.3766746 60.510156,6.3979729 z M 46.010156,14.616723 C 48.779703,14.616723 51.041406,16.915369 51.041406,19.741723 C 51.041404,22.558059 48.779703,24.835473 46.010156,24.835473 C 43.23068,24.835472 40.978906,22.558058 40.978906,19.741723 C 40.978905,16.91537 43.23068,14.616723 46.010156,14.616723 z " fill="url(#logo-1-python-linearGradient1478)" fill-opacity="1" /><ns0:path d="M 91.228906,35.054223 L 91.228906,46.960473 C 91.228906,56.191228 83.403011,63.960472 74.478906,63.960473 L 47.697656,63.960473 C 40.361823,63.960473 34.291407,70.238956 34.291406,77.585473 L 34.291406,103.11672 C 34.291406,110.38306 40.609994,114.65704 47.697656,116.74172 C 56.184987,119.23733 64.323893,119.68835 74.478906,116.74172 C 81.229061,114.78733 87.885159,110.85411 87.885156,103.11672 L 87.885156,92.897973 L 61.103906,92.897973 L 61.103906,89.491723 L 87.885156,89.491723 L 101.29141,89.491723 C 109.08387,89.491723 111.98766,84.056315 114.69765,75.897973 C 117.49698,67.499087 117.37787,59.422197 114.69765,48.647973 C 112.77187,40.890532 109.09378,35.054223 101.29141,35.054223 L 91.228906,35.054223 z M 76.166406,99.710473 C 78.945884,99.710476 81.197656,101.98789 81.197656,104.80422 C 81.197654,107.63057 78.945881,109.92922 76.166406,109.92922 C 73.396856,109.92922 71.135156,107.63057 71.135156,104.80422 C 71.135158,101.98789 73.396853,99.710473 76.166406,99.710473 z " fill="url(#logo-1-python-linearGradient1475)" fill-opacity="1" /><ns0:path d="M 463.5544,26.909383 L 465.11635,26.909383 L 465.11635,17.113143 L 468.81648,17.113143 L 468.81648,15.945483 L 459.85427,15.945483 L 459.85427,17.113143 L 463.5544,17.113143 L 463.5544,26.909383 M 470.20142,26.909383 L 471.53589,26.909383 L 471.53589,17.962353 L 474.4323,26.908259 L 475.91799,26.908259 L 478.93615,17.992683 L 478.93615,26.909383 L 480.39194,26.909383 L 480.39194,15.945483 L 478.46605,15.945483 L 475.16774,25.33834 L 472.35477,15.945483 L 470.20142,15.945483 L 470.20142,26.909383" fill="#646464" fill-opacity="1" stroke="none" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1" /><ns0:path d="M 110.46717 132.28575 A 48.948284 8.6066771 0 1 1  12.570599,132.28575 A 48.948284 8.6066771 0 1 1  110.46717 132.28575 z" opacity="0.44382019" fill="url(#logo-1-python-radialGradient1480)" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-width="20" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1" transform="matrix(0.73406,0,0,0.809524,16.24958,27.00935)" /></ns0:g></ns0:svg></ns0:g>
+    <text x="162" y="317" fill="#F5F9FF" font-size="18" font-weight="500">NordhamnSecurityAnalyzer</text>
+      <rect x="496" y="298" width="140" height="27" rx="7" fill="#132D40" stroke="#2D4B5D"/>
+    <text x="566" y="316" text-anchor="middle" fill="#8CE9F9" font-size="14" font-weight="400">v1.1.0</text>
+    </g>
+    <path d="M44 336H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <g id="unified-project-row-2">
+<ns0:g xmlns:ns0="http://www.w3.org/2000/svg" id="unified-logo-2-python" transform="translate(44 343)" aria-hidden="true"><ns0:rect width="104" height="36" rx="6" fill="#F5F9FF" /><ns0:svg x="4" y="2" width="96" height="32" viewBox="0 0 518.453333333 153.36" preserveAspectRatio="xMidYMid meet"><ns0:defs><ns0:linearGradient x1="150.96111" y1="192.35176" x2="112.03144" y2="137.27299" id="logo-2-python-linearGradient1475" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.562541,0,0,0.567972,-9.399749,-5.305317)"><ns0:stop offset="0" stop-color="#ffd43b" stop-opacity="1" /><ns0:stop offset="1" stop-color="#ffe873" stop-opacity="1" /></ns0:linearGradient><ns0:linearGradient x1="26.648937" y1="20.603781" x2="135.66525" y2="114.39767" id="logo-2-python-linearGradient1478" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.562541,0,0,0.567972,-9.399749,-5.305317)"><ns0:stop offset="0" stop-color="#5a9fd4" stop-opacity="1" /><ns0:stop offset="1" stop-color="#306998" stop-opacity="1" /></ns0:linearGradient><ns0:radialGradient cx="61.518883" cy="132.28575" r="29.036913" fx="61.518883" fy="132.28575" id="logo-2-python-radialGradient1480" gradientUnits="userSpaceOnUse" gradientTransform="matrix(2.382716e-8,-0.296405,1.43676,4.683673e-7,-128.544,150.5202)"><ns0:stop offset="0" stop-color="#b8b8b8" stop-opacity="0.49803922" /><ns0:stop offset="1" stop-color="#7f7f7f" stop-opacity="0" /></ns0:radialGradient></ns0:defs><ns0:g><ns0:path d="M 184.61344,61.929363 C 184.61344,47.367213 180.46118,39.891193 172.15666,39.481813 C 168.85239,39.325863 165.62611,39.852203 162.48754,41.070593 C 159.98254,41.967323 158.2963,42.854313 157.40931,43.751043 L 157.40931,78.509163 C 162.72147,81.842673 167.43907,83.392453 171.55234,83.148783 C 180.25649,82.573703 184.61344,75.507063 184.61344,61.929363 z M 194.85763,62.533683 C 194.85763,69.931723 193.12265,76.072393 189.63319,80.955683 C 185.7441,86.482283 180.35396,89.328433 173.46277,89.484393 C 168.26757,89.650093 162.91642,88.022323 157.40931,84.610843 L 157.40931,116.20116 L 148.50047,113.02361 L 148.50047,42.903043 C 149.96253,41.109583 151.84372,39.569543 154.12454,38.263433 C 159.42696,35.173603 165.86978,33.584823 173.45302,33.506853 L 173.57973,33.633563 C 180.50991,33.545833 185.85132,36.391993 189.60395,42.162263 C 193.10315,47.454933 194.85763,54.238913 194.85763,62.533683 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 249.30487,83.265743 C 249.30487,93.188283 248.31067,100.05998 246.32227,103.88084 C 244.32411,107.7017 240.52275,110.75254 234.90842,113.02361 C 230.35653,114.81707 225.43425,115.79178 220.15133,115.95748 L 218.67952,110.34316 C 224.05016,109.61213 227.83204,108.88109 230.02513,108.15006 C 234.34309,106.688 237.30621,104.44617 238.93397,101.44406 C 240.24008,98.997543 240.88339,94.328693 240.88339,87.418003 L 240.88339,85.098203 C 234.79146,87.866373 228.40711,89.240713 221.73036,89.240713 C 217.34417,89.240713 213.47457,87.866373 210.14107,85.098203 C 206.39818,82.086343 204.52674,78.265483 204.52674,73.635623 L 204.52674,36.557693 L 213.43558,33.506853 L 213.43558,70.828453 C 213.43558,74.815013 214.7222,77.885353 217.29543,80.039463 C 219.86866,82.193563 223.20217,83.226753 227.2862,83.148783 C 231.37023,83.061053 235.74667,81.482023 240.39603,78.392203 L 240.39603,34.851953 L 249.30487,34.851953 L 249.30487,83.265743 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 284.08249,88.997033 C 283.02006,89.084753 282.04535,89.123743 281.14862,89.123743 C 276.10937,89.123743 272.18129,87.924853 269.37413,85.517323 C 266.57671,83.109793 265.17314,79.786033 265.17314,75.546053 L 265.17314,40.456523 L 259.07146,40.456523 L 259.07146,34.851953 L 265.17314,34.851953 L 265.17314,19.968143 L 274.07223,16.800333 L 274.07223,34.851953 L 284.08249,34.851953 L 284.08249,40.456523 L 274.07223,40.456523 L 274.07223,75.302373 C 274.07223,78.645623 274.96896,81.014163 276.76243,82.398253 C 278.30247,83.538663 280.74899,84.191723 284.08249,84.357423 L 284.08249,88.997033 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 338.02288,88.266003 L 329.11404,88.266003 L 329.11404,53.878273 C 329.11404,50.379063 328.29528,47.367213 326.66753,44.852463 C 324.78634,42.006313 322.17411,40.583233 318.82112,40.583233 C 314.73708,40.583233 309.6296,42.737343 303.4987,47.045563 L 303.4987,88.266003 L 294.58985,88.266003 L 294.58985,6.0687929 L 303.4987,3.2616329 L 303.4987,40.700203 C 309.191,36.557693 315.40963,34.481563 322.16436,34.481563 C 326.88196,34.481563 330.70282,36.070333 333.62694,39.238143 C 336.56082,42.405943 338.02288,46.353513 338.02288,51.071103 L 338.02288,88.266003 L 338.02288,88.266003 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 385.37424,60.525783 C 385.37424,54.930953 384.31182,50.310833 382.19669,46.655673 C 379.68195,42.201253 375.77337,39.852203 370.49044,39.608523 C 360.72386,40.173863 355.85032,47.172273 355.85032,60.584263 C 355.85032,66.734683 356.86401,71.871393 358.91089,75.994413 C 361.52312,81.248093 365.44145,83.840823 370.66589,83.753103 C 380.47146,83.675123 385.37424,75.935933 385.37424,60.525783 z M 395.13109,60.584263 C 395.13109,68.547643 393.09395,75.175663 389.02941,80.468333 C 384.5555,86.394563 378.37584,89.367423 370.49044,89.367423 C 362.67328,89.367423 356.58135,86.394563 352.18541,80.468333 C 348.19885,75.175663 346.21044,68.547643 346.21044,60.584263 C 346.21044,53.098503 348.36455,46.801883 352.67276,41.674913 C 357.22466,36.236033 363.20937,33.506853 370.6074,33.506853 C 378.00545,33.506853 384.02914,36.236033 388.66877,41.674913 C 392.97697,46.801883 395.13109,53.098503 395.13109,60.584263 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 446.20583,88.266003 L 437.29699,88.266003 L 437.29699,51.928853 C 437.29699,47.942293 436.0981,44.832973 433.70032,42.591133 C 431.30253,40.359053 428.10549,39.277123 424.11893,39.364853 C 419.8887,39.442833 415.86314,40.826913 412.04229,43.507363 L 412.04229,88.266003 L 403.13345,88.266003 L 403.13345,42.405943 C 408.26042,38.672813 412.97801,36.236033 417.28621,35.095623 C 421.35076,34.033193 424.93769,33.506853 428.02752,33.506853 C 430.14264,33.506853 432.13104,33.711543 434.00248,34.120913 C 437.50169,34.929923 440.34783,36.430973 442.54093,38.633823 C 444.98744,41.070593 446.20583,43.994723 446.20583,47.415943 L 446.20583,88.266003 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 60.510156,6.3979729 C 55.926503,6.4192712 51.549217,6.8101906 47.697656,7.4917229 C 36.35144,9.4962267 34.291407,13.691825 34.291406,21.429223 L 34.291406,31.647973 L 61.103906,31.647973 L 61.103906,35.054223 L 34.291406,35.054223 L 24.228906,35.054223 C 16.436447,35.054223 9.6131468,39.73794 7.4789058,48.647973 C 5.0170858,58.860939 4.9078907,65.233996 7.4789058,75.897973 C 9.3848341,83.835825 13.936449,89.491721 21.728906,89.491723 L 30.947656,89.491723 L 30.947656,77.241723 C 30.947656,68.391821 38.6048,60.585475 47.697656,60.585473 L 74.478906,60.585473 C 81.933857,60.585473 87.885159,54.447309 87.885156,46.960473 L 87.885156,21.429223 C 87.885156,14.162884 81.755176,8.7044455 74.478906,7.4917229 C 69.872919,6.7249976 65.093809,6.3766746 60.510156,6.3979729 z M 46.010156,14.616723 C 48.779703,14.616723 51.041406,16.915369 51.041406,19.741723 C 51.041404,22.558059 48.779703,24.835473 46.010156,24.835473 C 43.23068,24.835472 40.978906,22.558058 40.978906,19.741723 C 40.978905,16.91537 43.23068,14.616723 46.010156,14.616723 z " fill="url(#logo-2-python-linearGradient1478)" fill-opacity="1" /><ns0:path d="M 91.228906,35.054223 L 91.228906,46.960473 C 91.228906,56.191228 83.403011,63.960472 74.478906,63.960473 L 47.697656,63.960473 C 40.361823,63.960473 34.291407,70.238956 34.291406,77.585473 L 34.291406,103.11672 C 34.291406,110.38306 40.609994,114.65704 47.697656,116.74172 C 56.184987,119.23733 64.323893,119.68835 74.478906,116.74172 C 81.229061,114.78733 87.885159,110.85411 87.885156,103.11672 L 87.885156,92.897973 L 61.103906,92.897973 L 61.103906,89.491723 L 87.885156,89.491723 L 101.29141,89.491723 C 109.08387,89.491723 111.98766,84.056315 114.69765,75.897973 C 117.49698,67.499087 117.37787,59.422197 114.69765,48.647973 C 112.77187,40.890532 109.09378,35.054223 101.29141,35.054223 L 91.228906,35.054223 z M 76.166406,99.710473 C 78.945884,99.710476 81.197656,101.98789 81.197656,104.80422 C 81.197654,107.63057 78.945881,109.92922 76.166406,109.92922 C 73.396856,109.92922 71.135156,107.63057 71.135156,104.80422 C 71.135158,101.98789 73.396853,99.710473 76.166406,99.710473 z " fill="url(#logo-2-python-linearGradient1475)" fill-opacity="1" /><ns0:path d="M 463.5544,26.909383 L 465.11635,26.909383 L 465.11635,17.113143 L 468.81648,17.113143 L 468.81648,15.945483 L 459.85427,15.945483 L 459.85427,17.113143 L 463.5544,17.113143 L 463.5544,26.909383 M 470.20142,26.909383 L 471.53589,26.909383 L 471.53589,17.962353 L 474.4323,26.908259 L 475.91799,26.908259 L 478.93615,17.992683 L 478.93615,26.909383 L 480.39194,26.909383 L 480.39194,15.945483 L 478.46605,15.945483 L 475.16774,25.33834 L 472.35477,15.945483 L 470.20142,15.945483 L 470.20142,26.909383" fill="#646464" fill-opacity="1" stroke="none" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1" /><ns0:path d="M 110.46717 132.28575 A 48.948284 8.6066771 0 1 1  12.570599,132.28575 A 48.948284 8.6066771 0 1 1  110.46717 132.28575 z" opacity="0.44382019" fill="url(#logo-2-python-radialGradient1480)" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-width="20" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1" transform="matrix(0.73406,0,0,0.809524,16.24958,27.00935)" /></ns0:g></ns0:svg></ns0:g>
+    <text x="162" y="367" fill="#F5F9FF" font-size="18" font-weight="500">HybridSecurityAutomation</text>
+      <rect x="496" y="348" width="140" height="27" rx="7" fill="#132D40" stroke="#2D4B5D"/>
+    <text x="566" y="366" text-anchor="middle" fill="#8CE9F9" font-size="14" font-weight="400">v1.2.0</text>
+    </g>
+    <path d="M44 386H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <g id="unified-project-row-3">
+<ns0:g xmlns:ns0="http://www.w3.org/2000/svg" id="unified-logo-3-python" transform="translate(44 393)" aria-hidden="true"><ns0:rect width="104" height="36" rx="6" fill="#F5F9FF" /><ns0:svg x="4" y="2" width="96" height="32" viewBox="0 0 518.453333333 153.36" preserveAspectRatio="xMidYMid meet"><ns0:defs><ns0:linearGradient x1="150.96111" y1="192.35176" x2="112.03144" y2="137.27299" id="logo-3-python-linearGradient1475" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.562541,0,0,0.567972,-9.399749,-5.305317)"><ns0:stop offset="0" stop-color="#ffd43b" stop-opacity="1" /><ns0:stop offset="1" stop-color="#ffe873" stop-opacity="1" /></ns0:linearGradient><ns0:linearGradient x1="26.648937" y1="20.603781" x2="135.66525" y2="114.39767" id="logo-3-python-linearGradient1478" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.562541,0,0,0.567972,-9.399749,-5.305317)"><ns0:stop offset="0" stop-color="#5a9fd4" stop-opacity="1" /><ns0:stop offset="1" stop-color="#306998" stop-opacity="1" /></ns0:linearGradient><ns0:radialGradient cx="61.518883" cy="132.28575" r="29.036913" fx="61.518883" fy="132.28575" id="logo-3-python-radialGradient1480" gradientUnits="userSpaceOnUse" gradientTransform="matrix(2.382716e-8,-0.296405,1.43676,4.683673e-7,-128.544,150.5202)"><ns0:stop offset="0" stop-color="#b8b8b8" stop-opacity="0.49803922" /><ns0:stop offset="1" stop-color="#7f7f7f" stop-opacity="0" /></ns0:radialGradient></ns0:defs><ns0:g><ns0:path d="M 184.61344,61.929363 C 184.61344,47.367213 180.46118,39.891193 172.15666,39.481813 C 168.85239,39.325863 165.62611,39.852203 162.48754,41.070593 C 159.98254,41.967323 158.2963,42.854313 157.40931,43.751043 L 157.40931,78.509163 C 162.72147,81.842673 167.43907,83.392453 171.55234,83.148783 C 180.25649,82.573703 184.61344,75.507063 184.61344,61.929363 z M 194.85763,62.533683 C 194.85763,69.931723 193.12265,76.072393 189.63319,80.955683 C 185.7441,86.482283 180.35396,89.328433 173.46277,89.484393 C 168.26757,89.650093 162.91642,88.022323 157.40931,84.610843 L 157.40931,116.20116 L 148.50047,113.02361 L 148.50047,42.903043 C 149.96253,41.109583 151.84372,39.569543 154.12454,38.263433 C 159.42696,35.173603 165.86978,33.584823 173.45302,33.506853 L 173.57973,33.633563 C 180.50991,33.545833 185.85132,36.391993 189.60395,42.162263 C 193.10315,47.454933 194.85763,54.238913 194.85763,62.533683 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 249.30487,83.265743 C 249.30487,93.188283 248.31067,100.05998 246.32227,103.88084 C 244.32411,107.7017 240.52275,110.75254 234.90842,113.02361 C 230.35653,114.81707 225.43425,115.79178 220.15133,115.95748 L 218.67952,110.34316 C 224.05016,109.61213 227.83204,108.88109 230.02513,108.15006 C 234.34309,106.688 237.30621,104.44617 238.93397,101.44406 C 240.24008,98.997543 240.88339,94.328693 240.88339,87.418003 L 240.88339,85.098203 C 234.79146,87.866373 228.40711,89.240713 221.73036,89.240713 C 217.34417,89.240713 213.47457,87.866373 210.14107,85.098203 C 206.39818,82.086343 204.52674,78.265483 204.52674,73.635623 L 204.52674,36.557693 L 213.43558,33.506853 L 213.43558,70.828453 C 213.43558,74.815013 214.7222,77.885353 217.29543,80.039463 C 219.86866,82.193563 223.20217,83.226753 227.2862,83.148783 C 231.37023,83.061053 235.74667,81.482023 240.39603,78.392203 L 240.39603,34.851953 L 249.30487,34.851953 L 249.30487,83.265743 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 284.08249,88.997033 C 283.02006,89.084753 282.04535,89.123743 281.14862,89.123743 C 276.10937,89.123743 272.18129,87.924853 269.37413,85.517323 C 266.57671,83.109793 265.17314,79.786033 265.17314,75.546053 L 265.17314,40.456523 L 259.07146,40.456523 L 259.07146,34.851953 L 265.17314,34.851953 L 265.17314,19.968143 L 274.07223,16.800333 L 274.07223,34.851953 L 284.08249,34.851953 L 284.08249,40.456523 L 274.07223,40.456523 L 274.07223,75.302373 C 274.07223,78.645623 274.96896,81.014163 276.76243,82.398253 C 278.30247,83.538663 280.74899,84.191723 284.08249,84.357423 L 284.08249,88.997033 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 338.02288,88.266003 L 329.11404,88.266003 L 329.11404,53.878273 C 329.11404,50.379063 328.29528,47.367213 326.66753,44.852463 C 324.78634,42.006313 322.17411,40.583233 318.82112,40.583233 C 314.73708,40.583233 309.6296,42.737343 303.4987,47.045563 L 303.4987,88.266003 L 294.58985,88.266003 L 294.58985,6.0687929 L 303.4987,3.2616329 L 303.4987,40.700203 C 309.191,36.557693 315.40963,34.481563 322.16436,34.481563 C 326.88196,34.481563 330.70282,36.070333 333.62694,39.238143 C 336.56082,42.405943 338.02288,46.353513 338.02288,51.071103 L 338.02288,88.266003 L 338.02288,88.266003 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 385.37424,60.525783 C 385.37424,54.930953 384.31182,50.310833 382.19669,46.655673 C 379.68195,42.201253 375.77337,39.852203 370.49044,39.608523 C 360.72386,40.173863 355.85032,47.172273 355.85032,60.584263 C 355.85032,66.734683 356.86401,71.871393 358.91089,75.994413 C 361.52312,81.248093 365.44145,83.840823 370.66589,83.753103 C 380.47146,83.675123 385.37424,75.935933 385.37424,60.525783 z M 395.13109,60.584263 C 395.13109,68.547643 393.09395,75.175663 389.02941,80.468333 C 384.5555,86.394563 378.37584,89.367423 370.49044,89.367423 C 362.67328,89.367423 356.58135,86.394563 352.18541,80.468333 C 348.19885,75.175663 346.21044,68.547643 346.21044,60.584263 C 346.21044,53.098503 348.36455,46.801883 352.67276,41.674913 C 357.22466,36.236033 363.20937,33.506853 370.6074,33.506853 C 378.00545,33.506853 384.02914,36.236033 388.66877,41.674913 C 392.97697,46.801883 395.13109,53.098503 395.13109,60.584263 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 446.20583,88.266003 L 437.29699,88.266003 L 437.29699,51.928853 C 437.29699,47.942293 436.0981,44.832973 433.70032,42.591133 C 431.30253,40.359053 428.10549,39.277123 424.11893,39.364853 C 419.8887,39.442833 415.86314,40.826913 412.04229,43.507363 L 412.04229,88.266003 L 403.13345,88.266003 L 403.13345,42.405943 C 408.26042,38.672813 412.97801,36.236033 417.28621,35.095623 C 421.35076,34.033193 424.93769,33.506853 428.02752,33.506853 C 430.14264,33.506853 432.13104,33.711543 434.00248,34.120913 C 437.50169,34.929923 440.34783,36.430973 442.54093,38.633823 C 444.98744,41.070593 446.20583,43.994723 446.20583,47.415943 L 446.20583,88.266003 z " fill="#646464" fill-opacity="1" /><ns0:path d="M 60.510156,6.3979729 C 55.926503,6.4192712 51.549217,6.8101906 47.697656,7.4917229 C 36.35144,9.4962267 34.291407,13.691825 34.291406,21.429223 L 34.291406,31.647973 L 61.103906,31.647973 L 61.103906,35.054223 L 34.291406,35.054223 L 24.228906,35.054223 C 16.436447,35.054223 9.6131468,39.73794 7.4789058,48.647973 C 5.0170858,58.860939 4.9078907,65.233996 7.4789058,75.897973 C 9.3848341,83.835825 13.936449,89.491721 21.728906,89.491723 L 30.947656,89.491723 L 30.947656,77.241723 C 30.947656,68.391821 38.6048,60.585475 47.697656,60.585473 L 74.478906,60.585473 C 81.933857,60.585473 87.885159,54.447309 87.885156,46.960473 L 87.885156,21.429223 C 87.885156,14.162884 81.755176,8.7044455 74.478906,7.4917229 C 69.872919,6.7249976 65.093809,6.3766746 60.510156,6.3979729 z M 46.010156,14.616723 C 48.779703,14.616723 51.041406,16.915369 51.041406,19.741723 C 51.041404,22.558059 48.779703,24.835473 46.010156,24.835473 C 43.23068,24.835472 40.978906,22.558058 40.978906,19.741723 C 40.978905,16.91537 43.23068,14.616723 46.010156,14.616723 z " fill="url(#logo-3-python-linearGradient1478)" fill-opacity="1" /><ns0:path d="M 91.228906,35.054223 L 91.228906,46.960473 C 91.228906,56.191228 83.403011,63.960472 74.478906,63.960473 L 47.697656,63.960473 C 40.361823,63.960473 34.291407,70.238956 34.291406,77.585473 L 34.291406,103.11672 C 34.291406,110.38306 40.609994,114.65704 47.697656,116.74172 C 56.184987,119.23733 64.323893,119.68835 74.478906,116.74172 C 81.229061,114.78733 87.885159,110.85411 87.885156,103.11672 L 87.885156,92.897973 L 61.103906,92.897973 L 61.103906,89.491723 L 87.885156,89.491723 L 101.29141,89.491723 C 109.08387,89.491723 111.98766,84.056315 114.69765,75.897973 C 117.49698,67.499087 117.37787,59.422197 114.69765,48.647973 C 112.77187,40.890532 109.09378,35.054223 101.29141,35.054223 L 91.228906,35.054223 z M 76.166406,99.710473 C 78.945884,99.710476 81.197656,101.98789 81.197656,104.80422 C 81.197654,107.63057 78.945881,109.92922 76.166406,109.92922 C 73.396856,109.92922 71.135156,107.63057 71.135156,104.80422 C 71.135158,101.98789 73.396853,99.710473 76.166406,99.710473 z " fill="url(#logo-3-python-linearGradient1475)" fill-opacity="1" /><ns0:path d="M 463.5544,26.909383 L 465.11635,26.909383 L 465.11635,17.113143 L 468.81648,17.113143 L 468.81648,15.945483 L 459.85427,15.945483 L 459.85427,17.113143 L 463.5544,17.113143 L 463.5544,26.909383 M 470.20142,26.909383 L 471.53589,26.909383 L 471.53589,17.962353 L 474.4323,26.908259 L 475.91799,26.908259 L 478.93615,17.992683 L 478.93615,26.909383 L 480.39194,26.909383 L 480.39194,15.945483 L 478.46605,15.945483 L 475.16774,25.33834 L 472.35477,15.945483 L 470.20142,15.945483 L 470.20142,26.909383" fill="#646464" fill-opacity="1" stroke="none" stroke-width="1px" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="1" /><ns0:path d="M 110.46717 132.28575 A 48.948284 8.6066771 0 1 1  12.570599,132.28575 A 48.948284 8.6066771 0 1 1  110.46717 132.28575 z" opacity="0.44382019" fill="url(#logo-3-python-radialGradient1480)" fill-opacity="1" fill-rule="nonzero" stroke="none" stroke-width="20" stroke-miterlimit="4" stroke-dasharray="none" stroke-opacity="1" transform="matrix(0.73406,0,0,0.809524,16.24958,27.00935)" /></ns0:g></ns0:svg></ns0:g>
+    <text x="162" y="417" fill="#F5F9FF" font-size="18" font-weight="500">SecurityBaselineChecker</text>
+      <rect x="496" y="398" width="140" height="27" rx="7" fill="#132D40" stroke="#2D4B5D"/>
+    <text x="566" y="416" text-anchor="middle" fill="#8CE9F9" font-size="14" font-weight="400">v1.1.0</text>
+    </g>
+    <path d="M44 436H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <g id="unified-project-row-4">
+<ns0:g xmlns:ns0="http://www.w3.org/2000/svg" id="unified-logo-4-bash" transform="translate(44 443)" aria-hidden="true"><ns0:rect width="104" height="36" rx="6" fill="#F5F9FF" /><ns0:svg x="4" y="2" width="96" height="32" viewBox="0 0 375.72 158.2" preserveAspectRatio="xMidYMid meet"><ns0:path d="M128.79,32.3,78.85,2.65a18.81,18.81,0,0,0-19.27,0L9.63,32.3A19.92,19.92,0,0,0,0,49.46v59.29A19.92,19.92,0,0,0,9.63,125.9l49.94,29.64a18.82,18.82,0,0,0,19.27,0l49.94-29.64a19.92,19.92,0,0,0,9.64-17.16V49.46A19.92,19.92,0,0,0,128.79,32.3Z" fill="#FFFFFF" /><ns0:path d="M128.79,32.3,78.85,2.65a18.81,18.81,0,0,0-19.27,0L9.63,32.3A19.92,19.92,0,0,0,0,49.46v59.29A19.92,19.92,0,0,0,9.63,125.9l49.94,29.64a18.82,18.82,0,0,0,19.27,0l49.94-29.64a19.92,19.92,0,0,0,9.64-17.16V49.46A19.92,19.92,0,0,0,128.79,32.3ZM61.32,152.51,11.38,122.87a16.44,16.44,0,0,1-7.92-14.12V49.46a16.43,16.43,0,0,1,7.92-14.12L61.32,5.69a15.4,15.4,0,0,1,15.78,0L127,35.34a16.33,16.33,0,0,1,7.67,11.42c-1.66-3.53-5.39-4.5-9.74-2L77.72,74C71.83,77.43,67.49,81.3,67.48,88.4v58.22c0,4.25,1.71,7,4.35,7.81a15.3,15.3,0,0,1-2.62.25A15.47,15.47,0,0,1,61.32,152.51Z" fill="#2f3a3e" /><ns0:path d="M115.7,114.48l-12.44,7.44a.91.91,0,0,0-.57.81V126c0,.4.27.56.6.37l12.63-7.68a1,1,0,0,0,.38-1v-2.87C116.29,114.45,116,114.29,115.7,114.48Z" fill="#3ab14a" /><ns0:path d="M89.22,87.09c.4-.2.73,0,.74.57L90,92a8,8,0,0,1,4.78-.58c.31.08.44.5.32,1l-.95,3.81a1.64,1.64,0,0,1-.43.76,1,1,0,0,1-.25.18.57.57,0,0,1-.37.06,6.34,6.34,0,0,0-4.61.74,5.79,5.79,0,0,0-3.41,5.13c0,2,1,2.55,4.49,2.61,4.61.08,6.61,2.09,6.66,6.74a16.53,16.53,0,0,1-6.12,12.47l.08,4.26a1.56,1.56,0,0,1-.73,1.3l-2.52,1.45c-.4.2-.73,0-.74-.56l0-4.19c-2.16.9-4.35,1.11-5.75.55-.26-.1-.38-.49-.27-.94l.91-3.85a1.61,1.61,0,0,1,.45-.8,1,1,0,0,1,.24-.17.5.5,0,0,1,.41,0,7,7,0,0,0,5.29-.67,6.92,6.92,0,0,0,3.91-6c0-2.16-1.19-3.06-4-3.08-3.63,0-7-.7-7.07-6a15.5,15.5,0,0,1,5.86-11.86L86,90a1.55,1.55,0,0,1,.73-1.32Z" fill="#FFFFFF" /><ns0:path d="M203,81.4a18.21,18.21,0,0,0-4.46-3.87l-.64-.38a17.73,17.73,0,0,0,3.62-3.2,15.08,15.08,0,0,0,3.64-9.77,17.16,17.16,0,0,0-2.11-8.86,18.17,18.17,0,0,0-5.71-6.08,25.05,25.05,0,0,0-7.87-3.41,38,38,0,0,0-8.77-1.11h-20a2.47,2.47,0,0,0-2.53,2.4v63.92a2.47,2.47,0,0,0,2.53,2.4h21.54a32.31,32.31,0,0,0,9.08-1.39,25.71,25.71,0,0,0,7.92-3.93,19.78,19.78,0,0,0,5.63-6.52,18.36,18.36,0,0,0,2.08-9,17.7,17.7,0,0,0-1-6.1A17.32,17.32,0,0,0,203,81.4ZM190.75,67.34a7.85,7.85,0,0,1-2.23,2.44,11,11,0,0,1-3.33,1.6,15,15,0,0,1-4,.62h-9.38V56.47h9.11a20,20,0,0,1,4.3.54,10.53,10.53,0,0,1,3.38,1.42,6.62,6.62,0,0,1,2.13,2.27,6.81,6.81,0,0,1,.78,3.41A6.2,6.2,0,0,1,190.75,67.34ZM171.84,83.56h11a15.08,15.08,0,0,1,4.32.74,10,10,0,0,1,3.28,1.8,7.94,7.94,0,0,1,2.11,2.75,8.63,8.63,0,0,1,.73,3.85,8.07,8.07,0,0,1-.83,3.73,8.21,8.21,0,0,1-2.27,2.76,11.71,11.71,0,0,1-3.49,1.85,14,14,0,0,1-4.23.72H171.84Z" fill="#2f3a3e" /><ns0:path d="M244.53,46.4a2.51,2.51,0,0,0-2.41-1.67H235a2.52,2.52,0,0,0-2.4,1.66l-21.7,63.92a2.3,2.3,0,0,0,.36,2.15,2.57,2.57,0,0,0,2,1h8.54a2.52,2.52,0,0,0,2.41-1.69l4.85-14.86h18.7l4.76,14.85a2.51,2.51,0,0,0,2.42,1.7h8.49a2.57,2.57,0,0,0,2-1,2.31,2.31,0,0,0,.37-2.15ZM244,85h-11l5.56-17.14Z" fill="#2f3a3e" /><ns0:path d="M317.19,83.87a21.63,21.63,0,0,0-4-3.94,33.83,33.83,0,0,0-4.74-3,46.11,46.11,0,0,0-5.19-2.31c-1.72-.64-3.47-1.23-5.21-1.75-1.48-.43-3.06-.94-4.71-1.5a22.29,22.29,0,0,1-4.26-2,10.1,10.1,0,0,1-2.92-2.59,5.45,5.45,0,0,1-1-3.28,6.67,6.67,0,0,1,.79-3.35,7.54,7.54,0,0,1,2.21-2.47,10.59,10.59,0,0,1,3.35-1.58,14.62,14.62,0,0,1,8.61.18,10,10,0,0,1,3.33,2,10.12,10.12,0,0,1,2.27,3.14,14.88,14.88,0,0,1,1.23,4.35,2.49,2.49,0,0,0,2.51,2.1h8.77a2.59,2.59,0,0,0,1.8-.72,2.34,2.34,0,0,0,.72-1.73,19.83,19.83,0,0,0-2.26-9,21.76,21.76,0,0,0-5.66-6.81,26.37,26.37,0,0,0-8-4.31,29.68,29.68,0,0,0-17.95-.25,25.72,25.72,0,0,0-7.8,3.78,20.5,20.5,0,0,0-5.68,6.22,16.59,16.59,0,0,0-2.24,8.55,15.56,15.56,0,0,0,2.27,8.41A21.9,21.9,0,0,0,279,78a34.51,34.51,0,0,0,7.23,4.08c2.52,1.06,5,2,7.47,2.72q2.4.73,5,1.64a21.76,21.76,0,0,1,4.35,2.06A9.74,9.74,0,0,1,306,91.26a6.16,6.16,0,0,1,1,3.63,6.06,6.06,0,0,1-.84,3.31,7.89,7.89,0,0,1-2.37,2.42,11.11,11.11,0,0,1-3.51,1.49,18.16,18.16,0,0,1-9.31-.18,11.69,11.69,0,0,1-3.85-2,10.69,10.69,0,0,1-2.71-3.19,12.67,12.67,0,0,1-1.43-4.47,2.49,2.49,0,0,0-2.51-2.09h-8.73a2.59,2.59,0,0,0-1.81.73,2.34,2.34,0,0,0-.71,1.74,19,19,0,0,0,2.59,9.26,22.72,22.72,0,0,0,6.18,6.78,28.34,28.34,0,0,0,8.45,4.18,32.55,32.55,0,0,0,9.55,1.43,33.72,33.72,0,0,0,8.72-1.16,26.7,26.7,0,0,0,8-3.55,20.11,20.11,0,0,0,5.91-6.07,16.18,16.18,0,0,0,2.36-8.74,17.51,17.51,0,0,0-1-6A18.1,18.1,0,0,0,317.19,83.87Z" fill="#2f3a3e" /><ns0:path d="M373.2,44.73h-8.08a2.47,2.47,0,0,0-2.53,2.4V72.21H340.08V47.13a2.47,2.47,0,0,0-2.53-2.4h-8a2.47,2.47,0,0,0-2.53,2.4v63.92a2.47,2.47,0,0,0,2.53,2.4h8a2.47,2.47,0,0,0,2.53-2.4V83.91h22.51v27.14a2.47,2.47,0,0,0,2.53,2.4h8.08a2.47,2.47,0,0,0,2.53-2.4V47.13A2.47,2.47,0,0,0,373.2,44.73Z" fill="#2f3a3e" /><ns0:path d="M165.93,124.53h-3.06v8.18h-1.63v-8.18h-3v-1.29h7.73Z" fill="#2f3a3e" /><ns0:path d="M175.34,132.71h-1.6v-4.23h-3.39v4.23h-1.59v-9.47h1.59v4h3.39v-4h1.6Z" fill="#2f3a3e" /><ns0:path d="M184.74,128.47h-4.1v3h4.79v1.27H179v-9.47h6.39v1.29h-4.75v2.67h4.1Z" fill="#2f3a3e" /><ns0:path d="M198.93,132.71v-9.47h3.18a6,6,0,0,1,1.34.16,3.35,3.35,0,0,1,1.09.46,2.24,2.24,0,0,1,.74.8,2.29,2.29,0,0,1,.26,1.15,1.87,1.87,0,0,1-.41,1.2,2.6,2.6,0,0,1-1.09.77,2.66,2.66,0,0,1,.74.32,2.07,2.07,0,0,1,.54.49,2.19,2.19,0,0,1,.34.63,2.34,2.34,0,0,1,.12.74,2.59,2.59,0,0,1-.26,1.19,2.43,2.43,0,0,1-.72.86,3.33,3.33,0,0,1-1.09.52,5.09,5.09,0,0,1-1.36.19Zm1.65-5.48h1.57a2.71,2.71,0,0,0,.69-.09,1.64,1.64,0,0,0,.55-.26,1.27,1.27,0,0,0,.37-.42,1.19,1.19,0,0,0,.14-.57,1.34,1.34,0,0,0-.13-.61,1.13,1.13,0,0,0-.37-.42,1.65,1.65,0,0,0-.56-.24,3.37,3.37,0,0,0-.7-.08h-1.56Zm0,1.19v3h1.79a2.38,2.38,0,0,0,.71-.11,1.74,1.74,0,0,0,.55-.3,1.35,1.35,0,0,0,.37-.46,1.37,1.37,0,0,0,.13-.61,1.66,1.66,0,0,0-.12-.64,1.29,1.29,0,0,0-.33-.48,1.53,1.53,0,0,0-.53-.3,2.31,2.31,0,0,0-.7-.11Z" fill="#2f3a3e" /><ns0:path d="M215.7,128.59a5.7,5.7,0,0,1-.23,1.61,4.16,4.16,0,0,1-.67,1.36,3.3,3.3,0,0,1-1.12.94,3.39,3.39,0,0,1-1.58.35,3.19,3.19,0,0,1-2.66-1.29,4.18,4.18,0,0,1-.66-1.36,5.73,5.73,0,0,1-.22-1.61v-1.21a5.92,5.92,0,0,1,.1-1.09,5,5,0,0,1,.29-1,4.25,4.25,0,0,1,.49-.87,3.08,3.08,0,0,1,.68-.69,3.18,3.18,0,0,1,.89-.45,3.52,3.52,0,0,1,1.09-.16,3.27,3.27,0,0,1,2.7,1.29,4.1,4.1,0,0,1,.68,1.36,5.73,5.73,0,0,1,.23,1.61Zm-1.65-1.22a6.32,6.32,0,0,0-.1-1.06,3.1,3.1,0,0,0-.32-.94,1.93,1.93,0,0,0-.6-.67,1.61,1.61,0,0,0-.93-.26,1.57,1.57,0,0,0-.92.26,1.85,1.85,0,0,0-.58.67,3.09,3.09,0,0,0-.3.94,7.05,7.05,0,0,0-.09,1.06v1.22a6.84,6.84,0,0,0,.1,1.06,3.22,3.22,0,0,0,.3.94,1.87,1.87,0,0,0,.58.68,1.56,1.56,0,0,0,.92.26,1.6,1.6,0,0,0,.93-.26,2,2,0,0,0,.6-.68,3.08,3.08,0,0,0,.32-.94,6.6,6.6,0,0,0,.1-1.06Z" fill="#2f3a3e" /><ns0:path d="M225.44,123.25v6.34a3.64,3.64,0,0,1-.25,1.33,3,3,0,0,1-.67,1,2.94,2.94,0,0,1-1,.66,3.81,3.81,0,0,1-1.37.23,3.67,3.67,0,0,1-1.34-.23,2.91,2.91,0,0,1-1.7-1.69,3.66,3.66,0,0,1-.25-1.34v-6.34h1.61v6.34a2.93,2.93,0,0,0,.12.8,1.88,1.88,0,0,0,.31.63,1.42,1.42,0,0,0,.51.41,1.62,1.62,0,0,0,.71.15,1.71,1.71,0,0,0,.73-.15,1.45,1.45,0,0,0,.53-.41,1.82,1.82,0,0,0,.32-.63,3,3,0,0,0,.12-.8v-6.34Z" fill="#2f3a3e" /><ns0:path d="M232.32,129h-1.67v3.69H229v-9.47h3.15a5.43,5.43,0,0,1,1.41.19,3.29,3.29,0,0,1,1.12.53,2.41,2.41,0,0,1,.73.89,2.82,2.82,0,0,1,.26,1.25,2.71,2.71,0,0,1-.13.87,2.52,2.52,0,0,1-.37.71,2.67,2.67,0,0,1-.57.56,3.66,3.66,0,0,1-.74.41l2.11,4v.08h-1.75Zm-1.67-1.26h1.51a2.46,2.46,0,0,0,.75-.11,1.81,1.81,0,0,0,.59-.32,1.41,1.41,0,0,0,.39-.5,1.61,1.61,0,0,0,.14-.68,1.78,1.78,0,0,0-.13-.7,1.38,1.38,0,0,0-.37-.51,1.64,1.64,0,0,0-.59-.32,2.81,2.81,0,0,0-.78-.11h-1.5Z" fill="#2f3a3e" /><ns0:path d="M245.43,132.71h-1.65l-3.24-6.51v6.51h-1.66v-9.47h1.66l3.23,6.5v-6.5h1.66Z" fill="#2f3a3e" /><ns0:path d="M254.84,128.47h-4.1v3h4.79v1.27H249.1v-9.47h6.39v1.29h-4.75v2.67h4.1Z" fill="#2f3a3e" /><ns0:path d="M265.18,129.19h-5.48v-1.25h5.48Z" fill="#2f3a3e" /><ns0:path d="M273.86,130.52h-3.11l-.68,2.2h-1.7l3.23-9.47H273l3.17,9.47h-1.69Zm-2.69-1.33h2.28l-1.13-3.71Z" fill="#2f3a3e" /><ns0:path d="M285.73,131.53a3.42,3.42,0,0,1-.59.53,3.93,3.93,0,0,1-.77.42,4.85,4.85,0,0,1-.92.27,5.47,5.47,0,0,1-1.06.1,3.62,3.62,0,0,1-1.59-.33,3.38,3.38,0,0,1-1.17-.91,4.05,4.05,0,0,1-.73-1.36,5.61,5.61,0,0,1-.26-1.68V127.4a5.54,5.54,0,0,1,.25-1.68,4.15,4.15,0,0,1,.71-1.36,3.31,3.31,0,0,1,1.13-.91,3.37,3.37,0,0,1,1.53-.34,4.42,4.42,0,0,1,1.38.2,3,3,0,0,1,1,.58,2.76,2.76,0,0,1,.69.93,3.73,3.73,0,0,1,.32,1.22h-1.61a2.94,2.94,0,0,0-.19-.69,1.59,1.59,0,0,0-.35-.52,1.47,1.47,0,0,0-.53-.33,2.13,2.13,0,0,0-.74-.11,1.59,1.59,0,0,0-.89.24,2,2,0,0,0-.62.66,3.16,3.16,0,0,0-.36,1,5.69,5.69,0,0,0-.12,1.14v1.18a5.52,5.52,0,0,0,.13,1.13,3,3,0,0,0,.38,1,2,2,0,0,0,.66.66,1.88,1.88,0,0,0,1,.25l.48,0a3,3,0,0,0,.47-.09,2.13,2.13,0,0,0,.41-.17,1,1,0,0,0,.3-.25v-1.89h-1.8v-1.21h3.41Z" fill="#2f3a3e" /><ns0:path d="M293.89,130.52h-3.11l-.68,2.2h-1.7l3.23-9.47h1.44l3.17,9.47h-1.69Zm-2.69-1.33h2.28l-1.13-3.71Z" fill="#2f3a3e" /><ns0:path d="M299.3,123.25h5.92v1.29h-2.15v6.89h2.15v1.29H299.3v-1.29h2.11v-6.89H299.3Z" fill="#2f3a3e" /><ns0:path d="M315.54,132.71h-1.65l-3.24-6.51v6.51H309v-9.47h1.66l3.23,6.5v-6.5h1.66Z" fill="#2f3a3e" /><ns0:path d="M334.29,130.28a1.17,1.17,0,0,0-.15-.59,1.46,1.46,0,0,0-.42-.45,2.89,2.89,0,0,0-.64-.34q-.37-.15-.81-.27a9.52,9.52,0,0,1-1.16-.4,4.54,4.54,0,0,1-1-.59,2.91,2.91,0,0,1-.73-.81,2.06,2.06,0,0,1-.28-1.08,2.17,2.17,0,0,1,.28-1.1,2.61,2.61,0,0,1,.74-.82,3.52,3.52,0,0,1,1.08-.52,4.55,4.55,0,0,1,1.29-.18,4.21,4.21,0,0,1,1.34.21,3.51,3.51,0,0,1,1.09.59,2.84,2.84,0,0,1,.74.91,2.59,2.59,0,0,1,.28,1.17H334.3a2.17,2.17,0,0,0-.16-.65,1.49,1.49,0,0,0-.36-.51,1.57,1.57,0,0,0-.56-.33,2.26,2.26,0,0,0-.76-.12,2.47,2.47,0,0,0-.68.09,1.62,1.62,0,0,0-.54.27,1.27,1.27,0,0,0-.36.42,1.19,1.19,0,0,0-.13.56,1,1,0,0,0,.18.57,1.65,1.65,0,0,0,.46.43,3.22,3.22,0,0,0,.66.32q.37.13.78.24a8.54,8.54,0,0,1,1.19.43,4.31,4.31,0,0,1,1,.62,2.81,2.81,0,0,1,.68.83,2.27,2.27,0,0,1,.25,1.09,2.17,2.17,0,0,1-.28,1.11,2.5,2.5,0,0,1-.75.81,3.52,3.52,0,0,1-1.09.49,5,5,0,0,1-1.3.17,4.9,4.9,0,0,1-.91-.08,4.28,4.28,0,0,1-.86-.25,3.82,3.82,0,0,1-.77-.42,3.05,3.05,0,0,1-.62-.58,2.6,2.6,0,0,1-.57-1.63h1.65a2,2,0,0,0,.2.75,1.55,1.55,0,0,0,.44.53,1.91,1.91,0,0,0,.64.32,2.88,2.88,0,0,0,.81.11,2.76,2.76,0,0,0,.69-.08,1.76,1.76,0,0,0,.56-.25,1.24,1.24,0,0,0,.38-.41A1.11,1.11,0,0,0,334.29,130.28Z" fill="#2f3a3e" /><ns0:path d="M345.59,132.71H344v-4.23H340.6v4.23H339v-9.47h1.59v4H344v-4h1.6Z" fill="#2f3a3e" /><ns0:path d="M355,128.47h-4.1v3h4.79v1.27h-6.44v-9.47h6.39v1.29h-4.75v2.67H355Z" fill="#2f3a3e" /><ns0:path d="M361,131.44h4.75v1.27h-6.39v-9.47H361Z" fill="#2f3a3e" /><ns0:path d="M371,131.44h4.75v1.27h-6.39v-9.47H371Z" fill="#2f3a3e" /></ns0:svg></ns0:g>
+    <text x="162" y="467" fill="#F5F9FF" font-size="18" font-weight="500">FjordvikSecurityAudit</text>
+      <rect x="496" y="448" width="140" height="27" rx="7" fill="#132D40" stroke="#2D4B5D"/>
+    <text x="566" y="466" text-anchor="middle" fill="#8CE9F9" font-size="14" font-weight="400">v1.0.0</text>
+    </g>
+    <path d="M44 486H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <g id="unified-project-row-5">
+<ns0:g xmlns:ns0="http://www.w3.org/2000/svg" id="unified-logo-5-powershell" transform="translate(44 493)" aria-hidden="true"><ns0:rect width="104" height="36" rx="6" fill="#F5F9FF" /><ns0:svg x="4" y="2" width="96" height="32" viewBox="0 0 384 240" preserveAspectRatio="xMidYMid meet" fill="none"><ns0:g clip-path="url(#logo-5-powershell-clip0)"><ns0:mask id="logo-5-powershell-mask0" mask-type="alpha" maskUnits="userSpaceOnUse" x="2" y="0" width="380" height="240"><ns0:rect width="355.113" height="241.732" rx="25" transform="matrix(1 0 -0.119498 0.992834 28.8866 0)" fill="white" /></ns0:mask><ns0:g mask="url(#logo-5-powershell-mask0)"><ns0:rect width="355.113" height="241.732" rx="25" transform="matrix(1 0 -0.119498 0.992834 28.8866 0)" fill="url(#logo-5-powershell-paint0_linear)" /><ns0:g filter="url(#logo-5-powershell-filter0_d)"><ns0:rect width="40.209" height="120.304" rx="15" transform="matrix(-0.636514 -0.69116 0.797679 -0.693014 79.2652 203.762)" fill="#E9E9E9" /></ns0:g><ns0:g filter="url(#logo-5-powershell-filter1_d)"><ns0:rect width="39.9772" height="120.328" rx="15" transform="matrix(0.795812 -0.695168 0.63463 0.692878 67.1067 64.3472)" fill="#EFEFEF" /></ns0:g><ns0:g filter="url(#logo-5-powershell-filter2_d)"><ns0:rect width="39.586" height="121.952" rx="10" transform="matrix(0.116569 -0.99283 1 -4.22614e-08 192.099 200.583)" fill="#EFEFEF" /></ns0:g></ns0:g></ns0:g><ns0:defs><ns0:filter id="logo-5-powershell-filter0_d" x="-40.1238" y="13.6796" width="309.149" height="299.001" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><ns0:feFlood flood-opacity="0" result="BackgroundImageFix" /><ns0:feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" /><ns0:feOffset dy="15" /><ns0:feGaussianBlur stdDeviation="50" /><ns0:feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.5 0" /><ns0:feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" /><ns0:feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" /></ns0:filter><ns0:filter id="logo-5-powershell-filter1_d" x="-26.7054" y="-42.3455" width="295.802" height="298.967" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><ns0:feFlood flood-opacity="0" result="BackgroundImageFix" /><ns0:feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" /><ns0:feOffset dy="15" /><ns0:feGaussianBlur stdDeviation="50" /><ns0:feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.75 0" /><ns0:feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" /><ns0:feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" /></ns0:filter><ns0:filter id="logo-5-powershell-filter2_d" x="93.1961" y="76.2808" width="324.372" height="239.302" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><ns0:feFlood flood-opacity="0" result="BackgroundImageFix" /><ns0:feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" /><ns0:feOffset dy="15" /><ns0:feGaussianBlur stdDeviation="50" /><ns0:feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" /><ns0:feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow" /><ns0:feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape" /></ns0:filter><ns0:linearGradient id="logo-5-powershell-paint0_linear" x1="0" y1="0" x2="327.506" y2="274.653" gradientUnits="userSpaceOnUse"><ns0:stop stop-color="#2E466A" /><ns0:stop offset="0.53125" stop-color="#1C2C40" /><ns0:stop offset="1" stop-color="#00040A" /></ns0:linearGradient><ns0:clipPath id="logo-5-powershell-clip0"><ns0:rect width="384" height="240" fill="white" /></ns0:clipPath></ns0:defs></ns0:svg></ns0:g>
+    <text x="162" y="517" fill="#F5F9FF" font-size="18" font-weight="500">SecurityIdentityAnalyzer</text>
+      <rect x="496" y="498" width="140" height="27" rx="7" fill="#132D40" stroke="#2D4B5D"/>
+    <text x="566" y="516" text-anchor="middle" fill="#8CE9F9" font-size="14" font-weight="400">v1.1.0</text>
+    </g>
   </g>
-  <g>
-    <rect x="28" y="490" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="518" fill="#F5F9FF" font-size="16" font-weight="500">SecurityBaselineChecker</text>
-    <text x="44" y="543" fill="#BBD5E5" font-size="11.25" font-weight="400">Python-based security automation tool for endpoint baseline checks, risk scoring, endpoint</text>
-    <text x="44" y="563" fill="#BBD5E5" font-size="11.25" font-weight="400">prioritization, and structured reporting.</text>
-    <path d="M44 576H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="593" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="611" fill="#F5F9FF" font-size="11" font-weight="400">Python</text>
-    <text x="198" y="593" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="611" fill="#F5F9FF" font-size="11" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-10</tspan></text>
-    <text x="464" y="593" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="611" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-10</text>
-  </g>
-  <g>
-    <rect x="28" y="643" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="671" fill="#F5F9FF" font-size="16" font-weight="500">FjordvikSecurityAudit</text>
-    <text x="44" y="696" fill="#BBD5E5" font-size="11.25" font-weight="400">Bash and PowerShell security audit tool for server inventory checks, authentication event</text>
-    <text x="44" y="716" fill="#BBD5E5" font-size="11.25" font-weight="400">analysis, and structured security reporting.</text>
-    <path d="M44 729H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="746" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="764" fill="#F5F9FF" font-size="11" font-weight="400">Shell</text>
-    <text x="198" y="746" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="764" fill="#F5F9FF" font-size="11" font-weight="400">v1.0.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-08</tspan></text>
-    <text x="464" y="746" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="764" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-08</text>
-  </g>
-  <g>
-    <rect x="28" y="796" width="624" height="139" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="824" fill="#F5F9FF" font-size="16" font-weight="500">SecurityIdentityAnalyzer</text>
-    <text x="44" y="849" fill="#BBD5E5" font-size="11.25" font-weight="400">PowerShell-based identity security analyzer for authentication event correlation, threat</text>
-    <text x="44" y="869" fill="#BBD5E5" font-size="11.25" font-weight="400">detection, and structured security reporting.</text>
-    <path d="M44 882H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
-    <text x="44" y="899" fill="#8CE9F9" font-size="10" font-weight="400">Language</text>
-    <text x="44" y="917" fill="#F5F9FF" font-size="11" font-weight="400">PowerShell</text>
-    <text x="198" y="899" fill="#8CE9F9" font-size="10" font-weight="400">Latest release</text>
-    <text x="198" y="917" fill="#F5F9FF" font-size="11" font-weight="400">v1.1.0<tspan dx="8" fill="#BBD5E5" font-size="10" font-weight="400"> Published 2026-12-03</tspan></text>
-    <text x="464" y="899" fill="#8CE9F9" font-size="10" font-weight="400">Last push</text>
-    <text x="464" y="917" fill="#F5F9FF" font-size="11" font-weight="400">2026-12-03</text>
+  <text x="28" y="561" fill="#F5F9FF" font-size="17" font-weight="500">CI status</text>
+  <text x="652" y="561" text-anchor="end" fill="#BBD5E5" font-size="12" font-weight="400">Latest completed · UTC</text>
+  <g id="unified-ci-list">
+    <rect x="28" y="573" width="624" height="84" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    <path d="M340 585V645" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>
+    <g id="unified-ci-1">
+    <text x="44" y="596" fill="#F5F9FF" font-size="18" font-weight="500">LogVigil</text>
+      <path d="M45 614L50 619L60 608" fill="none" stroke="#8CDEB1" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="68" y="619" fill="#8CDEB1" font-size="16" font-weight="500">Success</text>
+    <text x="44" y="639" fill="#BBD5E5" font-size="12" font-weight="400">2026-10-18</text>
+      <text x="324" y="639" text-anchor="end" fill="#8CE9F9" font-size="12" font-weight="400">Workflow active</text>
+    </g>
+    <g id="unified-ci-2">
+    <text x="356" y="596" fill="#F5F9FF" font-size="18" font-weight="500">SecOpsForge</text>
+      <path d="M357 614L362 619L372 608" fill="none" stroke="#8CDEB1" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="380" y="619" fill="#8CDEB1" font-size="16" font-weight="500">Success</text>
+    <text x="356" y="639" fill="#BBD5E5" font-size="12" font-weight="400">2026-11-05</text>
+      <text x="636" y="639" text-anchor="end" fill="#8CE9F9" font-size="12" font-weight="400">Workflow active</text>
+    </g>
   </g>
 </svg>

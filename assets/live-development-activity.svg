@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="494"
-     viewBox="0 0 680 494" role="img" aria-labelledby="activity-title activity-description">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="378"
+     viewBox="0 0 680 378" role="img" aria-labelledby="activity-title activity-description">
   <title id="activity-title">Live Development Activity</title>
-  <desc id="activity-description">4 recent events from a bounded history of qualifying public code projects. Collected 2026-12-30 02:07 UTC · Recent verified commits and releases.</desc>
+  <desc id="activity-description">4 recent events from a bounded history of qualifying public code projects. Collected 2026-12-30 09:46 UTC · Recent verified commits and releases. Timeline motion highlights historical records. NordhamnSecurityAnalyzer. Release. 2026-12-27T21:43:56Z. Stable release v1.1.0. NordhamnSecurityAnalyzer. Commit. 2026-12-27T21:40:34Z. Release v1.1.0 - Security Automation Integrity and Reliability. Author m-mehdi-sec, SHA 34455d85aff3. NordhamnSecurityAnalyzer. Commit. 2026-12-21T14:33:06Z. Improve architecture diagram and README file navigation. Author m-mehdi-sec, SHA 4be64a749e02. NordhamnSecurityAnalyzer. Release. 2026-12-21T14:20:03Z. Stable release v1.0.0. </desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
@@ -26,44 +26,44 @@
       <circle cx="0" cy="0" r="1.25" fill="#61BEE0" fill-opacity=".15"/>
     </pattern>
     <clipPath id="profile-texture-clip">
-      <rect x="1" y="1" width="678" height="492" rx="18"/>
+      <rect x="1" y="1" width="678" height="376" rx="18"/>
     </clipPath>
     <radialGradient id="profile-signal-glow">
       <stop stop-color="#75EAFF" stop-opacity=".45"/>
       <stop offset="1" stop-color="#75EAFF" stop-opacity="0"/>
     </radialGradient>
     <mask id="profile-activity-clearance" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse"
-          x="0" y="0" width="680" height="494" style="mask-type: luminance">
-      <rect width="680" height="494" fill="white"/>
+          x="0" y="0" width="680" height="378" style="mask-type: luminance">
+      <rect width="680" height="378" fill="white"/>
       <rect x="24" y="18" width="566" height="60" fill="black"/>
-      <rect x="24" y="86" width="632" height="390" fill="black"/>
+      <rect x="24" y="86" width="632" height="274" fill="black"/>
     </mask>
   </defs>
-  <rect x="1" y="1" width="678" height="492" rx="18" fill="url(#activity-background)"/>
-  <rect x="1" y="1" width="678" height="492" rx="18" fill="url(#activity-halo)"/>
+  <rect x="1" y="1" width="678" height="376" rx="18" fill="url(#activity-background)"/>
+  <rect x="1" y="1" width="678" height="376" rx="18" fill="url(#activity-halo)"/>
   <g clip-path="url(#profile-texture-clip)" aria-hidden="true" opacity=".66">
-    <rect width="680" height="494" fill="url(#profile-grid)"/>
+    <rect width="680" height="378" fill="url(#profile-grid)"/>
     <g fill="none" stroke="#61BEE0" stroke-opacity=".29" stroke-linecap="round">
       <path d="M-1 15L16 15L23 8L112 8"/>
       <path d="M681 12L643 12L635 20L609 20"/>
       <path d="M681 22L665 22L653 34L630 34"/>
-      <path d="M-1 481L18 481L23 486L132 486"/>
-      <path d="M681 481L662 481L657 486L548 486"/>
-      <path d="M-1 102L9 102L18 111L18 151"/>
-      <path d="M681 191L671 191L662 200L662 258"/>
-      <path d="M-1 298L9 298L18 307L18 365"/>
-      <path d="M681 405L671 405L662 414L662 454"/>
+      <path d="M-1 365L18 365L23 370L132 370"/>
+      <path d="M681 365L662 365L657 370L548 370"/>
+      <path d="M-1 102L9 102L18 111L18 126"/>
+      <path d="M681 162L671 162L662 171L662 204"/>
+      <path d="M-1 240L9 240L18 249L18 282"/>
+      <path d="M681 318L671 318L662 327L662 342"/>
     </g>
     <g fill="#61BEE0" fill-opacity=".53">
       <circle cx="112" cy="8" r="1.6"/>
       <circle cx="609" cy="20" r="1.6"/>
       <circle cx="630" cy="34" r="1.6"/>
-      <circle cx="132" cy="486" r="1.6"/>
-      <circle cx="548" cy="486" r="1.6"/>
-      <circle cx="18" cy="151" r="1.6"/>
-      <circle cx="662" cy="258" r="1.6"/>
-      <circle cx="18" cy="365" r="1.6"/>
-      <circle cx="662" cy="454" r="1.6"/>
+      <circle cx="132" cy="370" r="1.6"/>
+      <circle cx="548" cy="370" r="1.6"/>
+      <circle cx="18" cy="126" r="1.6"/>
+      <circle cx="662" cy="204" r="1.6"/>
+      <circle cx="18" cy="282" r="1.6"/>
+      <circle cx="662" cy="342" r="1.6"/>
     </g>
   </g>
   <!-- Circuit arrival: .15s merge, .45s hold, .80s fade, .20s dark reset. -->
@@ -130,7 +130,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 481L18 481L23 486L132 486" calcMode="linear"
+        <animateMotion path="M-1 365L18 365L23 370L132 370" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.82417582;1"
                        dur="9.1s" begin="-2s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -139,7 +139,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(132 486)" opacity="0">
+      <g transform="translate(132 370)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.82417582;0.84065934;0.89010989;0.97802198;1"
                  dur="9.1s" begin="-2s" repeatCount="indefinite"/>
@@ -150,7 +150,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 481L662 481L657 486L548 486" calcMode="linear"
+        <animateMotion path="M681 365L662 365L657 370L548 370" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.79220779;1"
                        dur="7.7s" begin="-3.9s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -159,7 +159,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(548 486)" opacity="0">
+      <g transform="translate(548 370)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.79220779;0.81168831;0.87012987;0.97402597;1"
                  dur="7.7s" begin="-3.9s" repeatCount="indefinite"/>
@@ -170,7 +170,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 102L9 102L18 111L18 151" calcMode="linear"
+        <animateMotion path="M-1 102L9 102L18 111L18 126" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.74603175;1"
                        dur="6.3s" begin="-1.6s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -179,7 +179,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(18 151)" opacity="0">
+      <g transform="translate(18 126)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
                  dur="6.3s" begin="-1.6s" repeatCount="indefinite"/>
@@ -190,19 +190,19 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 191L671 191L662 200L662 258" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.72413793;1"
-                       dur="5.8s" begin="-3s" repeatCount="indefinite"/>
+        <animateMotion path="M681 162L671 162L662 171L662 204" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.71428571;1"
+                       dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.10862069;0.72413793;0.75;1"
-                 dur="5.8s" begin="-3s" repeatCount="indefinite"/>
+                 keyTimes="0;0.10714286;0.71428571;0.74107143;1"
+                 dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(662 258)" opacity="0">
+      <g transform="translate(662 204)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.72413793;0.75;0.82758621;0.96551724;1"
-                 dur="5.8s" begin="-3s" repeatCount="indefinite"/>
+                 keyTimes="0;0.71428571;0.74107143;0.82142857;0.96428571;1"
+                 dur="5.6s" begin="-2.8s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
@@ -210,19 +210,19 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M-1 298L9 298L18 307L18 365" calcMode="linear"
-                       keyPoints="0;1;1" keyTimes="0;0.77142857;1"
-                       dur="7s" begin="-2.2s" repeatCount="indefinite"/>
+        <animateMotion path="M-1 240L9 240L18 249L18 282" calcMode="linear"
+                       keyPoints="0;1;1" keyTimes="0;0.72881356;1"
+                       dur="5.9s" begin="-1.8s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
-                 keyTimes="0;0.11571429;0.77142857;0.79285714;1"
-                 dur="7s" begin="-2.2s" repeatCount="indefinite"/>
+                 keyTimes="0;0.10932203;0.72881356;0.75423729;1"
+                 dur="5.9s" begin="-1.8s" repeatCount="indefinite"/>
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(18 365)" opacity="0">
+      <g transform="translate(18 282)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
-                 keyTimes="0;0.77142857;0.79285714;0.85714286;0.97142857;1"
-                 dur="7s" begin="-2.2s" repeatCount="indefinite"/>
+                 keyTimes="0;0.72881356;0.75423729;0.83050847;0.96610169;1"
+                 dur="5.9s" begin="-1.8s" repeatCount="indefinite"/>
         <circle r="3.4" fill="url(#profile-signal-glow)"/>
         <circle r="1.6" fill="#75EAFF"/>
         <circle r="1.4" fill="#8DF9FF"/>
@@ -230,7 +230,7 @@
     </g>
     <g>
       <g opacity="0">
-        <animateMotion path="M681 405L671 405L662 414L662 454" calcMode="linear"
+        <animateMotion path="M681 318L671 318L662 327L662 342" calcMode="linear"
                        keyPoints="0;1;1" keyTimes="0;0.74603175;1"
                        dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.85;.85;0;0"
@@ -239,7 +239,7 @@
         <circle r="3.2" fill="url(#profile-signal-glow)"/>
         <circle r="1.4" fill="#8DF9FF"/>
       </g>
-      <g transform="translate(662 454)" opacity="0">
+      <g transform="translate(662 342)" opacity="0">
         <animate attributeName="opacity" values="0;0;.85;.85;0;0"
                  keyTimes="0;0.74603175;0.76984127;0.84126984;0.96825397;1"
                  dur="6.3s" begin="-3.7s" repeatCount="indefinite"/>
@@ -249,40 +249,82 @@
       </g>
     </g>
   </g>
-  <rect x="1" y="1" width="678" height="492" rx="18" fill="none" stroke="url(#activity-edge)" stroke-width="1.5"/>
+  <rect x="1" y="1" width="678" height="376" rx="18" fill="none" stroke="url(#activity-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
-  <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">Live Development Activity</text>
-  <text x="28" y="63" fill="#BBD5E5" font-size="10" font-weight="400">Collected 2026-12-30 02:07 UTC · Recent verified commits and releases</text>
+  <text x="28" y="41" fill="#F5F9FF" font-size="19" font-weight="500">Live Development Activity</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="10" font-weight="400">Collected 2026-12-30 09:46 UTC · Recent verified commits and releases</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
-  <g>
-    <rect x="28" y="90" width="624" height="77" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="109" fill="#8CE9F9" font-size="11" font-weight="500">Release</text>
-    <text x="636" y="109" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Published 2026-12-27 21:43:56 UTC</text>
-    <text x="44" y="130" fill="#F5F9FF" font-size="16" font-weight="500">NordhamnSecurityAnalyzer</text>
-    <text x="44" y="151" fill="#BBD5E5" font-size="11.25" font-weight="400">Stable release v1.1.0</text>
+  <rect x="28" y="86" width="624" height="274" rx="12" fill="#0C1928" fill-opacity=".7" stroke="#2D4B5D"/>
+  <path id="activity-timeline-rail" d="M48 102L48 318" fill="none" stroke="#365E72" stroke-width="1.2"/>
+  <g id="activity-row-1">
+    <g id="activity-node-1" aria-hidden="true"><path d="M48 96L54 102L48 108L42 102Z" fill="#0C1928" stroke="#8CDEB1" stroke-width="1.5" stroke-linejoin="round"/><circle cx="48" cy="102" r="1.8" fill="#8CDEB1"/></g>
+    <text x="72" y="108" fill="#8CDEB1" font-size="11" font-weight="500">Release</text>
+    <text x="636" y="108" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Published 2026-12-27 21:43:56 UTC</text>
+    <text x="138" y="108" fill="#F5F9FF" font-size="14" font-weight="400">NordhamnSecurityAnalyzer</text>
+    <text x="138" y="128" fill="#BBD5E5" font-size="11.25" font-weight="400">Stable release v1.1.0</text>
   </g>
-  <g>
-    <rect x="28" y="179" width="624" height="95" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="198" fill="#8CE9F9" font-size="11" font-weight="500">Commit</text>
-    <text x="636" y="198" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Committer 2026-12-27 21:40:34 UTC</text>
-    <text x="44" y="219" fill="#F5F9FF" font-size="16" font-weight="500">NordhamnSecurityAnalyzer</text>
-    <text x="44" y="240" fill="#BBD5E5" font-size="11.25" font-weight="400">Release v1.1.0 - Security Automation Integrity and Reliability</text>
-    <text x="44" y="258" fill="#BBD5E5" font-size="10" font-weight="400">Author m-mehdi-sec · SHA 34455d85aff3</text>
+  <path d="M72 146H636" fill="none" stroke="#2D4B5D" stroke-opacity=".75"/>
+  <g id="activity-row-2">
+    <g id="activity-node-2" aria-hidden="true"><circle cx="48" cy="162" r="5" fill="#0C1928" stroke="#8CE9F9" stroke-width="1.5"/><circle cx="48" cy="162" r="1.8" fill="#8CE9F9"/></g>
+    <text x="72" y="168" fill="#8CE9F9" font-size="11" font-weight="500">Commit</text>
+    <text x="636" y="168" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Committer 2026-12-27 21:40:34 UTC</text>
+    <text x="138" y="168" fill="#F5F9FF" font-size="14" font-weight="400">NordhamnSecurityAnalyzer</text>
+    <text x="138" y="188" fill="#BBD5E5" font-size="11.25" font-weight="400">Release v1.1.0 - Security Automation Integrity and Reliability</text>
+    <text x="138" y="206" fill="#BBD5E5" font-size="10" font-weight="400">Author m-mehdi-sec · SHA 34455d85aff3</text>
   </g>
-  <g>
-    <rect x="28" y="286" width="624" height="95" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="305" fill="#8CE9F9" font-size="11" font-weight="500">Commit</text>
-    <text x="636" y="305" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Committer 2026-12-21 14:33:06 UTC</text>
-    <text x="44" y="326" fill="#F5F9FF" font-size="16" font-weight="500">NordhamnSecurityAnalyzer</text>
-    <text x="44" y="347" fill="#BBD5E5" font-size="11.25" font-weight="400">Improve architecture diagram and README file navigation</text>
-    <text x="44" y="365" fill="#BBD5E5" font-size="10" font-weight="400">Author m-mehdi-sec · SHA 4be64a749e02</text>
+  <path d="M72 224H636" fill="none" stroke="#2D4B5D" stroke-opacity=".75"/>
+  <g id="activity-row-3">
+    <g id="activity-node-3" aria-hidden="true"><circle cx="48" cy="240" r="5" fill="#0C1928" stroke="#8CE9F9" stroke-width="1.5"/><circle cx="48" cy="240" r="1.8" fill="#8CE9F9"/></g>
+    <text x="72" y="246" fill="#8CE9F9" font-size="11" font-weight="500">Commit</text>
+    <text x="636" y="246" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Committer 2026-12-21 14:33:06 UTC</text>
+    <text x="138" y="246" fill="#F5F9FF" font-size="14" font-weight="400">NordhamnSecurityAnalyzer</text>
+    <text x="138" y="266" fill="#BBD5E5" font-size="11.25" font-weight="400">Improve architecture diagram and README file navigation</text>
+    <text x="138" y="284" fill="#BBD5E5" font-size="10" font-weight="400">Author m-mehdi-sec · SHA 4be64a749e02</text>
   </g>
-  <g>
-    <rect x="28" y="393" width="624" height="77" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-    <text x="44" y="412" fill="#8CE9F9" font-size="11" font-weight="500">Release</text>
-    <text x="636" y="412" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Published 2026-12-21 14:20:03 UTC</text>
-    <text x="44" y="433" fill="#F5F9FF" font-size="16" font-weight="500">NordhamnSecurityAnalyzer</text>
-    <text x="44" y="454" fill="#BBD5E5" font-size="11.25" font-weight="400">Stable release v1.0.0</text>
+  <path d="M72 302H636" fill="none" stroke="#2D4B5D" stroke-opacity=".75"/>
+  <g id="activity-row-4">
+    <g id="activity-node-4" aria-hidden="true"><path d="M48 312L54 318L48 324L42 318Z" fill="#0C1928" stroke="#8CDEB1" stroke-width="1.5" stroke-linejoin="round"/><circle cx="48" cy="318" r="1.8" fill="#8CDEB1"/></g>
+    <text x="72" y="324" fill="#8CDEB1" font-size="11" font-weight="500">Release</text>
+    <text x="636" y="324" text-anchor="end" font-size="10" font-weight="400" fill="#BBD5E5">Published 2026-12-21 14:20:03 UTC</text>
+    <text x="138" y="324" fill="#F5F9FF" font-size="14" font-weight="400">NordhamnSecurityAnalyzer</text>
+    <text x="138" y="344" fill="#BBD5E5" font-size="11.25" font-weight="400">Stable release v1.0.0</text>
+  </g>
+  <g id="activity-timeline-motion" class="motion" aria-hidden="true">
+    <g id="activity-timeline-signal" opacity="0">
+      <animateMotion path="M48 102L48 318" calcMode="linear" keyPoints="0;0;0.277777778;0.277777778;0.638888889;0.638888889;1;1" keyTimes="0;0.133212146;0.28901579;0.343287405;0.545832231;0.600103846;0.802648672;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;.75;.75;0;0"
+               keyTimes="0;0.044404049;0.078940531;0.802648672;0.824357318;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
+      <circle r="5" fill="url(#profile-signal-glow)"/>
+      <circle r="1.6" fill="#8DF9FF"/>
+    </g>
+    <g id="activity-timeline-pulse-1" transform="translate(48 102)" opacity="0">
+      <animate attributeName="opacity" values="0;0;.8;.8;0;0"
+               keyTimes="0;0.078940531;0.090781611;0.12334458;0.162814846;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
+      <circle r="8" fill="#8CDEB1" fill-opacity=".09"/>
+      <circle r="7" fill="none" stroke="#8CDEB1" stroke-width="1" stroke-opacity=".7"/>
+      <circle r="2" fill="#8CDEB1"/>
+    </g>
+    <g id="activity-timeline-pulse-2" transform="translate(48 162)" opacity="0">
+      <animate attributeName="opacity" values="0;0;.8;.8;0;0"
+               keyTimes="0;0.28901579;0.30085687;0.333419839;0.372890105;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
+      <circle r="8" fill="#8CE9F9" fill-opacity=".09"/>
+      <circle r="7" fill="none" stroke="#8CE9F9" stroke-width="1" stroke-opacity=".7"/>
+      <circle r="2" fill="#8CE9F9"/>
+    </g>
+    <g id="activity-timeline-pulse-3" transform="translate(48 240)" opacity="0">
+      <animate attributeName="opacity" values="0;0;.8;.8;0;0"
+               keyTimes="0;0.545832231;0.557673311;0.59023628;0.629706545;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
+      <circle r="8" fill="#8CE9F9" fill-opacity=".09"/>
+      <circle r="7" fill="none" stroke="#8CE9F9" stroke-width="1" stroke-opacity=".7"/>
+      <circle r="2" fill="#8CE9F9"/>
+    </g>
+    <g id="activity-timeline-pulse-4" transform="translate(48 318)" opacity="0">
+      <animate attributeName="opacity" values="0;0;.8;.8;0;0"
+               keyTimes="0;0.802648672;0.814489752;0.847052721;0.886522986;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
+      <circle r="8" fill="#8CDEB1" fill-opacity=".09"/>
+      <circle r="7" fill="none" stroke="#8CDEB1" stroke-width="1" stroke-opacity=".7"/>
+      <circle r="2" fill="#8CDEB1"/>
+    </g>
   </g>
 </svg>
