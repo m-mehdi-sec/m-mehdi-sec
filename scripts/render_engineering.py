@@ -232,7 +232,7 @@ def engineering_dashboard_card(snapshot, *, synthetic_preview=False):
 
 
 def dashboard_frame(prefix, title, description, subtitle, body, height, geometry, *, synthetic_preview=False,
-                    header_right="", extra_defs=""):
+                    header_right="", extra_defs="", title_size=22, subtitle_size=12):
     """Shared 680-unit dashboard shell with the established circuit texture."""
     defs, texture = dashboard_circuit_texture(height, geometry)
     if extra_defs:
@@ -264,8 +264,8 @@ def dashboard_frame(prefix, title, description, subtitle, body, height, geometry
 {texture}
   <rect x="1" y="1" width="{ENGINEERING_WIDTH - 2}" height="{height - 2}" rx="18" fill="none" stroke="url(#{prefix}-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
-  <text x="28" y="41" fill="{PRIMARY}" font-size="22" font-weight="500">{escape(title)}</text>
-  <text x="28" y="63" fill="{CAUTION if synthetic_preview else SECONDARY}" font-size="12" font-weight="{500 if synthetic_preview else 400}">{escape(subtitle)}</text>
+  <text x="28" y="41" fill="{PRIMARY}" font-size="{title_size}" font-weight="500">{escape(title)}</text>
+  <text x="28" y="63" fill="{CAUTION if synthetic_preview else SECONDARY}" font-size="{subtitle_size}" font-weight="{500 if synthetic_preview else 400}">{escape(subtitle)}</text>
 {header_right}  <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
 {body}
@@ -380,6 +380,9 @@ def validate_dashboard_frame(source, prefix):
     if motion is None or motion.get("class") != "motion":
         raise ValueError("Missing engineering circuit motion layer.")
     motion_nodes = set(motion.iter())
+    fixed_attributes = FIXED_ATTRIBUTES
+    if prefix == "unified":
+        fixed_attributes = FIXED_ATTRIBUTES | {"font-weight": {"400", "500", "600", "650", "700", "750"}}
     for node in root.iter():
         tag = node.tag.removeprefix(SVG)
         if tag not in ELEMENT_ATTRIBUTES or set(node.attrib) - ELEMENT_ATTRIBUTES[tag]:
@@ -417,7 +420,7 @@ def validate_dashboard_frame(source, prefix):
                 raise ValueError("Invalid engineering SVG opacity or offset.")
             if key == "id" and not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", value):
                 raise ValueError("Invalid engineering SVG identifier.")
-            if key in FIXED_ATTRIBUTES and value not in FIXED_ATTRIBUTES[key]:
+            if key in fixed_attributes and value not in fixed_attributes[key]:
                 raise ValueError("Invalid engineering SVG presentation attribute.")
     validate_signal_cycles(root, motion)
 

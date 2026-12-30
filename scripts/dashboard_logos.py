@@ -12,10 +12,10 @@ import re
 import xml.etree.ElementTree as ET
 
 if __package__:
-    from .render_profile_stats import ROOT, SVG, parse_card
+    from .render_profile_stats import FULL_WIDTH_BODY_SIZE, ROOT, SVG, parse_card
     from .profile_engineering_evidence import reviewed_identity
 else:
-    from render_profile_stats import ROOT, SVG, parse_card
+    from render_profile_stats import FULL_WIDTH_BODY_SIZE, ROOT, SVG, parse_card
     from profile_engineering_evidence import reviewed_identity
 
 
@@ -31,6 +31,7 @@ APPROVED_LOGOS = {
 LOGO_WIDTH = 104
 LOGO_HEIGHT = 36
 LOGO_X = 44
+PROJECT_NAME_FONT_SIZE = FULL_WIDTH_BODY_SIZE
 XLINK_HREF = "{http://www.w3.org/1999/xlink}href"
 
 # Phase 9.0 reviewed Bash implementations at f03f83f (FjordvikSecurityAudit)
@@ -170,7 +171,7 @@ def validate_and_remove_logos(root):
         # A logo is centered alongside the repository-name lines, rather than
         # being freely placed anywhere inside an otherwise valid SVG.
         name_lines = [text for text in parent.findall(SVG + "text")
-                      if text.get("x") == "162" and text.get("font-size") == "18"]
+                      if text.get("x") == "162" and text.get("font-size") == str(PROJECT_NAME_FONT_SIZE)]
         if not name_lines or any(not re.fullmatch(r"[0-9]+", text.get("y", "")) for text in name_lines):
             raise ValueError("Missing technology logo row geometry.")
         center = (int(name_lines[0].get("y")) + int(name_lines[-1].get("y"))) // 2 - 6

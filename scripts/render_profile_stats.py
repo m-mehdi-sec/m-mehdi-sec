@@ -50,6 +50,13 @@ DASHBOARD_CARD = "security-project-dashboard.svg"
 DASHBOARD_WIDTH = 680
 ACTIVITY_CARD = "live-development-activity.svg"
 ACTIVITY_WIDTH = 680
+
+# Full-width typography normalized from Repository Traffic (1000-unit SVG)
+# to the 680-unit dashboard viewBox, rounded to practical SVG units.
+FULL_WIDTH_HEADING_SIZE = 14.3
+FULL_WIDTH_BODY_SIZE = 9.5
+FULL_WIDTH_METADATA_SIZE = 9
+
 # GitHub's wide desktop profile has an approximately 846 CSS-pixel README
 # column and 14px f5 body text. 11.25 SVG units match that text at 846/680 scale.
 PROJECT_DESCRIPTION_SIZE = 11.25
@@ -1211,6 +1218,7 @@ def activity_row(event, y, index):
     # Reserve separate columns for the event type, repository and UTC time.
     # Wrapping keeps a repository's full identity readable even at the
     # maximum supported name length.
+    # Keep the existing line allocation so all timeline geometry is preserved.
     name = wrap_project_text(event["repository"], 278, 14)
     message = (event["message"] if event["message"].strip() else "Empty commit message") if is_commit else f"Stable release {event['tag']}"
     lines = wrap_project_text(message, 498, PROJECT_DESCRIPTION_SIZE)
@@ -1234,16 +1242,16 @@ def activity_row(event, y, index):
     content = [
         f'    <g id="activity-node-{index}" aria-hidden="true">{node}'
         f'<circle cx="48" cy="{node_y}" r="1.8" fill="{color}"/></g>',
-        project_text(["Commit" if is_commit else "Release"], 72, name_y, PROJECT_VALUE_SIZE, color, 500, step=18),
-        f'    <text x="636" y="{name_y}" text-anchor="end" font-size="{PROJECT_METADATA_SIZE}" font-weight="400"'
+        project_text(["Commit" if is_commit else "Release"], 72, name_y, FULL_WIDTH_BODY_SIZE, color, 600, step=18),
+        f'    <text x="636" y="{name_y}" text-anchor="end" font-size="{FULL_WIDTH_METADATA_SIZE}" font-weight="400"'
         f' fill="#BBD5E5">{timestamp_label} {timestamp:%Y-%m-%d %H:%M:%S} UTC</text>',
-        project_text(name, 138, name_y, 14, "#F5F9FF", 400, step=name_step),
-        project_text(lines, 138, message_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=message_step),
+        project_text(name, 138, name_y, FULL_WIDTH_BODY_SIZE, "#F5F9FF", 400, step=name_step),
+        project_text(lines, 138, message_y, FULL_WIDTH_BODY_SIZE, "#BBD5E5", 400, step=message_step),
     ]
     bottom = message_y + (len(lines) - 1) * message_step
     if is_commit:
         content.append(project_text([f"Author {event['author_login']} · SHA {event['sha'][:12]}"],
-                                    138, bottom + 18, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=16))
+                                    138, bottom + 18, FULL_WIDTH_METADATA_SIZE, "#BBD5E5", 400, step=16))
         bottom += 18
     height = bottom - y + 14
     return f'''  <g id="activity-row-{index}">
@@ -1358,7 +1366,7 @@ def development_activity_card(snapshot):
         message = ("Waiting for a complete development activity observation." if events is None
                    else "No qualifying activity observed in the scanned history.")
         rows.append(f'''  <rect x="28" y="{y}" width="624" height="76" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
-  <text x="340" y="{y + 43}" text-anchor="middle" font-size="{PROJECT_DESCRIPTION_SIZE}" font-weight="400" fill="#BBD5E5">{message}</text>''')
+  <text x="340" y="{y + 43}" text-anchor="middle" font-size="{FULL_WIDTH_BODY_SIZE}" font-weight="400" fill="#BBD5E5">{message}</text>''')
         geometry.append((y, 76))
         y += 88
     height = y + 12
@@ -1396,8 +1404,8 @@ def development_activity_card(snapshot):
 {texture}
   <rect x="1" y="1" width="678" height="{height - 2}" rx="18" fill="none" stroke="url(#activity-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
-  <text x="28" y="41" fill="#F5F9FF" font-size="19" font-weight="500">{title}</text>
-  <text x="28" y="63" fill="#BBD5E5" font-size="{PROJECT_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>
+  <text x="28" y="41" fill="#F5F9FF" font-size="{FULL_WIDTH_HEADING_SIZE}" font-weight="500">{title}</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="{FULL_WIDTH_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
 {panel}

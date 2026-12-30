@@ -13,7 +13,7 @@ import xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 
 if __package__:
-    from .dashboard_logos import LOGO_HEIGHT, logo_markup, technology_logo, validate_and_remove_logos
+    from .dashboard_logos import LOGO_HEIGHT, PROJECT_NAME_FONT_SIZE, logo_markup, technology_logo, validate_and_remove_logos
     from .profile_engineering import PROFILE_OWNER, VERIFIED_TEST_WORKFLOWS, validated_engineering
     from .profile_engineering_history import matching_history, validated_inventory, ci_failed, known_run_record, oldest_observation
     from .profile_projects import displayed_projects, validated_projects
@@ -22,10 +22,11 @@ if __package__:
                                      PRIMARY, SECONDARY, SUCCESS, FAILURE, WORKFLOW_LABELS, dashboard_frame,
                                      metric_display, metric_totals, preview_path, security_classified,
                                      validate_dashboard_frame, write_preview)
-    from .render_profile_stats import (parse_card, project_character_width, project_text,
+    from .render_profile_stats import (FULL_WIDTH_BODY_SIZE, FULL_WIDTH_HEADING_SIZE, FULL_WIDTH_METADATA_SIZE,
+                                       parse_card, project_character_width, project_text,
                                        validate_variable_height_svg, wrap_project_text)
 else:
-    from dashboard_logos import LOGO_HEIGHT, logo_markup, technology_logo, validate_and_remove_logos
+    from dashboard_logos import LOGO_HEIGHT, PROJECT_NAME_FONT_SIZE, logo_markup, technology_logo, validate_and_remove_logos
     from profile_engineering import PROFILE_OWNER, VERIFIED_TEST_WORKFLOWS, validated_engineering
     from profile_engineering_history import matching_history, validated_inventory, ci_failed, known_run_record, oldest_observation
     from profile_projects import displayed_projects, validated_projects
@@ -34,7 +35,8 @@ else:
                                     PRIMARY, SECONDARY, SUCCESS, FAILURE, WORKFLOW_LABELS, dashboard_frame,
                                     metric_display, metric_totals, preview_path, security_classified,
                                     validate_dashboard_frame, write_preview)
-    from render_profile_stats import (parse_card, project_character_width, project_text,
+    from render_profile_stats import (FULL_WIDTH_BODY_SIZE, FULL_WIDTH_HEADING_SIZE, FULL_WIDTH_METADATA_SIZE,
+                                       parse_card, project_character_width, project_text,
                                       validate_variable_height_svg, wrap_project_text)
 
 
@@ -117,8 +119,8 @@ def utc_label(timestamp):
 
 
 def section_heading(title, y, detail, *, available=True):
-    return f'''  <text x="28" y="{y}" fill="{PRIMARY}" font-size="17" font-weight="500">{escape(title)}</text>
-  <text x="652" y="{y}" text-anchor="end" fill="{SECONDARY if available else CAUTION}" font-size="12" font-weight="400">{escape(detail)}</text>'''
+    return f'''  <text x="28" y="{y}" fill="{PRIMARY}" font-size="{FULL_WIDTH_BODY_SIZE}" font-weight="650">{escape(title)}</text>
+  <text x="652" y="{y}" text-anchor="end" fill="{SECONDARY if available else CAUTION}" font-size="{FULL_WIDTH_METADATA_SIZE}" font-weight="400">{escape(detail)}</text>'''
 
 
 def centered_text(lines, x, y, size, color, weight=400, *, step=18):
@@ -189,27 +191,29 @@ def engineering_overview(sections):
     for index, ((label, provenance), (confirmed, unknown)) in enumerate(zip(METRICS, metric_totals(items))):
         x = 106 + index * 156
         value, detail = metric_display(confirmed, unknown, provenance)
+        # Match GitHub Activity's 46-unit radial value at its 49% README width.
         elements.extend([f'    <g id="unified-metric-{index + 1}">',
                          radial_geometry(x, 139),
-                         centered_text([value], x, 151, 34, PRIMARY, 500),
-                         centered_text(wrap_project_text(SHORT_LABELS[index], 144, 15), x, 211, 15, SECONDARY)])
+                         centered_text([value], x, 151, 30.7, PRIMARY, 750),
+                         centered_text(wrap_project_text(SHORT_LABELS[index], 144, 15), x, 211, FULL_WIDTH_BODY_SIZE, SECONDARY, 600)])
         uncertainty = uncertainties[index]
         if uncertainty and not shared:
             # Keep the existing single-line annotation slot. The description
             # carries the separate types and exact counts if both are present.
             estimated_width = sum(map(project_character_width, uncertainty)) * 12
             visible = uncertainty if estimated_width <= 144 else f"{unknown:,} unresolved"
-            elements.append(centered_text([visible], x, 229, 12, CAUTION))
+            elements.append(centered_text([visible], x, 229, FULL_WIDTH_METADATA_SIZE, CAUTION))
         elements.append('    </g>')
         summary.append(f"{label}: {value} ({detail}; {uncertainty})" if uncertainty else f"{label}: {value} ({detail})")
     if shared:
-        elements.append(centered_text([f"All metrics: {shared.lower()}"], 340, 229, 12, CAUTION))
-    elements.extend([centered_text(["Projects & tests: reviewed · CI: GitHub · Live: documented"], 340, 249, 12, SECONDARY),
+        elements.append(centered_text([f"All metrics: {shared.lower()}"], 340, 229, FULL_WIDTH_METADATA_SIZE, CAUTION))
+    elements.extend([centered_text(["Projects & tests: reviewed · CI: GitHub · Live: documented"], 340, 249, FULL_WIDTH_METADATA_SIZE, SECONDARY),
                      '  </g>'])
     return '\n'.join(elements), 249, [(168, 70)], ". ".join(summary)
 
 
 def compact_project_row(project, y, index, *, repository_id=None, synthetic_preview=False):
+    # Preserve the approved row geometry and wrapping at the original size.
     name = wrap_project_text(project["name"], 324, 18)
     release = project["latest_stable_release"]
     tag = release["tag"] if release else "No stable release"
@@ -230,13 +234,13 @@ def compact_project_row(project, y, index, *, repository_id=None, synthetic_prev
     if logo:
         content.append(logo)
     else:
-        content.append(centered_text(language, 96, middle - (len(language) - 1) * 8 + 5, 13, SECONDARY, step=16))
-    content.append(project_text(name, 162, middle - (len(name) - 1) * 11 + 6, 18, PRIMARY, 500, step=22))
+        content.append(centered_text(language, 96, middle - (len(language) - 1) * 8 + 5, FULL_WIDTH_BODY_SIZE, SECONDARY, step=16))
+    content.append(project_text(name, 162, middle - (len(name) - 1) * 11 + 6, PROJECT_NAME_FONT_SIZE, PRIMARY, 400, step=22))
     if release:
         badge_height = len(release_lines) * 17 + 10
         content.append(f'      <rect x="496" y="{middle - badge_height // 2}" width="140" height="{badge_height}" rx="7" fill="#132D40" stroke="#2D4B5D"/>')
     content.append(centered_text(release_lines, 566, middle - (len(release_lines) - 1) * 17 // 2 + 5,
-                                 14, ACCENT if release else SECONDARY, step=17))
+                                 FULL_WIDTH_BODY_SIZE, ACCENT if release else SECONDARY, step=17))
     content.append('    </g>')
     return '\n'.join(content), height
 
@@ -267,7 +271,7 @@ def recent_projects(sections, y, *, synthetic_preview=False):
         summary.append(f"{project['name']}, {project['primary_language']}, {release['tag'] if release else 'No stable release'}")
     if not rows:
         message = "No qualifying public code projects" if projects is not None else "Project data unavailable"
-        rows.append(centered_text([message], 340, cursor + 38, 15, SECONDARY))
+        rows.append(centered_text([message], 340, cursor + 38, FULL_WIDTH_BODY_SIZE, SECONDARY))
         geometry.append((cursor, 66))
         cursor += 66
         summary.append(message)
@@ -347,6 +351,7 @@ def compact_ci_cell(item, x, y, index, *, prior=None, retained=False):
         elif old_run is not None and old_run["status"] == "none":
             status, color = "Retained: no run", SECONDARY
 
+    # Keep the original line breaks and vertical alignment for all CI states.
     name = wrap_project_text(item["name"], 280, 18)
     status_lines = wrap_project_text(status, 248, 16)
     name_y = y + 23
@@ -358,15 +363,15 @@ def compact_ci_cell(item, x, y, index, *, prior=None, retained=False):
     if detail_width + state_width + 12 > 280:
         state_y += 17
     elements = [f'    <g id="unified-ci-{index}">',
-                project_text(name, x + 16, name_y, 18, PRIMARY, 500, step=22),
+                project_text(name, x + 16, name_y, PROJECT_NAME_FONT_SIZE, PRIMARY, 400, step=22),
                 ci_symbol(x + 24, status_y - 5, color, conclusion),
-                project_text(status_lines, x + 40, status_y, 16, color, 500, step=20)]
+                project_text(status_lines, x + 40, status_y, FULL_WIDTH_BODY_SIZE, color, 700, step=20)]
     if detail:
-        elements.append(project_text([detail], x + 16, detail_y, 12, SECONDARY, 400, step=17))
-    elements.append(f'      <text x="{x + 296}" y="{state_y}" text-anchor="end" fill="{ACCENT if workflow and workflow["state"] == "active" else SECONDARY}" font-size="12" font-weight="400">{escape(state)}</text>')
+        elements.append(project_text([detail], x + 16, detail_y, FULL_WIDTH_METADATA_SIZE, SECONDARY, 400, step=17))
+    elements.append(f'      <text x="{x + 296}" y="{state_y}" text-anchor="end" fill="{ACCENT if workflow and workflow["state"] == "active" else SECONDARY}" font-size="{FULL_WIDTH_METADATA_SIZE}" font-weight="400">{escape(state)}</text>')
     if not security_classified(item):
         state_y += 17
-        elements.append(project_text(["Security project unverified"], x + 16, state_y, 12, CAUTION, 400, step=17))
+        elements.append(project_text(["Security project unverified"], x + 16, state_y, FULL_WIDTH_METADATA_SIZE, CAUTION, 400, step=17))
     elements.append('    </g>')
     return '\n'.join(elements), max(84, state_y - y + 15), ", ".join(filter(None, (item["name"], workflow_name, state, status, detail, collection_detail)))
 
@@ -395,7 +400,7 @@ def continuous_integration(sections, y):
     if not rows:
         message = "CI data unavailable" if items is None else (
             "No qualifying code projects" if not items else "No verified test workflows")
-        rows.append(centered_text([message], 340, cursor + 47, 15, SECONDARY))
+        rows.append(centered_text([message], 340, cursor + 47, FULL_WIDTH_BODY_SIZE, SECONDARY))
         geometry.append((cursor, 84))
         cursor += 84
         summary.append(message)
@@ -415,12 +420,13 @@ def unified_dashboard_card(snapshot, *, synthetic_preview=False, history=None):
     ci, ci_bottom, ci_routes, ci_summary = continuous_integration(sections, projects_bottom + 25)
     subtitle = "Synthetic preview" if synthetic_preview else ""
     freshness = engineering_freshness(sections)
-    header = f'  <text x="652" y="63" text-anchor="end" fill="{SECONDARY if sections.engineering_status == "complete" else CAUTION}" font-size="12" font-weight="400">{escape(freshness)}</text>\n'
+    header = f'  <text x="652" y="63" text-anchor="end" fill="{SECONDARY if sections.engineering_status == "complete" else CAUTION}" font-size="{FULL_WIDTH_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>\n'
     description = ". ".join(filter(None, (subtitle, overview_summary, project_summary, ci_summary)))
     source = dashboard_frame("unified", TITLE, description, subtitle,
                              '\n'.join((overview, projects, ci)), ci_bottom + 24,
                              overview_routes + project_routes + ci_routes,
-                             synthetic_preview=synthetic_preview, header_right=header, extra_defs=RING_HALO)
+                             synthetic_preview=synthetic_preview, header_right=header, extra_defs=RING_HALO,
+                             title_size=FULL_WIDTH_HEADING_SIZE, subtitle_size=FULL_WIDTH_METADATA_SIZE)
     validate_unified_svg(source)
     return source
 

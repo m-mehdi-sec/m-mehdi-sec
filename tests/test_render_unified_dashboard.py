@@ -242,7 +242,7 @@ class UnifiedDashboardTests(unittest.TestCase):
         root = root_of(source)
         first = displayed_projects(validated_projects(data))[0]
         row = project_rows(root)[0]
-        name_lines = [node.text for node in row.findall(SVG + "text") if node.get("font-size") == "18"]
+        name_lines = [node.text for node in row.findall(SVG + "text") if node.get("x") == "162" and node.get("font-size") == "9.5" and node.get("font-weight") == "400"]
         self.assertEqual("".join(name_lines), first["name"])
         self.assertGreater(len(name_lines), 1)
         self.assertNotIn(first["description"], source)

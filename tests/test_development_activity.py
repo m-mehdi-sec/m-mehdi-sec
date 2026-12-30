@@ -194,7 +194,7 @@ class ActivityRenderingTests(unittest.TestCase):
                 root = ET.fromstring(source)
                 rows = [g for g in root.findall(renderer.SVG + "g") if (g.get("id") or "").startswith("activity-row-")]
                 self.assertEqual(len(rows), len(expected))
-                messages = [row.find(f"{renderer.SVG}text[@font-size='11.25']").text for row in rows]
+                messages = [row.findall(f"{renderer.SVG}text[@x='138'][@font-size='9.5']")[1].text for row in rows]
                 self.assertEqual(messages, [event["message"] for event in expected])
                 self.assertIn(f"{len(expected)} recent events", root.findtext(renderer.SVG + "desc"))
                 linked = replace_activity_links(README, observed)
@@ -313,7 +313,7 @@ class ActivityRenderingTests(unittest.TestCase):
         self.assertIn(f"Author {LOGIN} · SHA {sha_for(1)[:12]}", text)
         self.assertIn("Committer 2026-12-23 12:00:00 UTC", text)
         self.assertIn("Published 2026-12-21 12:00:00 UTC", text)
-        self.assertEqual(root.find(f"{renderer.SVG}text[@font-size='19']").get("font-weight"), "500")
+        self.assertEqual(root.find(f"{renderer.SVG}text[@font-size='14.3']").get("font-weight"), "500")
         rows = [g for g in root.findall(renderer.SVG + "g") if (g.get("id") or "").startswith("activity-row-")]
         self.assertEqual(len(rows), 2)
         tops = [int(row.find(renderer.SVG + "text").get("y")) - 18 for row in rows]
@@ -329,9 +329,9 @@ class ActivityRenderingTests(unittest.TestCase):
                     self.assertGreaterEqual(x - width, 72)
                 else:
                     self.assertLessEqual(x + width, 636)
-            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='14'][@font-weight='400']"))
-            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='11.25'][@font-weight='400']"))
-            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='10'][@font-weight='400']"))
+            self.assertGreaterEqual(len(row.findall(f"{renderer.SVG}text[@x='138'][@font-size='9.5'][@font-weight='400']")), 2)
+            self.assertTrue(row.findall(f"{renderer.SVG}text[@x='72'][@font-size='9.5'][@font-weight='600']"))
+            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='9'][@font-weight='400']"))
         self.assertNotIn("<script>", source)
         self.assertIn("&lt;script&gt;", source)
         self.assertIn("prefers-reduced-motion: reduce", source)
@@ -387,7 +387,7 @@ class ActivityRenderingTests(unittest.TestCase):
         event = commit_event("new-project", 1, message=message)
         root = ET.fromstring(renderer.development_activity_card(activity_snapshot([event])))
         row = root.find(f"{renderer.SVG}g[@id='activity-row-1']")
-        summaries = [text.text for text in row.findall(f"{renderer.SVG}text[@font-size='11.25']")]
+        summaries = [text.text for text in row.findall(f"{renderer.SVG}text[@x='138'][@font-size='9.5']")[1:]]
         self.assertEqual(len(summaries), 2)
         self.assertTrue(summaries[-1].endswith("…"))
         self.assertIn(message, root.findtext(renderer.SVG + "desc"))
