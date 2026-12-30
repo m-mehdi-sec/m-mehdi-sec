@@ -37,7 +37,7 @@ jobs:
           PROFILE_TRAFFIC_TOKEN: ${{ secrets.PROFILE_TRAFFIC_TOKEN }}
         run: python3 scripts/collect_profile_stats.py --output "$RUNNER_TEMP/profile-stats-private.json"
 
-      - name: Render and validate statistics, projects and development activity
+      - name: Render and validate statistics, unified dashboard and development activity
         run: |
           trap 'rm -f -- "$RUNNER_TEMP/profile-stats-private.json"' EXIT
           python3 scripts/render_profile_stats.py \
@@ -60,10 +60,16 @@ jobs:
             fi
           done
           if [[ -f "$cards_dir/security-project-dashboard.svg" ]]; then
-            if ! cmp -s "$cards_dir/security-project-dashboard.svg" assets/security-project-dashboard.svg ||
-               ! cmp -s "$cards_dir/README.md" README.md; then
+            if ! cmp -s "$cards_dir/security-project-dashboard.svg" assets/security-project-dashboard.svg; then
               changed=true
             fi
+          fi
+          if [[ -f "$cards_dir/security-engineering-evidence.json" ]] &&
+             ! cmp -s "$cards_dir/security-engineering-evidence.json" assets/security-engineering-evidence.json; then
+            changed=true
+          fi
+          if [[ -f "$cards_dir/README.md" ]] && ! cmp -s "$cards_dir/README.md" README.md; then
+            changed=true
           fi
           if [[ -f "$cards_dir/live-development-activity.svg" ]] &&
              ! cmp -s "$cards_dir/live-development-activity.svg" assets/live-development-activity.svg; then
@@ -82,6 +88,7 @@ jobs:
             ${{ runner.temp }}/profile-stats/languages.svg
             ${{ runner.temp }}/profile-stats/repository-traffic.svg
             ${{ runner.temp }}/profile-stats/security-project-dashboard.svg
+            ${{ runner.temp }}/profile-stats/security-engineering-evidence.json
             ${{ runner.temp }}/profile-stats/live-development-activity.svg
             ${{ runner.temp }}/profile-stats/README.md
           if-no-files-found: error
@@ -117,27 +124,67 @@ jobs:
           fi
 
           cards_dir="$RUNNER_TEMP/profile-stats"
-          python3 -B - "$cards_dir" <<'PY'
+          publication_scope=$(python3 -B - "$cards_dir" <<'PY'
           from pathlib import Path
           import sys
-          from scripts.render_profile_stats import validate_publication
+          from scripts.render_profile_stats import OptionalPublicationError, validate_publication
 
           cards_dir = Path(sys.argv[1])
-          validate_publication(cards_dir, Path("README.md"))
+          try:
+              validate_publication(cards_dir, Path("README.md"))
+          except OptionalPublicationError:
+              print("::notice::Optional dashboard or linked artifact validation failed. Preserving previous optional assets.", file=sys.stderr)
+              print("base-only")
+          else:
+              print("all")
           PY
+          )
 
           cards=(assets/github-stats.svg assets/languages.svg assets/repository-traffic.svg)
+          # Refuse symlinks or non-regular destinations before copying any
+          # allowlisted artifact from the validated bundle.
+          if [[ ! -d assets || -L assets ]]; then
+            exit 1
+          fi
+          destinations=("${cards[@]}")
+          case "$publication_scope" in
+            all)
+              if [[ -f "$cards_dir/security-project-dashboard.svg" ]]; then
+                destinations+=(assets/security-project-dashboard.svg README.md)
+              fi
+              if [[ -f "$cards_dir/security-engineering-evidence.json" ]]; then
+                destinations+=(assets/security-engineering-evidence.json)
+              fi
+              if [[ -f "$cards_dir/live-development-activity.svg" ]]; then
+                destinations+=(assets/live-development-activity.svg README.md)
+              fi
+              ;;
+          esac
+          for target in "${destinations[@]}"; do
+            if [[ -L "$target" || ( -e "$target" && ! -f "$target" ) ]]; then
+              echo "::error::Unexpected publication destination type."
+              exit 1
+            fi
+          done
           for card in "${cards[@]}"; do
             cp -- "$cards_dir/${card##*/}" "$card"
           done
-          if [[ -f "$cards_dir/security-project-dashboard.svg" ]]; then
+          if [[ "$publication_scope" == all && -f "$cards_dir/security-project-dashboard.svg" ]]; then
             cp -- "$cards_dir/security-project-dashboard.svg" assets/security-project-dashboard.svg
             cp -- "$cards_dir/README.md" README.md
             cards+=(assets/security-project-dashboard.svg README.md)
           fi
-          if [[ -f "$cards_dir/live-development-activity.svg" ]]; then
+          if [[ "$publication_scope" == all && -f "$cards_dir/security-engineering-evidence.json" ]]; then
+            cp -- "$cards_dir/security-engineering-evidence.json" assets/security-engineering-evidence.json
+            cards+=(assets/security-engineering-evidence.json)
+          fi
+          if [[ "$publication_scope" == all && -f "$cards_dir/live-development-activity.svg" ]]; then
             cp -- "$cards_dir/live-development-activity.svg" assets/live-development-activity.svg
             cards+=(assets/live-development-activity.svg)
+            if [[ ! -f "$cards_dir/security-project-dashboard.svg" ]]; then
+              cp -- "$cards_dir/README.md" README.md
+              cards+=(README.md)
+            fi
           fi
           git add -- "${cards[@]}"
 

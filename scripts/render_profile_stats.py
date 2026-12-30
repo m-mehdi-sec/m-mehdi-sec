@@ -4,12 +4,12 @@
 import argparse
 from contextlib import ExitStack
 from datetime import date, datetime, time, timedelta, timezone
-import json
 from math import hypot
 import os
 from pathlib import Path
 import re
 import sys
+from tempfile import TemporaryDirectory
 import unicodedata
 from uuid import uuid4
 import xml.etree.ElementTree as ET
@@ -20,11 +20,21 @@ if __package__:
                                         traffic_freshness, write_snapshot)
     from .profile_projects import REPOSITORY_NAME, displayed_projects, replace_project_links, validated_projects
     from .profile_activity import displayed_activity, replace_activity_links, validated_activity
+    from .profile_engineering import validated_engineering
+    from .profile_engineering_evidence import validate_catalog_item
+    from .profile_json import read_json_file
+    from .profile_engineering_history import (HISTORY_FILE, history_bytes, read_history, updated_history,
+                                              validated_inventory)
 else:
     from collect_profile_stats import (COLLECTION_DEADLINE_SECONDS, MAX_TRAFFIC_BUCKETS,
                                        traffic_freshness, write_snapshot)
     from profile_projects import REPOSITORY_NAME, displayed_projects, replace_project_links, validated_projects
     from profile_activity import displayed_activity, replace_activity_links, validated_activity
+    from profile_engineering import validated_engineering
+    from profile_engineering_evidence import validate_catalog_item
+    from profile_json import read_json_file
+    from profile_engineering_history import (HISTORY_FILE, history_bytes, read_history, updated_history,
+                                             validated_inventory)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,9 +120,8 @@ def utc_date(value, field):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
-def read_snapshot(path):
-    with path.open(encoding="utf-8") as file:
-        snapshot = json.load(file)
+def read_snapshot(path, *, isolate_optional=False):
+    snapshot = read_json_file(path)
     if (
         not isinstance(snapshot, dict)
         or type(snapshot.get("schema_version")) is not int
@@ -144,9 +153,41 @@ def read_snapshot(path):
     total = count(snapshot.get("language_total_bytes"), "Total language bytes")
     if projects > repositories or total != sum(languages.values()) or bool(projects) != bool(total):
         raise ValueError("Snapshot counts are inconsistent.")
+    if isolate_optional:
+        return isolate_optional_observations(snapshot)
     validated_projects(snapshot)
     validated_activity(snapshot)
     return snapshot
+
+
+def isolate_optional_observations(snapshot):
+    """Invalid project or activity metadata must not prevent base publication."""
+    snapshot = snapshot.copy()
+    for key, validate in (("projects", validated_projects), ("development_activity", validated_activity)):
+        try:
+            validate(snapshot)
+        except (ValueError, TypeError, KeyError):
+            snapshot[key] = {"schema_version": 1, "status": "unavailable"}
+    return snapshot
+
+
+def publication_engineering(snapshot, projects):
+    """Return independently validated public engineering data and inventory."""
+    try:
+        inventory = validated_inventory(snapshot, projects=projects)
+    except (ValueError, TypeError, KeyError):
+        return None, None
+    try:
+        engineering = validated_engineering(snapshot)
+        if engineering is not None and engineering["items"] is not None:
+            if projects is not None and {item["name"] for item in engineering["items"]} != {item["name"] for item in projects}:
+                raise ValueError("Engineering inventory differs from projects.")
+            for item in engineering["items"]:
+                validate_catalog_item(item)
+        validated_inventory(snapshot, projects=projects, engineering=engineering)
+    except (ValueError, TypeError, KeyError):
+        engineering = None
+    return engineering, inventory
 
 
 def texture_defs(width, height, radius, accent="#61BEE0", *, clearance=None):
@@ -728,6 +769,9 @@ def publication_traffic(snapshot):
 
 def publication_snapshot(snapshot):
     """Project the validated collection onto the fields used for public rendering."""
+    if "synthetic_preview" in snapshot:
+        raise ValueError("Synthetic preview data is excluded from publication.")
+    snapshot = isolate_optional_observations(snapshot)
     result = {key: snapshot[key] for key in (
         "schema_version", "github_login", "collected_at", "public_repository_count",
         "public_code_project_count", "language_bytes", "language_total_bytes",
@@ -759,6 +803,18 @@ def publication_snapshot(snapshot):
                                           "observed_at": snapshot["development_activity"]["observed_at"], "items": items}
     elif "development_activity" in snapshot:
         result["development_activity"] = {"schema_version": 1, "status": "unavailable"}
+    engineering, inventory = publication_engineering(snapshot, projects)
+    if "engineering" in snapshot or "engineering_inventory" in snapshot:
+        # Null explicitly represents invalid engineering metadata. A missing
+        # section remains a legacy snapshot, and a validated unavailable
+        # observation retains the collector's actual attempt timestamp.
+        result["engineering"] = engineering
+    if inventory is not None:
+        result["engineering_inventory"] = inventory
+    if "unified_publication" in snapshot:
+        if snapshot["unified_publication"] not in ("rendered", "retained"):
+            raise ValueError("Invalid unified publication state.")
+        result["unified_publication"] = snapshot["unified_publication"]
     return result
 
 
@@ -988,31 +1044,36 @@ def project_text(lines, x, y, size, color, weight, *, step):
                      for i, line in enumerate(lines))
 
 
+def project_metadata(project):
+    """The existing project row's validated metadata and publication detail."""
+    release = project["latest_stable_release"]
+    return (
+        ("Language", project["primary_language"], None),
+        ("Latest release", release["tag"] if release else "No stable release",
+         "Published " + release["published_at"][:10] if release else None),
+        ("Last push", project["pushed_at"][:10] if project.get("pushed_at") else "Unavailable", None),
+    )
+
+
 def dashboard_project_row(project, y):
     # Keep the approved wrapping estimates and baseline spacing so smaller
     # typography preserves row geometry, columns and circuit routes.
     name = wrap_project_text(project["name"], 592, 18)
     description = wrap_project_text(project.get("description") or "Description unavailable", 592, 13)
-    release = project["latest_stable_release"]
     name_y = y + 28
     description_y = name_y + (len(name) - 1) * 24 + 25
     separator_y = description_y + (len(description) - 1) * 20 + 13
     labels_y = separator_y + 17
     values_y = labels_y + 18
-    columns = (
-        (44, 142, "Language", project["primary_language"]),
-        (198, 252, "Latest release", release["tag"] if release else "No stable release"),
-        (464, 172, "Last push", project["pushed_at"][:10] if project.get("pushed_at") else "Unavailable"),
-    )
+    columns = ((44, 142), (198, 252), (464, 172))
     content = [project_text(name, 44, name_y, PROJECT_NAME_SIZE, "#F5F9FF", 500, step=24),
                project_text(description, 44, description_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=20),
                f'    <path d="M44 {separator_y}H636" fill="none" stroke="#2D4B5D" stroke-opacity=".72"/>']
     bottom = values_y
-    for x, width, label, value in columns:
+    for (x, width), (label, value, published) in zip(columns, project_metadata(project)):
         wrapped = wrap_project_text(value, width, 13)
         content.append(project_text([label], x, labels_y, PROJECT_METADATA_SIZE, "#8CE9F9", 400, step=18))
         last_line = values_y + (len(wrapped) - 1) * 19
-        published = "Published " + release["published_at"][:10] if label == "Latest release" and release else None
         # Keep the publication timestamp alongside a short release tag when it fits.
         # Long tags retain all their lines and receive a separate timestamp below.
         if published and len(wrapped) == 1 and (
@@ -1144,35 +1205,102 @@ def project_dashboard_card(snapshot):
 '''
 
 
-def activity_row(event, y):
+def activity_row(event, y, index):
     is_commit = event["kind"] == "commit"
-    # Keep the approved wrap estimates while tightening baseline spacing.
-    name = wrap_project_text(event["repository"], 592, 18)
+    color = "#8CE9F9" if is_commit else "#8CDEB1"
+    # Reserve separate columns for the event type, repository and UTC time.
+    # Wrapping keeps a repository's full identity readable even at the
+    # maximum supported name length.
+    name = wrap_project_text(event["repository"], 278, 14)
     message = (event["message"] if event["message"].strip() else "Empty commit message") if is_commit else f"Stable release {event['tag']}"
-    lines = wrap_project_text(message, 592, 13)
+    lines = wrap_project_text(message, 498, PROJECT_DESCRIPTION_SIZE)
+    if len(lines) > 2:
+        # Preserve the full event in the accessible description and direct
+        # README link while bounding the visual summary to two lines.
+        summary = lines[1].rstrip()
+        while sum(map(project_character_width, summary + "…")) * PROJECT_DESCRIPTION_SIZE > 498:
+            summary = summary[:-1].rstrip()
+        lines = [lines[0], summary + "…"]
     timestamp = utc_date(event["timestamp"], "Activity timestamp")
     timestamp_label = "Committer" if is_commit else "Published"
-    name_step = 22
+    name_step = 21
     message_step = 18
-    name_y = y + 40
-    message_y = name_y + (len(name) - 1) * name_step + 21
+    name_y = y + 18
+    message_y = name_y + (len(name) - 1) * name_step + 20
+    node_y = y + 12
+    node = (f'<circle cx="48" cy="{node_y}" r="5" fill="#0C1928" stroke="{color}" stroke-width="1.5"/>'
+            if is_commit else f'<path d="M48 {node_y - 6}L54 {node_y}L48 {node_y + 6}L42 {node_y}Z" '
+                              f'fill="#0C1928" stroke="{color}" stroke-width="1.5" stroke-linejoin="round"/>')
     content = [
-        project_text(["Commit" if is_commit else "Release"], 44, y + 19, PROJECT_VALUE_SIZE, "#8CE9F9", 500, step=18),
-        f'    <text x="636" y="{y + 19}" text-anchor="end" font-size="{PROJECT_METADATA_SIZE}" font-weight="400"'
+        f'    <g id="activity-node-{index}" aria-hidden="true">{node}'
+        f'<circle cx="48" cy="{node_y}" r="1.8" fill="{color}"/></g>',
+        project_text(["Commit" if is_commit else "Release"], 72, name_y, PROJECT_VALUE_SIZE, color, 500, step=18),
+        f'    <text x="636" y="{name_y}" text-anchor="end" font-size="{PROJECT_METADATA_SIZE}" font-weight="400"'
         f' fill="#BBD5E5">{timestamp_label} {timestamp:%Y-%m-%d %H:%M:%S} UTC</text>',
-        project_text(name, 44, name_y, PROJECT_NAME_SIZE, "#F5F9FF", 500, step=name_step),
-        project_text(lines, 44, message_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=message_step),
+        project_text(name, 138, name_y, 14, "#F5F9FF", 400, step=name_step),
+        project_text(lines, 138, message_y, PROJECT_DESCRIPTION_SIZE, "#BBD5E5", 400, step=message_step),
     ]
     bottom = message_y + (len(lines) - 1) * message_step
     if is_commit:
         content.append(project_text([f"Author {event['author_login']} · SHA {event['sha'][:12]}"],
-                                    44, bottom + 18, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=16))
+                                    138, bottom + 18, PROJECT_METADATA_SIZE, "#BBD5E5", 400, step=16))
         bottom += 18
-    height = bottom - y + 16
-    return f'''  <g>
-    <rect x="28" y="{y}" width="624" height="{height}" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
+    height = bottom - y + 14
+    return f'''  <g id="activity-row-{index}">
 {chr(10).join(content)}
   </g>''', height
+
+
+def activity_timeline(geometry, events):
+    """One restrained read-through of historical records, with arrival pulses."""
+    if not events:
+        return "", ""
+    positions = [y + 12 for y, _ in geometry]
+    visits = [.8]
+    for left, right in zip(positions, positions[1:]):
+        visits.append(round(visits[-1] + .55 + (right - left) / 38, 6))
+    cycle = round(max(4, visits[-1] + 2), 6)
+    timing = f'dur="{cycle:g}s" begin="0s" repeatCount="indefinite"'
+
+    def key_times(values):
+        return ";".join(f"{time / cycle:.9f}".rstrip("0").rstrip(".") for time in values)
+
+    rail = ""
+    motion = ['  <g id="activity-timeline-motion" class="motion" aria-hidden="true">']
+    if len(positions) > 1:
+        distance = positions[-1] - positions[0]
+        route = f"M48 {positions[0]}L48 {positions[-1]}"
+        rail = f'  <path id="activity-timeline-rail" d="{route}" fill="none" stroke="#365E72" stroke-width="1.2"/>'
+        schedule = [0, visits[0] + .55]
+        progress = [0, 0]
+        for index in range(1, len(positions)):
+            fraction = (positions[index] - positions[0]) / distance
+            schedule.append(visits[index])
+            progress.append(fraction)
+            if index < len(positions) - 1:
+                schedule.append(visits[index] + .55)
+                progress.append(fraction)
+        schedule.append(cycle)
+        progress.append(1)
+        points = ";".join(f"{value:.9f}".rstrip("0").rstrip(".") for value in progress)
+        motion.append(f'''    <g id="activity-timeline-signal" opacity="0">
+      <animateMotion path="{route}" calcMode="linear" keyPoints="{points}" keyTimes="{key_times(schedule)}" {timing}/>
+      <animate attributeName="opacity" values="0;0;.75;.75;0;0"
+               keyTimes="{key_times([0, .45, visits[0], visits[-1], visits[-1] + .22, cycle])}" {timing}/>
+      <circle r="5" fill="url(#profile-signal-glow)"/>
+      <circle r="1.6" fill="#8DF9FF"/>
+    </g>''')
+    for index, (event, position, arrival) in enumerate(zip(events, positions, visits), 1):
+        color = "#8CE9F9" if event["kind"] == "commit" else "#8CDEB1"
+        motion.append(f'''    <g id="activity-timeline-pulse-{index}" transform="translate(48 {position})" opacity="0">
+      <animate attributeName="opacity" values="0;0;.8;.8;0;0"
+               keyTimes="{key_times([0, arrival, arrival + .12, arrival + .45, arrival + .85, cycle])}" {timing}/>
+      <circle r="8" fill="{color}" fill-opacity=".09"/>
+      <circle r="7" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7"/>
+      <circle r="2" fill="{color}"/>
+    </g>''')
+    motion.append("  </g>")
+    return rail, "\n".join(motion)
 
 
 def activity_circuit_texture(height, rows):
@@ -1211,13 +1339,21 @@ def development_activity_card(snapshot):
         observed = utc_date(snapshot["development_activity"]["observed_at"], "Activity observation")
         freshness = f"Collected {observed:%Y-%m-%d %H:%M} UTC · Recent verified commits and releases"
         description = f"{len(selected)} recent events from a bounded history of qualifying public code projects. {freshness}."
+        description += " Timeline motion highlights historical records. "
+        for event in selected:
+            detail = (f"{event['message'] or 'Empty commit message'}. Author {event['author_login']}, SHA {event['sha'][:12]}"
+                      if event["kind"] == "commit" else f"Stable release {event['tag']}")
+            description += f"{event['repository']}. {event['kind'].capitalize()}. {event['timestamp']}. {detail}. "
     rows, geometry = [], []
     y = 90
-    for event in selected:
-        row, row_height = activity_row(event, y)
+    for index, event in enumerate(selected, 1):
+        row, row_height = activity_row(event, y, index)
         rows.append(row)
         geometry.append((y, row_height))
-        y += row_height + 12
+        if index < len(selected):
+            separator = y + row_height + 4
+            rows.append(f'  <path d="M72 {separator}H636" fill="none" stroke="#2D4B5D" stroke-opacity=".75"/>')
+        y += row_height + 8
     if not rows:
         message = ("Waiting for a complete development activity observation." if events is None
                    else "No qualifying activity observed in the scanned history.")
@@ -1226,6 +1362,9 @@ def development_activity_card(snapshot):
         geometry.append((y, 76))
         y += 88
     height = y + 12
+    rail, timeline_motion = activity_timeline(geometry, selected)
+    panel = (f'  <rect x="28" y="86" width="624" height="{height - 104}" rx="12" '
+             'fill="#0C1928" fill-opacity=".7" stroke="#2D4B5D"/>' if selected else "")
     defs, texture = activity_circuit_texture(height, geometry)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{ACTIVITY_WIDTH}" height="{height}"
      viewBox="0 0 {ACTIVITY_WIDTH} {height}" role="img" aria-labelledby="activity-title activity-description">
@@ -1257,11 +1396,14 @@ def development_activity_card(snapshot):
 {texture}
   <rect x="1" y="1" width="678" height="{height - 2}" rx="18" fill="none" stroke="url(#activity-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
-  <text x="28" y="41" fill="#F5F9FF" font-size="22" font-weight="500">{title}</text>
+  <text x="28" y="41" fill="#F5F9FF" font-size="19" font-weight="500">{title}</text>
   <text x="28" y="63" fill="#BBD5E5" font-size="{PROJECT_METADATA_SIZE}" font-weight="400">{escape(freshness)}</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
+{panel}
+{rail}
 {chr(10).join(rows)}
+{timeline_motion}
 </svg>
 '''
 
@@ -1326,12 +1468,74 @@ def validate_variable_height_svg(source, width):
     validate_svg(source, size=(width, int(height)))
 
 
+def unified_artifacts(snapshot, readme_path):
+    # Import lazily because the unified renderer shares this module's SVG
+    # primitives and is also usable as a standalone preview CLI.
+    if __package__:
+        from .render_unified_dashboard import unified_dashboard_card, validate_unified_svg
+    else:
+        from render_unified_dashboard import unified_dashboard_card, validate_unified_svg
+    projects = validated_projects(snapshot)
+    if projects is None:
+        raise ValueError("Unified dashboard publication requires a complete project inventory.")
+    engineering, inventory = publication_engineering(snapshot, projects)
+    previous = read_history(readme_path.parent / "assets" / HISTORY_FILE)
+    if previous["records"] and inventory is None and (engineering is None or engineering["items"] is None):
+        raise ValueError("Historical engineering identities cannot be reconciled with this collection.")
+    source = unified_dashboard_card(snapshot, history=previous)
+    validate_unified_svg(source)
+    history = updated_history(snapshot, previous, projects=projects, engineering=engineering)
+    return source, history_bytes(history)
+
+
+def validate_unified_publication(cards_dir, readme_path, snapshot, projects, events):
+    """Validate the single dashboard, historical evidence and linked README atomically."""
+    dashboard = cards_dir / DASHBOARD_CARD
+    history = cards_dir / HISTORY_FILE
+    activity = cards_dir / ACTIVITY_CARD
+    readme = cards_dir / "README.md"
+    if snapshot["unified_publication"] not in ("rendered", "retained"):
+        raise ValueError("Invalid unified publication state.")
+    expected_readme = readme_path.read_bytes()
+    if snapshot["unified_publication"] == "rendered":
+        expected, expected_history = unified_artifacts(snapshot, readme_path)
+        if __package__:
+            from .render_unified_dashboard import validate_unified_svg
+        else:
+            from render_unified_dashboard import validate_unified_svg
+        source = dashboard.read_bytes()
+        validate_unified_svg(source)
+        if source != expected.encode("utf-8") or history.read_bytes() != expected_history:
+            raise ValueError("Unified dashboard or engineering evidence artifact does not match the collected observation.")
+        expected_readme = replace_project_links(expected_readme, projects, login=snapshot["github_login"])
+    elif dashboard.exists() or history.exists():
+        raise ValueError("Unexpected project artifacts for a retained unified dashboard.")
+    if events is not None:
+        source = activity.read_bytes()
+        validate_activity_svg(source)
+        if source != development_activity_card(snapshot).encode("utf-8"):
+            raise ValueError("Activity artifact does not match the collected observation.")
+        expected_readme = replace_activity_links(expected_readme, events)
+    elif activity.exists():
+        raise ValueError("Unexpected activity artifact without a complete observation.")
+    if dashboard.exists() or activity.exists():
+        if readme.read_bytes() != expected_readme:
+            raise ValueError("README artifact does not match the permitted generated block update.")
+    elif readme.exists():
+        raise ValueError("Unexpected README artifact without a replacement card.")
+
+
 def validate_project_publication(cards_dir, readme_path, *, snapshot=None):
     """Validate complete optional cards and the exact generated README updates."""
     if snapshot is None:
         snapshot = read_snapshot(cards_dir / "profile-stats.json")
     projects = validated_projects(snapshot)
     events = validated_activity(snapshot)
+    if "unified_publication" in snapshot:
+        validate_unified_publication(cards_dir, readme_path, snapshot, projects, events)
+        return
+    if (cards_dir / HISTORY_FILE).exists():
+        raise ValueError("Unexpected engineering history in a legacy publication.")
     dashboard = cards_dir / DASHBOARD_CARD
     activity = cards_dir / ACTIVITY_CARD
     readme = cards_dir / "README.md"
@@ -1356,14 +1560,20 @@ def validate_project_publication(cards_dir, readme_path, *, snapshot=None):
         raise ValueError("README artifact does not match the permitted generated block update.")
 
 
+class OptionalPublicationError(ValueError):
+    """The base bundle is valid, but the optional unified/linked artifacts failed validation."""
+
+
 def validate_publication(cards_dir, readme_path):
     """Verify every published SVG against the same minimized snapshot."""
-    allowed = {*CARD_NAMES, TRAFFIC_CARD, DASHBOARD_CARD, ACTIVITY_CARD, "README.md", "profile-stats.json"}
+    allowed = {*CARD_NAMES, TRAFFIC_CARD, DASHBOARD_CARD, ACTIVITY_CARD, HISTORY_FILE, "README.md", "profile-stats.json"}
     if any(path.name not in allowed or not path.is_file() or path.is_symlink() for path in cards_dir.iterdir()):
         raise ValueError("Unexpected file in the publication bundle.")
     snapshot = read_snapshot(cards_dir / "profile-stats.json")
     if snapshot != publication_snapshot(snapshot):
         raise ValueError("Publication snapshot contains noncanonical or unnecessary data.")
+    if ("engineering" in snapshot or "engineering_inventory" in snapshot) and "unified_publication" not in snapshot:
+        raise ValueError("Engineering publication requires a unified dashboard decision.")
     for name, render, size in (
         (CARD_NAMES[0], github_card, (WIDTH, HEIGHT)),
         (CARD_NAMES[1], languages_card, (WIDTH, HEIGHT)),
@@ -1373,24 +1583,39 @@ def validate_publication(cards_dir, readme_path):
         validate_svg(source, size=size)
         if source != render(snapshot).encode("utf-8"):
             raise ValueError(f"{name} artifact does not match the collected snapshot.")
-    validate_project_publication(cards_dir, readme_path, snapshot=snapshot)
+    try:
+        validate_project_publication(cards_dir, readme_path, snapshot=snapshot)
+    except (OSError, ValueError, TypeError, KeyError, RuntimeError, ET.ParseError) as error:
+        if "unified_publication" in snapshot:
+            raise OptionalPublicationError("Optional publication artifacts do not match the validated observation.") from error
+        raise
 
 
-def write_cards(cards, output_dir, *, readme=None):
+def write_cards(cards, output_dir, *, readme=None, history=None):
     if not cards:
         return
     for name, source in cards.items():
         if name == DASHBOARD_CARD:
             validate_dashboard_svg(source)
+            if parse_card(source).get("aria-labelledby") == "unified-title unified-description":
+                if __package__:
+                    from .render_unified_dashboard import validate_unified_svg
+                else:
+                    from render_unified_dashboard import validate_unified_svg
+                validate_unified_svg(source)
         elif name == ACTIVITY_CARD:
             validate_activity_svg(source)
         else:
             validate_svg(source, size=TRAFFIC_SIZE if name == TRAFFIC_CARD else (WIDTH, HEIGHT))
     artifacts = {name: source.encode("utf-8") for name, source in cards.items()}
     if readme is not None:
-        if DASHBOARD_CARD not in cards:
-            raise ValueError("Generated README requires a matching dashboard.")
+        if DASHBOARD_CARD not in cards and ACTIVITY_CARD not in cards:
+            raise ValueError("Generated README requires a matching dashboard or activity card.")
         artifacts["README.md"] = readme
+    if history is not None:
+        if DASHBOARD_CARD not in cards or readme is None:
+            raise ValueError("Engineering history requires a matching dashboard and generated links.")
+        artifacts[HISTORY_FILE] = history
     output_dir.mkdir(parents=True, exist_ok=True)
     # Windows replacements keep the staged file's ACL. Stage beside the final
     # cards so they inherit the output directory's permissions.
@@ -1433,6 +1658,45 @@ def write_cards(cards, output_dir, *, readme=None):
             raise
 
 
+def write_publication_bundle(cards, snapshot, output_dir, readme_path, *, readme, history):
+    """Expose only a fully validated, fresh publication directory."""
+    if output_dir.is_symlink() or (output_dir.exists() and (not output_dir.is_dir() or any(output_dir.iterdir()))):
+        raise ValueError("Publication requires a fresh, empty output directory.")
+    if (ROOT / "assets").resolve() in (output_dir.resolve(), *output_dir.resolve().parents):
+        raise ValueError("Publication bundles must be staged outside deployed assets.")
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".profile-cards-publication-", dir=output_dir.parent) as temporary:
+        staged = Path(temporary) / "bundle"
+        optional_failure = False
+        try:
+            write_cards(cards, staged, readme=readme, history=history)
+        except (ValueError, TypeError, KeyError, RuntimeError, ET.ParseError):
+            if "unified_publication" not in snapshot or not ({DASHBOARD_CARD, ACTIVITY_CARD} & cards.keys()):
+                raise
+            optional_failure = True
+        else:
+            write_snapshot(staged / "profile-stats.json", snapshot)
+            try:
+                validate_publication(staged, readme_path)
+            except OptionalPublicationError:
+                optional_failure = True
+        if optional_failure:
+            print("Optional bundle validation failed. Preserving previous optional assets.", file=sys.stderr)
+            snapshot = snapshot | {"unified_publication": "retained"}
+            if "development_activity" in snapshot:
+                snapshot["development_activity"] = {"schema_version": 1, "status": "unavailable"}
+            staged = Path(temporary) / "base"
+            base_cards = {name: cards[name] for name in (*CARD_NAMES, TRAFFIC_CARD)}
+            write_cards(base_cards, staged)
+            write_snapshot(staged / "profile-stats.json", snapshot)
+            validate_publication(staged, readme_path)
+            cards = base_cards
+        if output_dir.exists():
+            output_dir.rmdir()  # Only an empty destination may be replaced.
+        os.rename(staged, output_dir)
+    return tuple(cards)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
@@ -1445,7 +1709,15 @@ def main():
     if args.publication and (args.initialize or args.readme is None):
         parser.error("--publication requires --input and --readme.")
     try:
-        snapshot = None if args.initialize else read_snapshot(args.input)
+        if args.publication and any(part.casefold() == "preview" or part.casefold().startswith("preview-")
+                                    for part in args.input.resolve().parts[:-1]):
+            raise ValueError("Preview inputs are excluded from publication.")
+        snapshot = None if args.initialize else read_snapshot(args.input, isolate_optional=args.publication)
+        synthetic = snapshot is not None and "synthetic_preview" in snapshot
+        if synthetic and not args.publication:
+            relative = args.output_dir.resolve().relative_to(ROOT.resolve())
+            if not relative.parts or not (relative.parts[0] == "preview" or relative.parts[0].startswith("preview-")):
+                raise ValueError("Synthetic inputs must render in an ignored preview directory.")
         if args.publication:
             snapshot = publication_snapshot(snapshot)
         cards = dict(zip(CARD_NAMES, (github_card(snapshot), languages_card(snapshot))))
@@ -1453,25 +1725,60 @@ def main():
         projects = validated_projects(snapshot)
         events = validated_activity(snapshot)
         readme = None
-        if projects is not None or args.initialize:
+        history = None
+        integrated = snapshot is not None and ("engineering" in snapshot or "engineering_inventory" in snapshot
+                     or (args.publication and (args.readme.parent / "assets" / HISTORY_FILE).exists()))
+        if integrated and args.publication:
+            snapshot["unified_publication"] = "retained"
+            if projects is not None and "engineering" in snapshot:
+                try:
+                    source, candidate_history = unified_artifacts(snapshot, args.readme)
+                    candidate_readme = replace_project_links(args.readme.read_bytes(), projects, login=snapshot["github_login"])
+                except (OSError, ValueError, TypeError, KeyError, RuntimeError, ET.ParseError):
+                    print("Unified dashboard unavailable. Preserving the previous dashboard, evidence and project links.", file=sys.stderr)
+                else:
+                    cards[DASHBOARD_CARD] = source
+                    readme, history = candidate_readme, candidate_history
+                    snapshot["unified_publication"] = "rendered"
+        elif integrated and projects is not None:
+            if __package__:
+                from .render_unified_dashboard import unified_dashboard_card
+            else:
+                from render_unified_dashboard import unified_dashboard_card
+            cards[DASHBOARD_CARD] = unified_dashboard_card(snapshot, synthetic_preview=synthetic)
+            if args.readme is not None:
+                readme = replace_project_links(args.readme.read_bytes(), projects, login=snapshot["github_login"])
+        elif projects is not None or args.initialize:
             cards[DASHBOARD_CARD] = project_dashboard_card(snapshot)
-        if projects is not None and args.readme is not None:
-            readme = replace_project_links(args.readme.read_bytes(), projects, login=snapshot["github_login"])
+            if projects is not None and args.readme is not None:
+                readme = replace_project_links(args.readme.read_bytes(), projects, login=snapshot["github_login"])
         if events is not None or args.initialize:
-            cards[ACTIVITY_CARD] = development_activity_card(snapshot)
-        if events is not None and readme is not None:
-            readme = replace_activity_links(readme, events)
+            try:
+                activity_source = development_activity_card(snapshot)
+                activity_readme = readme
+                if events is not None and args.readme is not None:
+                    activity_readme = replace_activity_links(readme if readme is not None else args.readme.read_bytes(), events)
+                validate_activity_svg(activity_source)
+            except (OSError, ValueError, TypeError, KeyError, RuntimeError, ET.ParseError):
+                if not (integrated and args.publication):
+                    raise
+                snapshot["development_activity"] = {"schema_version": 1, "status": "unavailable"}
+                print("Development activity unavailable. Preserving previous activity and links.", file=sys.stderr)
+            else:
+                cards[ACTIVITY_CARD] = activity_source
+                readme = activity_readme
         if args.initialize:
             cards = {name: source for name, source in cards.items() if not (args.output_dir / name).exists()}
-        write_cards(cards, args.output_dir, readme=readme)
         if args.publication:
-            write_snapshot(args.output_dir / "profile-stats.json", snapshot)
-            validate_publication(args.output_dir, args.readme)
+            written = write_publication_bundle(cards, snapshot, args.output_dir, args.readme, readme=readme, history=history)
+        else:
+            write_cards(cards, args.output_dir, readme=readme, history=history)
+            written = tuple(cards)
     except (OSError, ValueError, ET.ParseError) as error:
         print(f"Profile statistics rendering failed: {error}", file=sys.stderr)
         return 1
-    if cards:
-        print(f"Wrote {', '.join(cards)} in {args.output_dir}")
+    if written:
+        print(f"Wrote {', '.join(written)} in {args.output_dir}")
     return 0
 
 

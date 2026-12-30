@@ -5,9 +5,9 @@ from html import escape
 from urllib.parse import quote
 
 if __package__:
-    from .profile_projects import project_timestamp, project_url, replace_generated_block, validated_projects, validate_release, xml_text
+    from .profile_projects import collection_observation, project_timestamp, project_url, replace_generated_block, validated_projects, validate_release, xml_text
 else:
-    from profile_projects import project_timestamp, project_url, replace_generated_block, validated_projects, validate_release, xml_text
+    from profile_projects import collection_observation, project_timestamp, project_url, replace_generated_block, validated_projects, validate_release, xml_text
 
 
 # Keep the bounded six-event observation and per-repository search compatible
@@ -60,7 +60,7 @@ def validated_activity(snapshot):
     items = activity.get("items")
     if activity.get("status") != "complete" or projects is None or not isinstance(items, list):
         raise ValueError("Incomplete development activity observation.")
-    observed = project_timestamp(activity.get("observed_at"))
+    observed = collection_observation(snapshot, activity.get("observed_at"))
     if observed < project_timestamp(snapshot["projects"]["observed_at"]):
         raise ValueError("Development activity predates project collection.")
     if len(items) > ACTIVITY_LIMIT:

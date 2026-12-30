@@ -15,28 +15,36 @@ import sys
 import tempfile
 import time as clock
 from urllib.error import HTTPError
-from urllib.parse import quote, urlencode
+from urllib.parse import quote, unquote_plus, urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 if __package__:
-    from .profile_projects import (REPOSITORY_NAME, primary_language, project_timestamp, project_url,
+    from .profile_projects import (COLLECTION_DEADLINE_SECONDS, REPOSITORY_NAME, primary_language, project_timestamp, project_url,
                                    validate_release, validated_projects, xml_text)
     from .profile_activity import (ACTIVITY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES, COMMIT_SHA,
                                    commit_url, release_url, select_activity, validated_activity)
+    from .collect_engineering import (ENGINEERING_MAX_SECONDS, EngineeringRequestError,
+                                      collect_engineering, unavailable_engineering)
+    from .profile_engineering_history import inventory_from_repositories
+    from .profile_json import MAX_SNAPSHOT_BYTES, strict_json_loads
 else:
-    from profile_projects import (REPOSITORY_NAME, primary_language, project_timestamp, project_url,
+    from profile_projects import (COLLECTION_DEADLINE_SECONDS, REPOSITORY_NAME, primary_language, project_timestamp, project_url,
                                   validate_release, validated_projects, xml_text)
     from profile_activity import (ACTIVITY_LIMIT, COMMIT_PAGE_SIZE, MAX_COMMIT_PAGES, COMMIT_SHA,
                                   commit_url, release_url, select_activity, validated_activity)
+    from collect_engineering import (ENGINEERING_MAX_SECONDS, EngineeringRequestError,
+                                     collect_engineering, unavailable_engineering)
+    from profile_engineering_history import inventory_from_repositories
+    from profile_json import MAX_SNAPSHOT_BYTES, strict_json_loads
 
 LOGIN = "m-mehdi-sec"
 PROFILE_REPOSITORY = f"{LOGIN}/{LOGIN}"
 API_URL = "https://api.github.com"
 API_VERSION = "2022-11-28"
 RETRY_WAIT_BUDGET = 120
-COLLECTION_DEADLINE_SECONDS = 420
 REVALIDATION_RESERVE_SECONDS = 60
 REQUEST_TIMEOUT_SECONDS = 15
+ENGINEERING_MAX_RESPONSE_BYTES = 8 * 1024 * 1024
 MAX_TRAFFIC_BUCKETS = 15
 TRAFFIC_REPORTING_LAG_DAYS = 3
 LINGUIST_REVISION = "ebda35ed17a8c60935e25f0a9845507b1417e479"  # v9.8.2
@@ -62,6 +70,10 @@ class CollectionError(Exception):
 
 class CollectionDeadline(CollectionError):
     """The remaining collection time must be reserved for final verification."""
+
+
+class InvalidGitHubResponse(CollectionError):
+    """GitHub returned an unreadable response body."""
 
 
 class GitHubHTTPError(CollectionError):
@@ -133,7 +145,7 @@ def retry_after_seconds(header):
     return None
 
 
-def fetch(path, *, query=None, token=None, raw=False, wait=None, budget=None, reserve=0):
+def fetch(path, *, query=None, token=None, raw=False, wait=None, budget=None, reserve=0, max_bytes=MAX_SNAPSHOT_BYTES):
     if not path.startswith("/") or path.startswith("//"):
         raise CollectionError("Expected a relative GitHub API path.")
     headers = {
@@ -171,15 +183,19 @@ def fetch(path, *, query=None, token=None, raw=False, wait=None, budget=None, re
                 # Check the wall clock while consuming a response rather than
                 # letting a slowly streaming body reset the socket timeout forever.
                 chunks = []
+                received = 0
                 while True:
                     if budget:
                         budget.remaining(reserve)
                     chunk = response.read1(65536) if hasattr(response, "read1") else response.read(65536)
                     if not chunk:
                         break
+                    received += len(chunk)
+                    if received > max_bytes:
+                        raise InvalidGitHubResponse("GitHub response exceeds the configured response size limit.")
                     chunks.append(chunk)
                 data = b"".join(chunks)
-                result = data.decode("utf-8") if raw else json.loads(data)
+                result = data.decode("utf-8") if raw else strict_json_loads(data)
                 if budget:
                     budget.remaining(reserve)
                 return result
@@ -224,7 +240,33 @@ def fetch(path, *, query=None, token=None, raw=False, wait=None, budget=None, re
             if attempt == 2 or (budget and delay >= budget.remaining(reserve)) or not wait(delay):
                 raise CollectionError(f"Could not complete the request for {path}.") from None
         except ValueError:
-            raise CollectionError(f"GitHub returned an unreadable response for {path}.") from None
+            raise InvalidGitHubResponse(f"GitHub returned an unreadable response for {path}.") from None
+
+
+def engineering_request(path, *, wait, budget, reserve, credentials=()):
+    """Use the shared transport for public-only, unauthenticated Actions reads."""
+    if contains_credential(unquote_plus(path), credentials):
+        raise EngineeringRequestError("invalid_metadata")
+    try:
+        return fetch(path, token=None, wait=wait, budget=budget, reserve=reserve,
+                     max_bytes=ENGINEERING_MAX_RESPONSE_BYTES)
+    except CollectionDeadline:
+        raise EngineeringRequestError("deadline_exceeded") from None
+    except GitHubHTTPError as error:
+        reason = "rate_limited" if error.rate_limited else {
+            401: "access_denied", 403: "access_denied", 404: "not_found",
+        }.get(error.status, "request_failed")
+        raise EngineeringRequestError(reason) from None
+    except InvalidGitHubResponse:
+        raise EngineeringRequestError("invalid_metadata") from None
+    except (CollectionError, OSError):
+        raise EngineeringRequestError("request_failed") from None
+
+
+def contains_credential(snapshot, credentials):
+    serialized = json.dumps(snapshot, ensure_ascii=False)
+    return any(credential and json.dumps(credential, ensure_ascii=False)[1:-1] in serialized
+               for credential in credentials)
 
 
 def as_dict(value, context):
@@ -711,7 +753,32 @@ def collect(token, traffic_token=None, *, deadline_seconds=COLLECTION_DEADLINE_S
     final_count, final_repositories = public_repositories(token, request=partial(fetch, wait=wait, budget=budget))
     if final_count != public_count or repository_identities(final_repositories) != initial_inventory:
         raise CollectionError("The public repository inventory changed during collection. Keeping the previous snapshot.")
-    budget.remaining()
+    remaining = budget.remaining()
+
+    # Mandatory statistics and their public-inventory verification are finished.
+    # Public-only Actions requests cannot read a repository that has since gone
+    # private or consume either authenticated credential's request allowance.
+    def timestamp():
+        return utc_string(datetime.now(timezone.utc))
+
+    try:
+        final_by_id = {repo["id"]: repo for repo in final_repositories}
+        qualifying = [final_by_id[repo["id"]] for repo, _ in discovered]
+        identity_inventory = inventory_from_repositories(qualifying)
+        if contains_credential(identity_inventory, (token, traffic_token)):
+            raise ValueError("Invalid engineering identity inventory.")
+        snapshot["engineering_inventory"] = identity_inventory
+        engineering = collect_engineering(
+            qualifying, snapshot, timestamp=timestamp,
+            request=partial(engineering_request, wait=wait, budget=budget,
+                            reserve=max(0, remaining - ENGINEERING_MAX_SECONDS), credentials=(token, traffic_token)),
+        )
+        if contains_credential(engineering, (token, traffic_token)):
+            raise ValueError("Invalid engineering metadata.")
+    except (ValueError, EngineeringRequestError) as error:
+        reason = error.reason if isinstance(error, EngineeringRequestError) else "invalid_metadata"
+        engineering = unavailable_engineering(timestamp, reason)
+    snapshot["engineering"] = engineering
     return snapshot
 
 
@@ -745,9 +812,7 @@ def main():
         snapshot = collect(token, traffic_token)
         # Never persist a collection credential, even if a malformed response
         # echoed it into an otherwise usable field.
-        serialized = json.dumps(snapshot, ensure_ascii=False)
-        if any(credential and json.dumps(credential, ensure_ascii=False)[1:-1] in serialized
-               for credential in (token, traffic_token)):
+        if contains_credential(snapshot, (token, traffic_token)):
             raise CollectionError("A collection credential appeared in the snapshot. No output was written.")
         write_snapshot(args.output, snapshot)
     except (CollectionError, OSError) as error:

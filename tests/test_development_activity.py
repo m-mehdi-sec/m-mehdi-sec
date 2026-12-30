@@ -192,7 +192,7 @@ class ActivityRenderingTests(unittest.TestCase):
                 source = renderer.development_activity_card(data)
                 renderer.validate_activity_svg(source)
                 root = ET.fromstring(source)
-                rows = [g for g in root.findall(renderer.SVG + "g") if g.find(f"{renderer.SVG}rect[@width='624']") is not None]
+                rows = [g for g in root.findall(renderer.SVG + "g") if (g.get("id") or "").startswith("activity-row-")]
                 self.assertEqual(len(rows), len(expected))
                 messages = [row.find(f"{renderer.SVG}text[@font-size='11.25']").text for row in rows]
                 self.assertEqual(messages, [event["message"] for event in expected])
@@ -202,10 +202,12 @@ class ActivityRenderingTests(unittest.TestCase):
                     self.assertEqual(event["url"].encode() in linked, event in expected)
                 layer = root.find(f"{renderer.SVG}g[@id='profile-circuit-motion']")
                 self.assertEqual(len(layer), 5 + max(1, len(expected)))
+                tops = [int(row.find(renderer.SVG + "text").get("y")) - 18 for row in rows]
                 for i, row in enumerate(rows):
-                    rect = row.find(renderer.SVG + "rect")
+                    self.assertEqual(row.get("id"), f"activity-row-{i + 1}")
                     x = 18 if i % 2 == 0 else renderer.ACTIVITY_WIDTH - 18
-                    y = int(rect.get("y")) + int(rect.get("height")) - 16
+                    bottom = tops[i + 1] - 8 if i + 1 < len(rows) else int(root.get("height")) - 20
+                    y = bottom - 16
                     particle, endpoint = layer[5 + i]
                     motion = particle.find(renderer.SVG + "animateMotion")
                     self.assertTrue(motion.get("path").endswith(f"L{x} {y}"))
@@ -311,23 +313,23 @@ class ActivityRenderingTests(unittest.TestCase):
         self.assertIn(f"Author {LOGIN} · SHA {sha_for(1)[:12]}", text)
         self.assertIn("Committer 2026-12-23 12:00:00 UTC", text)
         self.assertIn("Published 2026-12-21 12:00:00 UTC", text)
-        self.assertEqual(root.find(f"{renderer.SVG}text[@font-size='22']").get("font-weight"), "500")
-        rows = [g for g in root.findall(renderer.SVG + "g") if g.find(f"{renderer.SVG}rect[@width='624']") is not None]
+        self.assertEqual(root.find(f"{renderer.SVG}text[@font-size='19']").get("font-weight"), "500")
+        rows = [g for g in root.findall(renderer.SVG + "g") if (g.get("id") or "").startswith("activity-row-")]
         self.assertEqual(len(rows), 2)
-        for row in rows:
-            rect = row.find(renderer.SVG + "rect")
-            top = int(rect.get("y"))
-            bottom = top + int(rect.get("height"))
+        tops = [int(row.find(renderer.SVG + "text").get("y")) - 18 for row in rows]
+        for index, row in enumerate(rows):
+            top = tops[index]
+            bottom = tops[index + 1] - 8 if index + 1 < len(rows) else int(root.get("height")) - 20
             for label in row.findall(renderer.SVG + "text"):
                 size = float(label.get("font-size"))
                 width = sum(renderer.project_character_width(c) for c in label.text) * size
                 x = int(label.get("x"))
                 self.assertTrue(top + size <= int(label.get("y")) < bottom)
                 if label.get("text-anchor") == "end":
-                    self.assertGreaterEqual(x - width, 44)
+                    self.assertGreaterEqual(x - width, 72)
                 else:
                     self.assertLessEqual(x + width, 636)
-            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='16'][@font-weight='500']"))
+            self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='14'][@font-weight='400']"))
             self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='11.25'][@font-weight='400']"))
             self.assertTrue(row.findall(f"{renderer.SVG}text[@font-size='10'][@font-weight='400']"))
         self.assertNotIn("<script>", source)
@@ -348,6 +350,60 @@ class ActivityRenderingTests(unittest.TestCase):
             self.assertEqual(opacity.get("begin"), motion.get("begin"))
             self.assertEqual(opacity.get("dur"), motion.get("dur"))
             self.assertEqual(opacity.get("keyTimes").split(";")[1], motion.get("keyTimes").split(";")[1])
+
+    def test_timeline_signal_and_node_reactions_share_the_review_clock(self):
+        events = [commit_event("new-project", 1), release_event("new-project", 1)]
+        data = activity_snapshot(events)
+        source = renderer.development_activity_card(data)
+        self.assertEqual(source, renderer.development_activity_card(data))
+        root = ET.fromstring(source)
+        svg = renderer.SVG
+        rail = root.find(f"{svg}path[@id='activity-timeline-rail']")
+        timeline = root.find(f"{svg}g[@id='activity-timeline-motion']")
+        self.assertEqual(timeline.get("class"), "motion")
+        self.assertEqual(timeline.get("aria-hidden"), "true")
+        signal = timeline.find(f"{svg}g[@id='activity-timeline-signal']")
+        motion = signal.find(svg + "animateMotion")
+        self.assertEqual(motion.get("path"), rail.get("d"))
+        self.assertEqual(motion.get("dur"), signal.find(svg + "animate").get("dur"))
+        for index, event in enumerate(displayed_activity(validated_activity(data)), 1):
+            node = root.find(f".//{svg}g[@id='activity-node-{index}']")
+            self.assertIsNotNone(node)
+            self.assertEqual(node.find(svg + "path") is not None, event["kind"] == "release")
+            position = node.findall(svg + "circle")[-1].get("cy")
+            pulse = timeline.find(f"{svg}g[@id='activity-timeline-pulse-{index}']")
+            self.assertEqual(pulse.get("transform"), f"translate(48 {position})")
+            animation = pulse.find(svg + "animate")
+            self.assertEqual(animation.get("dur"), motion.get("dur"))
+            if index > 1:
+                # The signal reaches the second node at the first keyframe
+                # whose path fraction is one. The pulse begins there.
+                times = motion.get("keyTimes").split(";")
+                arrival = times[motion.get("keyPoints").split(";").index("1")]
+                self.assertEqual(animation.get("keyTimes").split(";")[1], arrival)
+
+    def test_long_summary_is_bounded_and_full_message_remains_accessible(self):
+        message = "Readable long commit description " * 50
+        event = commit_event("new-project", 1, message=message)
+        root = ET.fromstring(renderer.development_activity_card(activity_snapshot([event])))
+        row = root.find(f"{renderer.SVG}g[@id='activity-row-1']")
+        summaries = [text.text for text in row.findall(f"{renderer.SVG}text[@font-size='11.25']")]
+        self.assertEqual(len(summaries), 2)
+        self.assertTrue(summaries[-1].endswith("…"))
+        self.assertIn(message, root.findtext(renderer.SVG + "desc"))
+        self.assertIn(event["url"].encode(), replace_activity_links(README, [event]))
+        self.assertIsNone(root.find(f"{renderer.SVG}path[@id='activity-timeline-rail']"))
+        self.assertIsNotNone(root.find(f".//{renderer.SVG}g[@id='activity-timeline-pulse-1']"))
+
+    def test_empty_and_unavailable_activity_have_no_event_timeline(self):
+        for data in (None, activity_snapshot([])):
+            source = renderer.development_activity_card(data)
+            renderer.validate_activity_svg(source)
+            root = ET.fromstring(source)
+            self.assertIsNone(root.find(f"{renderer.SVG}g[@id='activity-timeline-motion']"))
+            self.assertIsNone(root.find(f"{renderer.SVG}path[@id='activity-timeline-rail']"))
+            self.assertFalse(any((node.get("id") or "").startswith("activity-row-")
+                                 for node in root.iter()))
 
     def test_generation_and_publication_keep_previous_activity_on_failure(self):
         data = activity_snapshot([commit_event("new-project", 1), release_event("new-project", 1)])

@@ -128,7 +128,7 @@ Local AI integration for security log analysis and AI-assisted security workflow
 ## ![Selected Projects](assets/section-headers/selected-projects.svg)
 
 <p align="center">
-  <img src="assets/security-project-dashboard.svg" width="100%" alt="Security Project Dashboard">
+  <img src="assets/security-project-dashboard.svg" width="100%" alt="Security Projects and Engineering Dashboard">
 </p>
 
 <!-- BEGIN GENERATED PROJECT LINKS -->

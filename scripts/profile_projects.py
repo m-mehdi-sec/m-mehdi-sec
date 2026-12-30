@@ -1,7 +1,7 @@
 """Shared project inventory validation and generated README navigation."""
 
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 import re
 
 
@@ -9,12 +9,23 @@ REPOSITORY_NAME = re.compile(r"[A-Za-z0-9._-]{1,100}")
 LINKS_START = b"<!-- BEGIN GENERATED PROJECT LINKS -->"
 LINKS_END = b"<!-- END GENERATED PROJECT LINKS -->"
 PROJECT_DISPLAY_LIMIT = 5
+COLLECTION_DEADLINE_SECONDS = 420
+COLLECTION_STEP_TIMEOUT_SECONDS = 480
 
 
 def project_timestamp(value):
     if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", value):
         raise ValueError("Invalid project UTC timestamp.")
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def collection_observation(snapshot, value, *, attempted=False):
+    observed = project_timestamp(value)
+    collected = project_timestamp(snapshot.get("collected_at"))
+    limit = COLLECTION_STEP_TIMEOUT_SECONDS if attempted else COLLECTION_DEADLINE_SECONDS
+    if not timedelta(0) <= observed - collected <= timedelta(seconds=limit):
+        raise ValueError("Observation is outside the collection window.")
+    return observed
 
 
 def xml_text(value):
@@ -59,9 +70,7 @@ def validated_projects(snapshot):
     items = inventory.get("items")
     if inventory.get("status") != "complete" or not isinstance(items, list):
         raise ValueError("Incomplete project inventory.")
-    observed = project_timestamp(inventory.get("observed_at"))
-    if observed < project_timestamp(snapshot.get("collected_at")):
-        raise ValueError("Project inventory predates collection.")
+    observed = collection_observation(snapshot, inventory.get("observed_at"))
     login = snapshot["github_login"]
     if len(items) != snapshot["public_code_project_count"]:
         raise ValueError("Project inventory count does not match the qualifying project count.")
