@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="378"
      viewBox="0 0 680 378" role="img" aria-labelledby="activity-title activity-description">
   <title id="activity-title">Live Development Activity</title>
-  <desc id="activity-description">4 recent events from a bounded history of qualifying public code projects. Collected 2027-01-01 09:04 UTC · Recent verified commits and releases. Timeline motion highlights historical records. NordhamnSecurityAnalyzer. Release. 2026-12-27T21:43:56Z. Stable release v1.1.0. NordhamnSecurityAnalyzer. Commit. 2026-12-27T21:40:34Z. Release v1.1.0 - Security Automation Integrity and Reliability. Author m-mehdi-sec, SHA 34455d85aff3. NordhamnSecurityAnalyzer. Commit. 2026-12-21T14:33:06Z. Improve architecture diagram and README file navigation. Author m-mehdi-sec, SHA 4be64a749e02. NordhamnSecurityAnalyzer. Release. 2026-12-21T14:20:03Z. Stable release v1.0.0. </desc>
+  <desc id="activity-description">4 recent events from a bounded history of qualifying public code projects. Collected 2027-01-01 10:03 UTC · Recent verified commits and releases. Timeline motion highlights historical records. NordhamnSecurityAnalyzer. Release. 2026-12-27T21:43:56Z. Stable release v1.1.0. NordhamnSecurityAnalyzer. Commit. 2026-12-27T21:40:34Z. Release v1.1.0 - Security Automation Integrity and Reliability. Author m-mehdi-sec, SHA 34455d85aff3. NordhamnSecurityAnalyzer. Commit. 2026-12-21T14:33:06Z. Improve architecture diagram and README file navigation. Author m-mehdi-sec, SHA 4be64a749e02. NordhamnSecurityAnalyzer. Release. 2026-12-21T14:20:03Z. Stable release v1.0.0. </desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
@@ -252,7 +252,7 @@
   <rect x="1" y="1" width="678" height="376" rx="18" fill="none" stroke="url(#activity-edge)" stroke-width="1.5"/>
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <text x="28" y="41" fill="#F5F9FF" font-size="14.3" font-weight="500">Live Development Activity</text>
-  <text x="28" y="63" fill="#BBD5E5" font-size="9" font-weight="400">Collected 2027-01-01 09:04 UTC · Recent verified commits and releases</text>
+  <text x="28" y="63" fill="#BBD5E5" font-size="9" font-weight="400">Collected 2027-01-01 10:03 UTC · Recent verified commits and releases</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
   <rect x="28" y="86" width="624" height="274" rx="12" fill="#0C1928" fill-opacity=".7" stroke="#2D4B5D"/>
@@ -301,8 +301,8 @@
     <g id="activity-timeline-pulse-1" transform="translate(48 102)" opacity="0">
       <animate attributeName="opacity" values="0;0;.8;.8;0;0"
                keyTimes="0;0.078940531;0.090781611;0.12334458;0.162814846;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
-      <path d="M0 -8L8 0L0 8L-8 0Z" fill="#8CDEB1" fill-opacity=".09"/>
-      <path d="M0 -7L7 0L0 7L-7 0Z" fill="none" stroke="#8CDEB1" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>
+      <path d="M0 -10.24L10.24 0L0 10.24L-10.24 0Z" fill="#8CDEB1" fill-opacity=".09"/>
+      <path d="M0 -8.83L8.83 0L0 8.83L-8.83 0Z" fill="none" stroke="#8CDEB1" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>
       <circle r="2" fill="#8CDEB1"/>
     </g>
     <g id="activity-timeline-pulse-2" transform="translate(48 162)" opacity="0">
@@ -322,8 +322,8 @@
     <g id="activity-timeline-pulse-4" transform="translate(48 318)" opacity="0">
       <animate attributeName="opacity" values="0;0;.8;.8;0;0"
                keyTimes="0;0.802648672;0.814489752;0.847052721;0.886522986;1" dur="10.1342s" begin="0s" repeatCount="indefinite"/>
-      <path d="M0 -8L8 0L0 8L-8 0Z" fill="#8CDEB1" fill-opacity=".09"/>
-      <path d="M0 -7L7 0L0 7L-7 0Z" fill="none" stroke="#8CDEB1" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>
+      <path d="M0 -10.24L10.24 0L0 10.24L-10.24 0Z" fill="#8CDEB1" fill-opacity=".09"/>
+      <path d="M0 -8.83L8.83 0L0 8.83L-8.83 0Z" fill="none" stroke="#8CDEB1" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>
       <circle r="2" fill="#8CDEB1"/>
     </g>
   </g>
