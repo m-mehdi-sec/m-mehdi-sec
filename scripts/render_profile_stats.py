@@ -1300,11 +1300,16 @@ def activity_timeline(geometry, events):
     </g>''')
     for index, (event, position, arrival) in enumerate(zip(events, positions, visits), 1):
         color = "#8CE9F9" if event["kind"] == "commit" else "#8CDEB1"
+        if event["kind"] == "commit":
+            glow = f'''      <circle r="8" fill="{color}" fill-opacity=".09"/>
+      <circle r="7" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7"/>'''
+        else:
+            glow = f'''      <path d="M0 -8L8 0L0 8L-8 0Z" fill="{color}" fill-opacity=".09"/>
+      <path d="M0 -7L7 0L0 7L-7 0Z" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>'''
         motion.append(f'''    <g id="activity-timeline-pulse-{index}" transform="translate(48 {position})" opacity="0">
       <animate attributeName="opacity" values="0;0;.8;.8;0;0"
                keyTimes="{key_times([0, arrival, arrival + .12, arrival + .45, arrival + .85, cycle])}" {timing}/>
-      <circle r="8" fill="{color}" fill-opacity=".09"/>
-      <circle r="7" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7"/>
+{glow}
       <circle r="2" fill="{color}"/>
     </g>''')
     motion.append("  </g>")
