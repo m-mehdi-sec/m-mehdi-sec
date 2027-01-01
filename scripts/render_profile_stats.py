@@ -1304,8 +1304,10 @@ def activity_timeline(geometry, events):
             glow = f'''      <circle r="8" fill="{color}" fill-opacity=".09"/>
       <circle r="7" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7"/>'''
         else:
-            glow = f'''      <path d="M0 -8L8 0L0 8L-8 0Z" fill="{color}" fill-opacity=".09"/>
-      <path d="M0 -7L7 0L0 7L-7 0Z" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>'''
+            # Match the circle's two-unit contour offset and three-unit fill offset
+            # perpendicular to the diamond edges: 6 + offset * sqrt(2).
+            glow = f'''      <path d="M0 -10.24L10.24 0L0 10.24L-10.24 0Z" fill="{color}" fill-opacity=".09"/>
+      <path d="M0 -8.83L8.83 0L0 8.83L-8.83 0Z" fill="none" stroke="{color}" stroke-width="1" stroke-opacity=".7" stroke-linejoin="round"/>'''
         motion.append(f'''    <g id="activity-timeline-pulse-{index}" transform="translate(48 {position})" opacity="0">
       <animate attributeName="opacity" values="0;0;.8;.8;0;0"
                keyTimes="{key_times([0, arrival, arrival + .12, arrival + .45, arrival + .85, cycle])}" {timing}/>

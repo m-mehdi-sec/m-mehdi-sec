@@ -375,7 +375,7 @@ class ActivityRenderingTests(unittest.TestCase):
             self.assertEqual(pulse.get("transform"), f"translate(48 {position})")
             if event["kind"] == "release":
                 self.assertEqual([path.get("d") for path in pulse.findall(svg + "path")],
-                                 ["M0 -8L8 0L0 8L-8 0Z", "M0 -7L7 0L0 7L-7 0Z"])
+                                 ["M0 -10.24L10.24 0L0 10.24L-10.24 0Z", "M0 -8.83L8.83 0L0 8.83L-8.83 0Z"])
                 self.assertEqual([circle.get("r") for circle in pulse.findall(svg + "circle")], ["2"])
             else:
                 self.assertEqual(pulse.findall(svg + "path"), [])
