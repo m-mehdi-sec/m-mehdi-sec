@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="681"
      viewBox="0 0 680 681" role="img" aria-labelledby="unified-title unified-description">
   <title id="unified-title">Security Projects &amp; Engineering</title>
-  <desc id="unified-description">Collected 2027-01-02 08:21 UTC · Complete. Radial geometry is decorative. Verified security code projects: 9 (Source review). Projects with automated test suites: 5 (Source review). Projects with verified CI: 2 (GitHub Actions · 7 unknown; 7 unverified). Projects with live integrations: 3 (Documentation). 5 of 9 · 2027-01-02 08:21 UTC. NordhamnSecurityAnalyzer, Python, v1.1.0. HybridSecurityAutomation, Python, v1.2.0. SecurityBaselineChecker, Python, v1.1.0. FjordvikSecurityAudit, Shell, v1.0.0. SecurityIdentityAnalyzer, PowerShell, v1.1.0. LogVigil, Python Tests, Workflow active, Success, 2026-10-18. SecOpsForge, PowerShell CI, Workflow active, Success, 2026-11-05</desc>
+  <desc id="unified-description">Collected 2027-01-02 15:43 UTC · Complete. Radial geometry is decorative. Verified security code projects: 9 (Source review). Projects with automated test suites: 5 (Source review). Projects with verified CI: 2 (GitHub Actions · 7 unknown; 7 unverified). Projects with live integrations: 3 (Documentation). 5 of 9 · 2027-01-02 15:43 UTC. NordhamnSecurityAnalyzer, Python, v1.1.0. HybridSecurityAutomation, Python, v1.2.0. SecurityBaselineChecker, Python, v1.1.0. FjordvikSecurityAudit, Shell, v1.0.0. SecurityIdentityAnalyzer, PowerShell, v1.1.0. LogVigil, Python Tests, Workflow active, Success, 2026-10-18. SecOpsForge, PowerShell CI, Workflow active, Success, 2026-11-05</desc>
   <style>
     text { font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
     @media (prefers-reduced-motion: reduce) { .motion { display: none; } }
@@ -368,7 +368,7 @@
   <path d="M25 3h630" fill="none" stroke="#D3F8FF" stroke-opacity=".14" stroke-linecap="round"/>
   <text x="28" y="41" fill="#F5F9FF" font-size="14.3" font-weight="500">Security Projects &amp; Engineering</text>
   <text x="28" y="63" fill="#BBD5E5" font-size="9" font-weight="400"></text>
-  <text x="652" y="63" text-anchor="end" fill="#BBD5E5" font-size="9" font-weight="400">Collected 2027-01-02 08:21 UTC · Complete</text>
+  <text x="652" y="63" text-anchor="end" fill="#BBD5E5" font-size="9" font-weight="400">Collected 2027-01-02 15:43 UTC · Complete</text>
   <path d="M28 75h624" fill="none" stroke="#81CFE6" stroke-opacity=".24"/>
   <path d="M28 75h33" fill="none" stroke="#73E3F8" stroke-opacity=".86" stroke-width="2" stroke-linecap="round"/>
   <g id="unified-overview">
@@ -488,7 +488,7 @@
     <text x="340" y="249" text-anchor="middle" fill="#BBD5E5" font-size="9" font-weight="400">Projects &amp; tests: reviewed · CI: GitHub · Live: documented</text>
   </g>
   <text x="28" y="274" fill="#F5F9FF" font-size="9.5" font-weight="650">Recent security projects</text>
-  <text x="652" y="274" text-anchor="end" fill="#BBD5E5" font-size="9" font-weight="400">5 of 9 · 2027-01-02 08:21 UTC</text>
+  <text x="652" y="274" text-anchor="end" fill="#BBD5E5" font-size="9" font-weight="400">5 of 9 · 2027-01-02 15:43 UTC</text>
   <g id="unified-project-list">
     <rect x="28" y="286" width="624" height="250" rx="12" fill="#0C1928" stroke="#2D4B5D"/>
     <g id="unified-project-row-1">
